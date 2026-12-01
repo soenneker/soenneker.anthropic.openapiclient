@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
+    /// <summary>A policy category that you can report as violated. `radnuc` is radiological or nuclear weapons, `cgw` is conventional weapons, `mgw` is military-grade weapons systems, `io` is influence operations, and `frontier_llm` is use of the model to accelerate frontier AI research and development in restricted ways.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum BetaComplianceReviewViolatedPolicyCategory
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "cyber")]
         #pragma warning disable CS1591

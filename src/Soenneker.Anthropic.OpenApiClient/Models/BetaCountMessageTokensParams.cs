@@ -85,7 +85,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaJsonOutputFormat OutputFormat { get; set; }
 #endif
-        /// <summary>The inference speed mode for this request. `&quot;fast&quot;` enables high output-tokens-per-second inference.Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models.</summary>
+        /// <summary>The inference speed mode for this request. `&quot;fast&quot;` enables high output-tokens-per-second inference.Some models require the `fast-mode-2026-02-01` beta header when `speed` is `&quot;fast&quot;`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models.</summary>
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpeed? Speed { get; set; }
         /// <summary>System prompt.A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our [guide to system prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

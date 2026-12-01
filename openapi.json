@@ -51063,12 +51063,16 @@
                         "details": {
                           "anyOf": [
                             {
+                              "$ref": "#/components/schemas/BetaApiKeyRequesterUnconfirmedErrorDetails"
+                            },
+                            {
                               "$ref": "#/components/schemas/BetaSandboxEgressRestrictedErrorDetails"
                             },
                             {
                               "type": "null"
                             }
                           ],
+                          "title": "Details",
                           "description": "Machine-readable detail about the cause of the error. \u0060error_code\u0060 names the cause; branch on it rather than on \u0060message\u0060. Absent when the error has no code. Treat an unrecognized \u0060error_code\u0060 as the bare \u0060type\u0060."
                         },
                         "message": {
@@ -52264,6 +52268,9 @@
                             },
                             {
                               "$ref": "#/components/schemas/BetaTranscriptsStorageRequiredErrorDetails"
+                            },
+                            {
+                              "$ref": "#/components/schemas/BetaUserProfileClearedErrorDetails"
                             },
                             {
                               "$ref": "#/components/schemas/BetaUserProfileNotFoundErrorDetails"
@@ -55516,12 +55523,16 @@
                         "details": {
                           "anyOf": [
                             {
+                              "$ref": "#/components/schemas/BetaApiKeyRequesterUnconfirmedErrorDetails"
+                            },
+                            {
                               "$ref": "#/components/schemas/BetaSandboxEgressRestrictedErrorDetails"
                             },
                             {
                               "type": "null"
                             }
                           ],
+                          "title": "Details",
                           "description": "Machine-readable detail about the cause of the error. \u0060error_code\u0060 names the cause; branch on it rather than on \u0060message\u0060. Absent when the error has no code. Treat an unrecognized \u0060error_code\u0060 as the bare \u0060type\u0060."
                         },
                         "message": {
@@ -56954,7 +56965,70 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/BetaErrorResponse"
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "details": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/components/schemas/BetaReportPageTooLargeErrorDetails"
+                            },
+                            {
+                              "$ref": "#/components/schemas/BetaTooManyReportGroupsErrorDetails"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "title": "Details",
+                          "description": "Machine-readable detail about the cause of the error. \u0060error_code\u0060 names the cause; branch on it rather than on \u0060message\u0060. Absent when the error has no code. Treat an unrecognized \u0060error_code\u0060 as the bare \u0060type\u0060."
+                        },
+                        "message": {
+                          "type": "string",
+                          "title": "Message",
+                          "description": "A human-readable explanation of the error. Its wording can change, so don\u0027t match on it.",
+                          "default": "Invalid request"
+                        },
+                        "type": {
+                          "type": "string",
+                          "const": "invalid_request_error",
+                          "title": "Type",
+                          "description": "The broad category of the error.",
+                          "default": "invalid_request_error"
+                        }
+                      },
+                      "type": "object",
+                      "required": [
+                        "message",
+                        "type"
+                      ],
+                      "title": "InvalidRequestError"
+                    },
+                    "request_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "title": "Request Id"
+                    },
+                    "type": {
+                      "type": "string",
+                      "const": "error",
+                      "title": "Type",
+                      "default": "error"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "error",
+                    "request_id",
+                    "type"
+                  ],
+                  "title": "ErrorResponse"
                 }
               }
             }
@@ -65727,12 +65801,16 @@
                         "details": {
                           "anyOf": [
                             {
+                              "$ref": "#/components/schemas/BetaApiKeyRequesterUnconfirmedErrorDetails"
+                            },
+                            {
                               "$ref": "#/components/schemas/BetaSandboxEgressRestrictedErrorDetails"
                             },
                             {
                               "type": "null"
                             }
                           ],
+                          "title": "Details",
                           "description": "Machine-readable detail about the cause of the error. \u0060error_code\u0060 names the cause; branch on it rather than on \u0060message\u0060. Absent when the error has no code. Treat an unrecognized \u0060error_code\u0060 as the bare \u0060type\u0060."
                         },
                         "message": {
@@ -96449,12 +96527,16 @@
                         "details": {
                           "anyOf": [
                             {
+                              "$ref": "#/components/schemas/ApiKeyRequesterUnconfirmedErrorDetails"
+                            },
+                            {
                               "$ref": "#/components/schemas/SandboxEgressRestrictedErrorDetails"
                             },
                             {
                               "type": "null"
                             }
                           ],
+                          "title": "Details",
                           "description": "Machine-readable detail about the cause of the error. \u0060error_code\u0060 names the cause; branch on it rather than on \u0060message\u0060. Absent when the error has no code. Treat an unrecognized \u0060error_code\u0060 as the bare \u0060type\u0060."
                         },
                         "message": {
@@ -97221,6 +97303,9 @@
                             },
                             {
                               "$ref": "#/components/schemas/StorageProfileMismatchErrorDetails"
+                            },
+                            {
+                              "$ref": "#/components/schemas/UserProfileClearedErrorDetails"
                             },
                             {
                               "$ref": "#/components/schemas/UserProfileNotFoundErrorDetails"
@@ -100377,12 +100462,16 @@
                         "details": {
                           "anyOf": [
                             {
+                              "$ref": "#/components/schemas/ApiKeyRequesterUnconfirmedErrorDetails"
+                            },
+                            {
                               "$ref": "#/components/schemas/SandboxEgressRestrictedErrorDetails"
                             },
                             {
                               "type": "null"
                             }
                           ],
+                          "title": "Details",
                           "description": "Machine-readable detail about the cause of the error. \u0060error_code\u0060 names the cause; branch on it rather than on \u0060message\u0060. Absent when the error has no code. Treat an unrecognized \u0060error_code\u0060 as the bare \u0060type\u0060."
                         },
                         "message": {
@@ -105360,12 +105449,16 @@
                         "details": {
                           "anyOf": [
                             {
+                              "$ref": "#/components/schemas/ApiKeyRequesterUnconfirmedErrorDetails"
+                            },
+                            {
                               "$ref": "#/components/schemas/SandboxEgressRestrictedErrorDetails"
                             },
                             {
                               "type": "null"
                             }
                           ],
+                          "title": "Details",
                           "description": "Machine-readable detail about the cause of the error. \u0060error_code\u0060 names the cause; branch on it rather than on \u0060message\u0060. Absent when the error has no code. Treat an unrecognized \u0060error_code\u0060 as the bare \u0060type\u0060."
                         },
                         "message": {
@@ -124385,6 +124478,7 @@
       },
       "BetaComplianceReviewPolicyCategory": {
         "type": "string",
+        "description": "Anthropic\u0027s label for why messages were flagged. \u0060radnuc\u0060 is radiological or nuclear weapons, \u0060cgw\u0060 is conventional weapons, \u0060mgw\u0060 is military-grade weapons systems, \u0060io\u0060 is influence operations, and \u0060frontier_llm\u0060 is use of the model to accelerate frontier AI research and development in restricted ways. \u0060benign\u0060 means reviewed and found within acceptable use, and \u0060undetermined\u0060 means that the reviewed records do not support a category judgment. New values can appear, so accept a value that you don\u0027t know.",
         "enum": [
           "cyber",
           "bio",
@@ -124563,6 +124657,7 @@
       },
       "BetaComplianceReviewViolatedPolicyCategory": {
         "type": "string",
+        "description": "A policy category that you can report as violated. \u0060radnuc\u0060 is radiological or nuclear weapons, \u0060cgw\u0060 is conventional weapons, \u0060mgw\u0060 is military-grade weapons systems, \u0060io\u0060 is influence operations, and \u0060frontier_llm\u0060 is use of the model to accelerate frontier AI research and development in restricted ways.",
         "enum": [
           "cyber",
           "bio",
@@ -126888,7 +126983,7 @@
                 "type": "null"
               }
             ],
-            "description": "The inference speed mode for this request. \u0060\u0022fast\u0022\u0060 enables high output-tokens-per-second inference.\n\nSome models require the \u0060fast-mode-2026-02-01\u0060 beta header for any \u0060speed\u0060 value. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models."
+            "description": "The inference speed mode for this request. \u0060\u0022fast\u0022\u0060 enables high output-tokens-per-second inference.\n\nSome models require the \u0060fast-mode-2026-02-01\u0060 beta header when \u0060speed\u0060 is \u0060\u0022fast\u0022\u0060. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models."
           },
           "system": {
             "anyOf": [
@@ -127405,7 +127500,7 @@
                 "type": "null"
               }
             ],
-            "description": "The inference speed mode for this request. \u0060\u0022fast\u0022\u0060 enables high output-tokens-per-second inference.\n\nSome models require the \u0060fast-mode-2026-02-01\u0060 beta header for any \u0060speed\u0060 value. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models."
+            "description": "The inference speed mode for this request. \u0060\u0022fast\u0022\u0060 enables high output-tokens-per-second inference.\n\nSome models require the \u0060fast-mode-2026-02-01\u0060 beta header when \u0060speed\u0060 is \u0060\u0022fast\u0022\u0060. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models."
           },
           "stop_sequences": {
             "description": "Custom text sequences that will cause the model to stop generating.\n\nOur models will normally stop when they have naturally completed their turn, which will result in a response \u0060stop_reason\u0060 of \u0060\u0022end_turn\u0022\u0060.\n\nIf you want the model to stop generating when it encounters custom strings of text, you can use the \u0060stop_sequences\u0060 parameter. If the model encounters one of the custom sequences, the response \u0060stop_reason\u0060 value will be \u0060\u0022stop_sequence\u0022\u0060 and the response \u0060stop_sequence\u0060 value will contain the matched stop sequence.",
@@ -140678,20 +140773,6 @@
             "x-stainless-nominal": false,
             "deprecated": true,
             "x-stainless-deprecation-message": "Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information."
-          },
-          {
-            "const": "claude-sonnet-4-5",
-            "description": "High-performance model for agents and coding",
-            "x-stainless-nominal": false,
-            "deprecated": true,
-            "x-stainless-deprecation-message": "Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information."
-          },
-          {
-            "const": "claude-sonnet-4-5-20250929",
-            "description": "High-performance model for agents and coding",
-            "x-stainless-nominal": false,
-            "deprecated": true,
-            "x-stainless-deprecation-message": "Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information."
           },
           {
             "type": "string"
@@ -172957,7 +173038,7 @@
                 "type": "null"
               }
             ],
-            "description": "The inference speed mode for this request. \u0060\u0022fast\u0022\u0060 enables high output-tokens-per-second inference.\n\nSome models require the \u0060fast-mode-2026-02-01\u0060 beta header for any \u0060speed\u0060 value. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models."
+            "description": "The inference speed mode for this request. \u0060\u0022fast\u0022\u0060 enables high output-tokens-per-second inference.\n\nSome models require the \u0060fast-mode-2026-02-01\u0060 beta header when \u0060speed\u0060 is \u0060\u0022fast\u0022\u0060. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models."
           },
           "system": {
             "anyOf": [
@@ -173253,7 +173334,7 @@
                 "type": "null"
               }
             ],
-            "description": "The inference speed mode for this request. \u0060\u0022fast\u0022\u0060 enables high output-tokens-per-second inference.\n\nSome models require the \u0060fast-mode-2026-02-01\u0060 beta header for any \u0060speed\u0060 value. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models."
+            "description": "The inference speed mode for this request. \u0060\u0022fast\u0022\u0060 enables high output-tokens-per-second inference.\n\nSome models require the \u0060fast-mode-2026-02-01\u0060 beta header when \u0060speed\u0060 is \u0060\u0022fast\u0022\u0060. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models."
           },
           "stop_sequences": {
             "description": "Custom text sequences that will cause the model to stop generating.\n\nOur models will normally stop when they have naturally completed their turn, which will result in a response \u0060stop_reason\u0060 of \u0060\u0022end_turn\u0022\u0060.\n\nIf you want the model to stop generating when it encounters custom strings of text, you can use the \u0060stop_sequences\u0060 parameter. If the model encounters one of the custom sequences, the response \u0060stop_reason\u0060 value will be \u0060\u0022stop_sequence\u0022\u0060 and the response \u0060stop_sequence\u0060 value will contain the matched stop sequence.",
@@ -175498,20 +175579,6 @@
             "x-stainless-nominal": false,
             "deprecated": true,
             "x-stainless-deprecation-message": "Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information."
-          },
-          {
-            "const": "claude-sonnet-4-5",
-            "description": "High-performance model for agents and coding",
-            "x-stainless-nominal": false,
-            "deprecated": true,
-            "x-stainless-deprecation-message": "Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information."
-          },
-          {
-            "const": "claude-sonnet-4-5-20250929",
-            "description": "High-performance model for agents and coding",
-            "x-stainless-nominal": false,
-            "deprecated": true,
-            "x-stainless-deprecation-message": "Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information."
           },
           {
             "type": "string"
@@ -192367,6 +192434,21 @@
         ],
         "title": "ApiKeyOrganizationScope"
       },
+      "BetaApiKeyRequesterUnconfirmedErrorDetails": {
+        "properties": {
+          "error_code": {
+            "type": "string",
+            "const": "api_key_requester_unconfirmed",
+            "title": "Error Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error_code"
+        ],
+        "title": "ApiKeyRequesterUnconfirmedErrorDetails",
+        "description": "The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the \u0060request_id\u0060 from this response."
+      },
       "BetaApiKeyServiceAccountActor": {
         "properties": {
           "service_account_id": {
@@ -201536,6 +201618,21 @@
         ],
         "title": "RemoveFederationRuleWorkspaceResponse"
       },
+      "BetaReportPageTooLargeErrorDetails": {
+        "properties": {
+          "error_code": {
+            "type": "string",
+            "const": "report_page_too_large",
+            "title": "Error Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error_code"
+        ],
+        "title": "ReportPageTooLargeErrorDetails",
+        "description": "The requested page of the report has more usage than one page can hold. Send a lower \u0060limit\u0060 and page through the rest."
+      },
       "BetaRequestBodyTimeoutErrorDetails": {
         "properties": {
           "error_code": {
@@ -203527,6 +203624,21 @@
         ],
         "title": "TokenUsage"
       },
+      "BetaTooManyReportGroupsErrorDetails": {
+        "properties": {
+          "error_code": {
+            "type": "string",
+            "const": "too_many_report_groups",
+            "title": "Error Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error_code"
+        ],
+        "title": "TooManyReportGroupsErrorDetails",
+        "description": "A day in the report has usage in more groups than the report can return. The error message names the endpoint to use instead."
+      },
       "BetaTranscriptsStorageRequiredErrorDetails": {
         "properties": {
           "error_code": {
@@ -204087,6 +204199,21 @@
         ],
         "title": "UserActorSchema",
         "description": "A user within the organization. \u0060name\u0060 and \u0060email_address\u0060 are\nnull when the underlying account is unavailable or has been deleted;\n\u0060deleted\u0060 is true only for deleted accounts."
+      },
+      "BetaUserProfileClearedErrorDetails": {
+        "properties": {
+          "error_code": {
+            "type": "string",
+            "const": "user_profile_cleared",
+            "title": "Error Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error_code"
+        ],
+        "title": "UserProfileClearedErrorDetails",
+        "description": "Deleting a user profile removed it from the Workspace, and a user profile can\u0027t be attached to that Workspace again. Create a new Workspace for the user profile."
       },
       "BetaUserProfileNotFoundErrorDetails": {
         "properties": {
@@ -208138,6 +208265,21 @@
           "type"
         ],
         "title": "ApiKeyOrganizationScope"
+      },
+      "ApiKeyRequesterUnconfirmedErrorDetails": {
+        "properties": {
+          "error_code": {
+            "type": "string",
+            "const": "api_key_requester_unconfirmed",
+            "title": "Error Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error_code"
+        ],
+        "title": "ApiKeyRequesterUnconfirmedErrorDetails",
+        "description": "The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the \u0060request_id\u0060 from this response."
       },
       "ApiKeyServiceAccountActor": {
         "properties": {
@@ -213474,6 +213616,21 @@
         ],
         "title": "UserActorSchema",
         "description": "A user within the organization. \u0060name\u0060 and \u0060email_address\u0060 are\nnull when the underlying account is unavailable or has been deleted;\n\u0060deleted\u0060 is true only for deleted accounts."
+      },
+      "UserProfileClearedErrorDetails": {
+        "properties": {
+          "error_code": {
+            "type": "string",
+            "const": "user_profile_cleared",
+            "title": "Error Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error_code"
+        ],
+        "title": "UserProfileClearedErrorDetails",
+        "description": "Deleting a user profile removed it from the Workspace, and a user profile can\u0027t be attached to that Workspace again. Create a new Workspace for the user profile."
       },
       "UserProfileNotFoundErrorDetails": {
         "properties": {

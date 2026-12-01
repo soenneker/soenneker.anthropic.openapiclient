@@ -18,10 +18,10 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Service_accounts.It
         /// <summary>Machine-readable detail about the cause of the error. `error_code` names the cause; branch on it rather than on `message`. Absent when the error has no code. Treat an unrecognized `error_code` as the bare `type`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Anthropic.OpenApiClient.Models.SandboxEgressRestrictedErrorDetails? Details { get; set; }
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Service_accounts.Item.Archive.ServiceAccount403Error_error.ServiceAccount403Error_error_details? Details { get; set; }
 #nullable restore
 #else
-        public global::Soenneker.Anthropic.OpenApiClient.Models.SandboxEgressRestrictedErrorDetails Details { get; set; }
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Service_accounts.Item.Archive.ServiceAccount403Error_error.ServiceAccount403Error_error_details Details { get; set; }
 #endif
         /// <summary>A human-readable explanation of the error. Its wording can change, so don&apos;t match on it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -66,7 +66,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Service_accounts.It
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "details", n => { Details = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.SandboxEgressRestrictedErrorDetails>(global::Soenneker.Anthropic.OpenApiClient.Models.SandboxEgressRestrictedErrorDetails.CreateFromDiscriminatorValue); } },
+                { "details", n => { Details = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Service_accounts.Item.Archive.ServiceAccount403Error_error.ServiceAccount403Error_error_details>(global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Service_accounts.Item.Archive.ServiceAccount403Error_error.ServiceAccount403Error_error_details.CreateFromDiscriminatorValue); } },
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
@@ -78,10 +78,76 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Service_accounts.It
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.SandboxEgressRestrictedErrorDetails>("details", Details);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Service_accounts.Item.Archive.ServiceAccount403Error_error.ServiceAccount403Error_error_details>("details", Details);
             writer.WriteStringValue("message", Message);
             writer.WriteStringValue("type", Type);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.ApiKeyRequesterUnconfirmedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.SandboxEgressRestrictedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Service_accounts.Item.Archive.ServiceAccount403Error_error_detailsMember1"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class ServiceAccount403Error_error_details : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.ApiKeyRequesterUnconfirmedErrorDetails"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.ApiKeyRequesterUnconfirmedErrorDetails? ApiKeyRequesterUnconfirmedErrorDetails { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.ApiKeyRequesterUnconfirmedErrorDetails ApiKeyRequesterUnconfirmedErrorDetails { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.SandboxEgressRestrictedErrorDetails"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.SandboxEgressRestrictedErrorDetails? SandboxEgressRestrictedErrorDetails { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.SandboxEgressRestrictedErrorDetails SandboxEgressRestrictedErrorDetails { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Service_accounts.Item.Archive.ServiceAccount403Error_error_detailsMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Service_accounts.Item.Archive.ServiceAccount403Error_error_detailsMember1? ServiceAccount403ErrorErrorDetailsMember1 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Service_accounts.Item.Archive.ServiceAccount403Error_error_detailsMember1 ServiceAccount403ErrorErrorDetailsMember1 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Service_accounts.Item.Archive.ServiceAccount403Error_error.ServiceAccount403Error_error_details"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Service_accounts.Item.Archive.ServiceAccount403Error_error.ServiceAccount403Error_error_details CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Service_accounts.Item.Archive.ServiceAccount403Error_error.ServiceAccount403Error_error_details();
+                result.ApiKeyRequesterUnconfirmedErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.ApiKeyRequesterUnconfirmedErrorDetails();
+                result.SandboxEgressRestrictedErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.SandboxEgressRestrictedErrorDetails();
+                result.ServiceAccount403ErrorErrorDetailsMember1 = new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Service_accounts.Item.Archive.ServiceAccount403Error_error_detailsMember1();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(ApiKeyRequesterUnconfirmedErrorDetails != null || SandboxEgressRestrictedErrorDetails != null || ServiceAccount403ErrorErrorDetailsMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ApiKeyRequesterUnconfirmedErrorDetails, SandboxEgressRestrictedErrorDetails, ServiceAccount403ErrorErrorDetailsMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.ApiKeyRequesterUnconfirmedErrorDetails>(null, ApiKeyRequesterUnconfirmedErrorDetails, SandboxEgressRestrictedErrorDetails, ServiceAccount403ErrorErrorDetailsMember1);
+            }
         }
     }
 }
