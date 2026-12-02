@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item;
 using Soenneker.Anthropic.OpenApiClient.V1.Sessions.WithSession_idBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Sessions.WithSession_idBetaTrueBedrockTrue;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -17,7 +18,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Sessions
     public partial class SessionsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.Anthropic.OpenApiClient.v1.sessions.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">Session ID to list events for.</param>
         /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.WithSession_ItemRequestBuilder"/></returns>
         public global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.WithSession_ItemRequestBuilder this[string position]
         {
@@ -53,6 +54,16 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Sessions
         {
             if(string.IsNullOrEmpty(session_id)) throw new ArgumentNullException(nameof(session_id));
             return new global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.WithSession_idBetaTrue.WithSession_idBetaTrueRequestBuilder(PathParameters, RequestAdapter, session_id);
+        }
+        /// <summary>
+        /// Builds and executes requests for operations under \v1\sessions\{session_id}?beta=true&amp;bedrock=true
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.WithSession_idBetaTrueBedrockTrue.WithSession_idBetaTrueBedrockTrueRequestBuilder"/></returns>
+        /// <param name="session_id">Unique identifier of the session to retrieve.</param>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.WithSession_idBetaTrueBedrockTrue.WithSession_idBetaTrueBedrockTrueRequestBuilder WithSession_idBetaTrueBedrockTrue(string session_id)
+        {
+            if(string.IsNullOrEmpty(session_id)) throw new ArgumentNullException(nameof(session_id));
+            return new global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.WithSession_idBetaTrueBedrockTrue.WithSession_idBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter, session_id);
         }
     }
 }

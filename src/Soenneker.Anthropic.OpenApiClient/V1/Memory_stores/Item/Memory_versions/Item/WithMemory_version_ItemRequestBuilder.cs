@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versions.Item.RedactBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versions.Item.RedactBetaTrueBedrockTrue;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -19,6 +20,11 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_version
         public global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versions.Item.RedactBetaTrue.RedactBetaTrueRequestBuilder RedactBetaTrue
         {
             get => new global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versions.Item.RedactBetaTrue.RedactBetaTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The redactBetaTrueBedrockTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versions.Item.RedactBetaTrueBedrockTrue.RedactBetaTrueBedrockTrueRequestBuilder RedactBetaTrueBedrockTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versions.Item.RedactBetaTrueBedrockTrue.RedactBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versions.Item.WithMemory_version_ItemRequestBuilder"/> and sets the default values.

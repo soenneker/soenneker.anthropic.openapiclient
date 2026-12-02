@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item;
 using Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.WithThread_idBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.WithThread_idBetaTrueBedrockTrue;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -17,7 +18,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads
     public partial class ThreadsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.Anthropic.OpenApiClient.v1.sessions.item.threads.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">Thread ID to list events for.</param>
         /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.WithThread_ItemRequestBuilder"/></returns>
         public global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.WithThread_ItemRequestBuilder this[string position]
         {
@@ -53,6 +54,16 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads
         {
             if(string.IsNullOrEmpty(thread_id)) throw new ArgumentNullException(nameof(thread_id));
             return new global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.WithThread_idBetaTrue.WithThread_idBetaTrueRequestBuilder(PathParameters, RequestAdapter, thread_id);
+        }
+        /// <summary>
+        /// Builds and executes requests for operations under \v1\sessions\{session_id}\threads\{thread_id}?beta=true&amp;bedrock=true
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.WithThread_idBetaTrueBedrockTrue.WithThread_idBetaTrueBedrockTrueRequestBuilder"/></returns>
+        /// <param name="thread_id">Unique identifier of the thread to retrieve.</param>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.WithThread_idBetaTrueBedrockTrue.WithThread_idBetaTrueBedrockTrueRequestBuilder WithThread_idBetaTrueBedrockTrue(string thread_id)
+        {
+            if(string.IsNullOrEmpty(thread_id)) throw new ArgumentNullException(nameof(thread_id));
+            return new global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.WithThread_idBetaTrueBedrockTrue.WithThread_idBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter, thread_id);
         }
     }
 }

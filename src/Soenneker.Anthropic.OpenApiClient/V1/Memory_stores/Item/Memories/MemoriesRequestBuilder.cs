@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memories.WithMemory_idBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memories.WithMemory_idBetaTrueBedrockTrue;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -40,6 +41,16 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memories
         {
             if(string.IsNullOrEmpty(memory_id)) throw new ArgumentNullException(nameof(memory_id));
             return new global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memories.WithMemory_idBetaTrue.WithMemory_idBetaTrueRequestBuilder(PathParameters, RequestAdapter, memory_id);
+        }
+        /// <summary>
+        /// Builds and executes requests for operations under \v1\memory_stores\{memory_store_id}\memories\{memory_id}?beta=true&amp;bedrock=true
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memories.WithMemory_idBetaTrueBedrockTrue.WithMemory_idBetaTrueBedrockTrueRequestBuilder"/></returns>
+        /// <param name="memory_id">The ID of the memory to retrieve (`mem_...`).</param>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memories.WithMemory_idBetaTrueBedrockTrue.WithMemory_idBetaTrueBedrockTrueRequestBuilder WithMemory_idBetaTrueBedrockTrue(string memory_id)
+        {
+            if(string.IsNullOrEmpty(memory_id)) throw new ArgumentNullException(nameof(memory_id));
+            return new global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memories.WithMemory_idBetaTrueBedrockTrue.WithMemory_idBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter, memory_id);
         }
     }
 }

@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Anthropic.OpenApiClient.V1.Agents.Item;
 using Soenneker.Anthropic.OpenApiClient.V1.Agents.WithAgent_idBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Agents.WithAgent_idBetaTrueBedrockTrue;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -53,6 +54,16 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Agents
         {
             if(string.IsNullOrEmpty(agent_id)) throw new ArgumentNullException(nameof(agent_id));
             return new global::Soenneker.Anthropic.OpenApiClient.V1.Agents.WithAgent_idBetaTrue.WithAgent_idBetaTrueRequestBuilder(PathParameters, RequestAdapter, agent_id);
+        }
+        /// <summary>
+        /// Builds and executes requests for operations under \v1\agents\{agent_id}?beta=true&amp;bedrock=true
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Agents.WithAgent_idBetaTrueBedrockTrue.WithAgent_idBetaTrueBedrockTrueRequestBuilder"/></returns>
+        /// <param name="agent_id">Unique identifier of the agent to retrieve.</param>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Agents.WithAgent_idBetaTrueBedrockTrue.WithAgent_idBetaTrueBedrockTrueRequestBuilder WithAgent_idBetaTrueBedrockTrue(string agent_id)
+        {
+            if(string.IsNullOrEmpty(agent_id)) throw new ArgumentNullException(nameof(agent_id));
+            return new global::Soenneker.Anthropic.OpenApiClient.V1.Agents.WithAgent_idBetaTrueBedrockTrue.WithAgent_idBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter, agent_id);
         }
     }
 }

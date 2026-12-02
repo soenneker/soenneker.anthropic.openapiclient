@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item;
 using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.WithMemory_store_idBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.WithMemory_store_idBetaTrueBedrockTrue;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -53,6 +54,16 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Memory_stores
         {
             if(string.IsNullOrEmpty(memory_store_id)) throw new ArgumentNullException(nameof(memory_store_id));
             return new global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.WithMemory_store_idBetaTrue.WithMemory_store_idBetaTrueRequestBuilder(PathParameters, RequestAdapter, memory_store_id);
+        }
+        /// <summary>
+        /// Builds and executes requests for operations under \v1\memory_stores\{memory_store_id}?beta=true&amp;bedrock=true
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.WithMemory_store_idBetaTrueBedrockTrue.WithMemory_store_idBetaTrueBedrockTrueRequestBuilder"/></returns>
+        /// <param name="memory_store_id">The ID of the memory store to retrieve (`memstore_...`).</param>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.WithMemory_store_idBetaTrueBedrockTrue.WithMemory_store_idBetaTrueBedrockTrueRequestBuilder WithMemory_store_idBetaTrueBedrockTrue(string memory_store_id)
+        {
+            if(string.IsNullOrEmpty(memory_store_id)) throw new ArgumentNullException(nameof(memory_store_id));
+            return new global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.WithMemory_store_idBetaTrueBedrockTrue.WithMemory_store_idBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter, memory_store_id);
         }
     }
 }

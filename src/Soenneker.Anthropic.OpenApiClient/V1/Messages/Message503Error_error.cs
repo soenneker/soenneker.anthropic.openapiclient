@@ -18,10 +18,10 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages
         /// <summary>Machine-readable detail about the cause of the error. `error_code` names the cause; branch on it rather than on `message`. Absent when the error has no code. Treat an unrecognized `error_code` as the bare `type`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Anthropic.OpenApiClient.Models.CmekKeyUnreachableErrorDetails? Details { get; set; }
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Message503Error_error.Message503Error_error_details? Details { get; set; }
 #nullable restore
 #else
-        public global::Soenneker.Anthropic.OpenApiClient.Models.CmekKeyUnreachableErrorDetails Details { get; set; }
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Message503Error_error.Message503Error_error_details Details { get; set; }
 #endif
         /// <summary>A human-readable explanation of the error. Its wording can change, so don&apos;t match on it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -66,7 +66,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "details", n => { Details = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.CmekKeyUnreachableErrorDetails>(global::Soenneker.Anthropic.OpenApiClient.Models.CmekKeyUnreachableErrorDetails.CreateFromDiscriminatorValue); } },
+                { "details", n => { Details = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Message503Error_error.Message503Error_error_details>(global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Message503Error_error.Message503Error_error_details.CreateFromDiscriminatorValue); } },
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
@@ -78,10 +78,76 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.CmekKeyUnreachableErrorDetails>("details", Details);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Message503Error_error.Message503Error_error_details>("details", Details);
             writer.WriteStringValue("message", Message);
             writer.WriteStringValue("type", Type);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.CmekKeyUnreachableErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.StorageNotReadyErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Message503Error_error_detailsMember1"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class Message503Error_error_details : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.CmekKeyUnreachableErrorDetails"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.CmekKeyUnreachableErrorDetails? CmekKeyUnreachableErrorDetails { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.CmekKeyUnreachableErrorDetails CmekKeyUnreachableErrorDetails { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Message503Error_error_detailsMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Message503Error_error_detailsMember1? Message503ErrorErrorDetailsMember1 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Message503Error_error_detailsMember1 Message503ErrorErrorDetailsMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.StorageNotReadyErrorDetails"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.StorageNotReadyErrorDetails? StorageNotReadyErrorDetails { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.StorageNotReadyErrorDetails StorageNotReadyErrorDetails { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Message503Error_error.Message503Error_error_details"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Message503Error_error.Message503Error_error_details CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Message503Error_error.Message503Error_error_details();
+                result.CmekKeyUnreachableErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.CmekKeyUnreachableErrorDetails();
+                result.Message503ErrorErrorDetailsMember1 = new global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Message503Error_error_detailsMember1();
+                result.StorageNotReadyErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.StorageNotReadyErrorDetails();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(CmekKeyUnreachableErrorDetails != null || Message503ErrorErrorDetailsMember1 != null || StorageNotReadyErrorDetails != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CmekKeyUnreachableErrorDetails, Message503ErrorErrorDetailsMember1, StorageNotReadyErrorDetails);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.CmekKeyUnreachableErrorDetails>(null, CmekKeyUnreachableErrorDetails, Message503ErrorErrorDetailsMember1, StorageNotReadyErrorDetails);
+            }
         }
     }
 }

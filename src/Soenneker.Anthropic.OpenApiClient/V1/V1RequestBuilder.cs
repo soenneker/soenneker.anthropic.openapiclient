@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Anthropic.OpenApiClient.V1.Agents;
 using Soenneker.Anthropic.OpenApiClient.V1.AgentsBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.AgentsBetaTrueBedrockTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Compliance;
 using Soenneker.Anthropic.OpenApiClient.V1.Deployment_runs;
 using Soenneker.Anthropic.OpenApiClient.V1.Deployment_runsBetaTrue;
@@ -17,6 +18,7 @@ using Soenneker.Anthropic.OpenApiClient.V1.Files;
 using Soenneker.Anthropic.OpenApiClient.V1.FilesBetaTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores;
 using Soenneker.Anthropic.OpenApiClient.V1.Memory_storesBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Memory_storesBetaTrueBedrockTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Messages;
 using Soenneker.Anthropic.OpenApiClient.V1.MessagesBetaTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.ModelsBetaTrue;
@@ -24,6 +26,7 @@ using Soenneker.Anthropic.OpenApiClient.V1.ModelsRequests;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations;
 using Soenneker.Anthropic.OpenApiClient.V1.Sessions;
 using Soenneker.Anthropic.OpenApiClient.V1.SessionsBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.SessionsBetaTrueBedrockTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Skills;
 using Soenneker.Anthropic.OpenApiClient.V1.SkillsBetaTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Tunnels;
@@ -53,6 +56,11 @@ namespace Soenneker.Anthropic.OpenApiClient.V1
         public global::Soenneker.Anthropic.OpenApiClient.V1.AgentsBetaTrue.AgentsBetaTrueRequestBuilder AgentsBetaTrue
         {
             get => new global::Soenneker.Anthropic.OpenApiClient.V1.AgentsBetaTrue.AgentsBetaTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The agentsBetaTrueBedrockTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.AgentsBetaTrueBedrockTrue.AgentsBetaTrueBedrockTrueRequestBuilder AgentsBetaTrueBedrockTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.AgentsBetaTrueBedrockTrue.AgentsBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The compliance property</summary>
         public global::Soenneker.Anthropic.OpenApiClient.V1.Compliance.ComplianceRequestBuilder Compliance
@@ -119,6 +127,11 @@ namespace Soenneker.Anthropic.OpenApiClient.V1
         {
             get => new global::Soenneker.Anthropic.OpenApiClient.V1.Memory_storesBetaTrue.Memory_storesBetaTrueRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The memory_storesBetaTrueBedrockTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Memory_storesBetaTrueBedrockTrue.Memory_storesBetaTrueBedrockTrueRequestBuilder Memory_storesBetaTrueBedrockTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Memory_storesBetaTrueBedrockTrue.Memory_storesBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The messages property</summary>
         public global::Soenneker.Anthropic.OpenApiClient.V1.Messages.MessagesRequestBuilder Messages
         {
@@ -153,6 +166,11 @@ namespace Soenneker.Anthropic.OpenApiClient.V1
         public global::Soenneker.Anthropic.OpenApiClient.V1.SessionsBetaTrue.SessionsBetaTrueRequestBuilder SessionsBetaTrue
         {
             get => new global::Soenneker.Anthropic.OpenApiClient.V1.SessionsBetaTrue.SessionsBetaTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The sessionsBetaTrueBedrockTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.SessionsBetaTrueBedrockTrue.SessionsBetaTrueBedrockTrueRequestBuilder SessionsBetaTrueBedrockTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.SessionsBetaTrueBedrockTrue.SessionsBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The skills property</summary>
         public global::Soenneker.Anthropic.OpenApiClient.V1.Skills.SkillsRequestBuilder Skills
