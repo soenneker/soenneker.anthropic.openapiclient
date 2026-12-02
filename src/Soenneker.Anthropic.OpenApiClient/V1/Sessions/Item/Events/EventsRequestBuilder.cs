@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Events.StreamBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Events.StreamBetaTrueBedrockTrue;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -19,6 +20,11 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Events
         public global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Events.StreamBetaTrue.StreamBetaTrueRequestBuilder StreamBetaTrue
         {
             get => new global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Events.StreamBetaTrue.StreamBetaTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The streamBetaTrueBedrockTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Events.StreamBetaTrueBedrockTrue.StreamBetaTrueBedrockTrueRequestBuilder StreamBetaTrueBedrockTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Events.StreamBetaTrueBedrockTrue.StreamBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Events.EventsRequestBuilder"/> and sets the default values.

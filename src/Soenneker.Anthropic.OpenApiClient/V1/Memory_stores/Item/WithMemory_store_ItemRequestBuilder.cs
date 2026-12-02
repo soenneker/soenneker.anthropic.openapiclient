@@ -3,10 +3,13 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.ArchiveBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.ArchiveBetaTrueBedrockTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memories;
 using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.MemoriesBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.MemoriesBetaTrueBedrockTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versions;
 using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versionsBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versionsBetaTrueBedrockTrue;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -24,6 +27,11 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item
         {
             get => new global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.ArchiveBetaTrue.ArchiveBetaTrueRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The archiveBetaTrueBedrockTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.ArchiveBetaTrueBedrockTrue.ArchiveBetaTrueBedrockTrueRequestBuilder ArchiveBetaTrueBedrockTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.ArchiveBetaTrueBedrockTrue.ArchiveBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The memories property</summary>
         public global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memories.MemoriesRequestBuilder Memories
         {
@@ -34,6 +42,11 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item
         {
             get => new global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.MemoriesBetaTrue.MemoriesBetaTrueRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The memoriesBetaTrueBedrockTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.MemoriesBetaTrueBedrockTrue.MemoriesBetaTrueBedrockTrueRequestBuilder MemoriesBetaTrueBedrockTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.MemoriesBetaTrueBedrockTrue.MemoriesBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The memory_versions property</summary>
         public global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versions.Memory_versionsRequestBuilder Memory_versions
         {
@@ -43,6 +56,11 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item
         public global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versionsBetaTrue.Memory_versionsBetaTrueRequestBuilder Memory_versionsBetaTrue
         {
             get => new global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versionsBetaTrue.Memory_versionsBetaTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The memory_versionsBetaTrueBedrockTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versionsBetaTrueBedrockTrue.Memory_versionsBetaTrueBedrockTrueRequestBuilder Memory_versionsBetaTrueBedrockTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versionsBetaTrueBedrockTrue.Memory_versionsBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.WithMemory_store_ItemRequestBuilder"/> and sets the default values.

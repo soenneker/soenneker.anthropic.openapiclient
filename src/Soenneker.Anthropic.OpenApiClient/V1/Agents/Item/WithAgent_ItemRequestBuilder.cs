@@ -3,7 +3,9 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Anthropic.OpenApiClient.V1.Agents.Item.ArchiveBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Agents.Item.ArchiveBetaTrueBedrockTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Agents.Item.VersionsBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Agents.Item.VersionsBetaTrueBedrockTrue;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -21,10 +23,20 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Agents.Item
         {
             get => new global::Soenneker.Anthropic.OpenApiClient.V1.Agents.Item.ArchiveBetaTrue.ArchiveBetaTrueRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The archiveBetaTrueBedrockTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Agents.Item.ArchiveBetaTrueBedrockTrue.ArchiveBetaTrueBedrockTrueRequestBuilder ArchiveBetaTrueBedrockTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Agents.Item.ArchiveBetaTrueBedrockTrue.ArchiveBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The versionsBetaTrue property</summary>
         public global::Soenneker.Anthropic.OpenApiClient.V1.Agents.Item.VersionsBetaTrue.VersionsBetaTrueRequestBuilder VersionsBetaTrue
         {
             get => new global::Soenneker.Anthropic.OpenApiClient.V1.Agents.Item.VersionsBetaTrue.VersionsBetaTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The versionsBetaTrueBedrockTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Agents.Item.VersionsBetaTrueBedrockTrue.VersionsBetaTrueBedrockTrueRequestBuilder VersionsBetaTrueBedrockTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Agents.Item.VersionsBetaTrueBedrockTrue.VersionsBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Agents.Item.WithAgent_ItemRequestBuilder"/> and sets the default values.

@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versions.Item;
 using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versions.WithMemory_version_idBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versions.WithMemory_version_idBetaTrueBedrockTrue;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -53,6 +54,16 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_version
         {
             if(string.IsNullOrEmpty(memory_version_id)) throw new ArgumentNullException(nameof(memory_version_id));
             return new global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versions.WithMemory_version_idBetaTrue.WithMemory_version_idBetaTrueRequestBuilder(PathParameters, RequestAdapter, memory_version_id);
+        }
+        /// <summary>
+        /// Builds and executes requests for operations under \v1\memory_stores\{memory_store_id}\memory_versions\{memory_version_id}?beta=true&amp;bedrock=true
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versions.WithMemory_version_idBetaTrueBedrockTrue.WithMemory_version_idBetaTrueBedrockTrueRequestBuilder"/></returns>
+        /// <param name="memory_version_id">The ID of the memory version to retrieve (`memver_...`).</param>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versions.WithMemory_version_idBetaTrueBedrockTrue.WithMemory_version_idBetaTrueBedrockTrueRequestBuilder WithMemory_version_idBetaTrueBedrockTrue(string memory_version_id)
+        {
+            if(string.IsNullOrEmpty(memory_version_id)) throw new ArgumentNullException(nameof(memory_version_id));
+            return new global::Soenneker.Anthropic.OpenApiClient.V1.Memory_stores.Item.Memory_versions.WithMemory_version_idBetaTrueBedrockTrue.WithMemory_version_idBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter, memory_version_id);
         }
     }
 }

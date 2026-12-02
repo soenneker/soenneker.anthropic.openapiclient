@@ -3,8 +3,11 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.ArchiveBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.ArchiveBetaTrueBedrockTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.EventsBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.EventsBetaTrueBedrockTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.StreamBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.StreamBetaTrueBedrockTrue;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -22,15 +25,30 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item
         {
             get => new global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.ArchiveBetaTrue.ArchiveBetaTrueRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The archiveBetaTrueBedrockTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.ArchiveBetaTrueBedrockTrue.ArchiveBetaTrueBedrockTrueRequestBuilder ArchiveBetaTrueBedrockTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.ArchiveBetaTrueBedrockTrue.ArchiveBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The eventsBetaTrue property</summary>
         public global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.EventsBetaTrue.EventsBetaTrueRequestBuilder EventsBetaTrue
         {
             get => new global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.EventsBetaTrue.EventsBetaTrueRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The eventsBetaTrueBedrockTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.EventsBetaTrueBedrockTrue.EventsBetaTrueBedrockTrueRequestBuilder EventsBetaTrueBedrockTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.EventsBetaTrueBedrockTrue.EventsBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The streamBetaTrue property</summary>
         public global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.StreamBetaTrue.StreamBetaTrueRequestBuilder StreamBetaTrue
         {
             get => new global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.StreamBetaTrue.StreamBetaTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The streamBetaTrueBedrockTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.StreamBetaTrueBedrockTrue.StreamBetaTrueBedrockTrueRequestBuilder StreamBetaTrueBedrockTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.StreamBetaTrueBedrockTrue.StreamBetaTrueBedrockTrueRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.WithThread_ItemRequestBuilder"/> and sets the default values.
