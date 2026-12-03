@@ -20,7 +20,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public List<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMCPToolConfig> Configs { get; set; }
 #endif
-        /// <summary>Resolved default configuration for all tools from an MCP server.</summary>
+        /// <summary>The default_config property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMCPToolsetDefaultConfig? DefaultConfig { get; set; }

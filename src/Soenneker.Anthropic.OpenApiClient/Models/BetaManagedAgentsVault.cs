@@ -21,7 +21,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTimestamp ArchivedAt { get; set; }
 #endif
-        /// <summary>A timestamp in RFC 3339 format</summary>
+        /// <summary>The created_at property</summary>
         public DateTimeOffset? CreatedAt { get; set; }
         /// <summary>Human-readable name for the vault.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -55,7 +55,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public string Type { get; set; }
 #endif
-        /// <summary>A timestamp in RFC 3339 format</summary>
+        /// <summary>The updated_at property</summary>
         public DateTimeOffset? UpdatedAt { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
     /// <summary>
-    /// Does the incoming JWT qualify?All populated fields must pass; omitted fields are skipped. At least oneof `subject_prefix` (other than a wildcard-only value like `*`), `claims`,or `condition` is required; `audience` alone is not sufficient.
+    /// Does the incoming JWT qualify?All populated fields must pass; omitted fields are skipped. At least oneof `subject_prefix` (other than a wildcard-only value like `*`), `claims`,or `condition` is required; `audience` alone is not sufficient, and neitheris an `iss` entry in `claims` that equals the issuer&apos;s own `issuer_url`,which narrows nothing.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RuleMatch : IParsable

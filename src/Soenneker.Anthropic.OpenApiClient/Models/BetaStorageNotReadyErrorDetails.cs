@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
     /// <summary>
-    /// This workspace isn&apos;t ready yet: it&apos;s still being connected to its storage. Try again in a few minutes.
+    /// This workspace isn&apos;t ready yet: it&apos;s still being connected to its storage. Try again in a minute.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BetaStorageNotReadyErrorDetails : IAdditionalDataHolder, IParsable

@@ -29,7 +29,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsCredentialAuth Auth { get; set; }
 #endif
-        /// <summary>A timestamp in RFC 3339 format</summary>
+        /// <summary>The created_at property</summary>
         public DateTimeOffset? CreatedAt { get; set; }
         /// <summary>Human-readable name for the credential.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -63,7 +63,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public string Type { get; set; }
 #endif
-        /// <summary>A timestamp in RFC 3339 format</summary>
+        /// <summary>The updated_at property</summary>
         public DateTimeOffset? UpdatedAt { get; set; }
         /// <summary>Identifier of the vault this credential belongs to.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

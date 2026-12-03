@@ -15,7 +15,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
     {
         /// <summary>The enabled property</summary>
         public bool? Enabled { get; set; }
-        /// <summary>Permission policy for tool execution.</summary>
+        /// <summary>The permission_policy property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsPermissionPolicy? PermissionPolicy { get; set; }

@@ -38,7 +38,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public string IssuerId { get; set; }
 #endif
-        /// <summary>Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient.</summary>
+        /// <summary>Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient, and neither is an `iss` entry in `claims` that equals the issuer&apos;s own `issuer_url`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.RuleMatch? Match { get; set; }

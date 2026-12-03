@@ -17,7 +17,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         public bool? Enabled { get; set; }
         /// <summary>Memory tool identifier. `memory_list`, `memory_read` and `memory_search` read. `memory_write`, `memory_str_replace`, `memory_append` and `memory_delete` write.</summary>
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMemoryToolName? Name { get; set; }
-        /// <summary>Permission policy for tool execution.</summary>
+        /// <summary>The permission_policy property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsPermissionPolicy? PermissionPolicy { get; set; }

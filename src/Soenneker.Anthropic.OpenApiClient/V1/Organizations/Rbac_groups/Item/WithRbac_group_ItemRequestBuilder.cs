@@ -46,7 +46,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Rbac_groups.Item
         {
         }
         /// <summary>
-        /// Delete an RBAC Group. Groups provisioned by an identity provider (source type `&quot;scim&quot;`) cannot be deleted via the API while an organization in the tenant uses SCIM provisioning.The RBAC Groups API is available to Claude Enterprise organizations only.
+        /// Delete an RBAC Group. Groups provisioned by an identity provider (source type `&quot;scim&quot;`) cannot be deleted via the API while a directory is connected.The RBAC Groups API is available to Claude Enterprise organizations only.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.DeleteRbacGroupResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -152,7 +152,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Rbac_groups.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Anthropic.OpenApiClient.Models.RbacGroup>(requestInfo, global::Soenneker.Anthropic.OpenApiClient.Models.RbacGroup.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update an RBAC Group&apos;s name. Groups provisioned by an identity provider (source type `&quot;scim&quot;`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.The RBAC Groups API is available to Claude Enterprise organizations only.
+        /// Update an RBAC Group&apos;s name. Groups provisioned by an identity provider (source type `&quot;scim&quot;`) cannot be modified via the API.The RBAC Groups API is available to Claude Enterprise organizations only.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.RbacGroup"/></returns>
         /// <param name="body">The request body</param>
@@ -207,7 +207,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Rbac_groups.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Anthropic.OpenApiClient.Models.RbacGroup>(requestInfo, global::Soenneker.Anthropic.OpenApiClient.Models.RbacGroup.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete an RBAC Group. Groups provisioned by an identity provider (source type `&quot;scim&quot;`) cannot be deleted via the API while an organization in the tenant uses SCIM provisioning.The RBAC Groups API is available to Claude Enterprise organizations only.
+        /// Delete an RBAC Group. Groups provisioned by an identity provider (source type `&quot;scim&quot;`) cannot be deleted via the API while a directory is connected.The RBAC Groups API is available to Claude Enterprise organizations only.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -245,7 +245,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Rbac_groups.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update an RBAC Group&apos;s name. Groups provisioned by an identity provider (source type `&quot;scim&quot;`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.The RBAC Groups API is available to Claude Enterprise organizations only.
+        /// Update an RBAC Group&apos;s name. Groups provisioned by an identity provider (source type `&quot;scim&quot;`) cannot be modified via the API.The RBAC Groups API is available to Claude Enterprise organizations only.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

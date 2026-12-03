@@ -101,7 +101,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Rbac_groups.Item.Me
             return await RequestAdapter.SendAsync<global::Soenneker.Anthropic.OpenApiClient.Models.RbacGroupMemberList>(requestInfo, global::Soenneker.Anthropic.OpenApiClient.Models.RbacGroupMemberList.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `&quot;scim&quot;`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.The RBAC Groups API is available to Claude Enterprise organizations only.
+        /// Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `&quot;scim&quot;`) cannot be modified via the API.The RBAC Groups API is available to Claude Enterprise organizations only.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.RbacGroupMember"/></returns>
         /// <param name="body">The request body</param>
@@ -175,7 +175,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Rbac_groups.Item.Me
             return requestInfo;
         }
         /// <summary>
-        /// Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `&quot;scim&quot;`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.The RBAC Groups API is available to Claude Enterprise organizations only.
+        /// Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `&quot;scim&quot;`) cannot be modified via the API.The RBAC Groups API is available to Claude Enterprise organizations only.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

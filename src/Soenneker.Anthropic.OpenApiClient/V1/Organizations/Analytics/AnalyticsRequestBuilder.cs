@@ -11,6 +11,7 @@ using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.CostBetaTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.Cost_reportBetaTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.Plugins;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.PluginsBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.ProjectsBetaTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.Skills;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.SkillsBetaTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.Summaries;
@@ -77,6 +78,11 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics
         public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.PluginsBetaTrue.PluginsBetaTrueRequestBuilder PluginsBetaTrue
         {
             get => new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.PluginsBetaTrue.PluginsBetaTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The projectsBetaTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.ProjectsBetaTrue.ProjectsBetaTrueRequestBuilder ProjectsBetaTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.ProjectsBetaTrue.ProjectsBetaTrueRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The skills property</summary>
         public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.Skills.SkillsRequestBuilder Skills
