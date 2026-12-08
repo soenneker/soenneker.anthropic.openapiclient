@@ -32,7 +32,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaClaudeCodeRbacGroupStatus RbacGroupStatus { get; set; }
 #endif
-        /// <summary>The group&apos;s settings document, or `null` if the stored document is damaged and can no longer be read. Replacing it fixes this.</summary>
+        /// <summary>The group&apos;s settings document, or `null` if it can no longer be read. Replacing it fixes this.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? Settings { get; set; }

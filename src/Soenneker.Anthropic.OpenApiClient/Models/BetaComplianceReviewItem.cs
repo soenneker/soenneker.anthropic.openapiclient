@@ -13,7 +13,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BetaComplianceReviewItem : IParsable
     {
-        /// <summary>For a message, who sent it. Null when no sender was recorded. New types can appear, so accept a type that you don&apos;t know.</summary>
+        /// <summary>For a message, who it is attributed to. Null when no sender was recorded. New types can appear, so accept a type that you don&apos;t know.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaComplianceReviewActor? Actor { get; set; }

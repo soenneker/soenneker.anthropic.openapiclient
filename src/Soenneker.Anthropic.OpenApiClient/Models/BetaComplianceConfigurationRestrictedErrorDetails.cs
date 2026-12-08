@@ -11,8 +11,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
     /// The organization&apos;s compliance configuration does not let Claude Tag store anything new.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class BetaComplianceConfigurationRestrictedErrorDetails : IParsable
+    public partial class BetaComplianceConfigurationRestrictedErrorDetails : IAdditionalDataHolder, IParsable
     {
+        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
+        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The error_code property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -21,6 +23,13 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public string ErrorCode { get; set; }
 #endif
+        /// <summary>
+        /// Instantiates a new <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaComplianceConfigurationRestrictedErrorDetails"/> and sets the default values.
+        /// </summary>
+        public BetaComplianceConfigurationRestrictedErrorDetails()
+        {
+            AdditionalData = new Dictionary<string, object>();
+        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -50,6 +59,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("error_code", ErrorCode);
+            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

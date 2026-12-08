@@ -34,7 +34,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Telemetry_destinati
         {
         }
         /// <summary>
-        /// List the workspaces on a destination&apos;s workspace list, newest entry first.A destination whose `workspaces.type` is `all` doesn&apos;t have a list, so its page is empty. The list includes archived workspaces.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+        /// List the workspaces on a destination&apos;s workspace list, newest entry first.A destination whose `workspaces.type` is `all` doesn&apos;t have a list, so its page is empty. The list includes archived workspaces.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaListTelemetryDestinationWorkspacesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -85,7 +85,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Telemetry_destinati
             return await RequestAdapter.SendAsync<global::Soenneker.Anthropic.OpenApiClient.Models.BetaListTelemetryDestinationWorkspacesResponse>(requestInfo, global::Soenneker.Anthropic.OpenApiClient.Models.BetaListTelemetryDestinationWorkspacesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List the workspaces on a destination&apos;s workspace list, newest entry first.A destination whose `workspaces.type` is `all` doesn&apos;t have a list, so its page is empty. The list includes archived workspaces.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+        /// List the workspaces on a destination&apos;s workspace list, newest entry first.A destination whose `workspaces.type` is `all` doesn&apos;t have a list, so its page is empty. The list includes archived workspaces.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -113,7 +113,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Telemetry_destinati
             return new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Telemetry_destinations.Item.WorkspacesBetaTrue.WorkspacesBetaTrueRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List the workspaces on a destination&apos;s workspace list, newest entry first.A destination whose `workspaces.type` is `all` doesn&apos;t have a list, so its page is empty. The list includes archived workspaces.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+        /// List the workspaces on a destination&apos;s workspace list, newest entry first.A destination whose `workspaces.type` is `all` doesn&apos;t have a list, so its page is empty. The list includes archived workspaces.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WorkspacesBetaTrueRequestBuilderGetQueryParameters 

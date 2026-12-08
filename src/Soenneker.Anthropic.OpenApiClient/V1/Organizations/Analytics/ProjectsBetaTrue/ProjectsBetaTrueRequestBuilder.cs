@@ -34,7 +34,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.ProjectsB
         {
         }
         /// <summary>
-        /// Get per-project activity for a given day, with cursor-based pagination.Returns activity metrics for each project in the new projects experience,sorted by project ID. Classic projects are reported by`/apps/chat/projects` instead. Use `group_by[]` to break projects out permember or per RBAC group, and `filter[]` to scope results; the parameterdescriptions list the supported dimensions. Available to organizations ona Claude Enterprise plan that have these projects turned on; otherorganizations get a 404. Requires an API key with the `read:analytics`scope.
+        /// Get per-project activity for a given day, with cursor-based pagination.Returns activity metrics for each project in the new projects experience,sorted by project ID. Classic projects are reported by`/apps/chat/projects` instead. Use `group_by[]` to break projects out permember or per RBAC group, and `filter[]` to scope results; the parameterdescriptions list the supported dimensions. Available to organizations ona Claude Enterprise plan. Requires an API key with the `read:analytics`scope.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsSessionProjectsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -87,7 +87,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.ProjectsB
             return await RequestAdapter.SendAsync<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsSessionProjectsResponse>(requestInfo, global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsSessionProjectsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get per-project activity for a given day, with cursor-based pagination.Returns activity metrics for each project in the new projects experience,sorted by project ID. Classic projects are reported by`/apps/chat/projects` instead. Use `group_by[]` to break projects out permember or per RBAC group, and `filter[]` to scope results; the parameterdescriptions list the supported dimensions. Available to organizations ona Claude Enterprise plan that have these projects turned on; otherorganizations get a 404. Requires an API key with the `read:analytics`scope.
+        /// Get per-project activity for a given day, with cursor-based pagination.Returns activity metrics for each project in the new projects experience,sorted by project ID. Classic projects are reported by`/apps/chat/projects` instead. Use `group_by[]` to break projects out permember or per RBAC group, and `filter[]` to scope results; the parameterdescriptions list the supported dimensions. Available to organizations ona Claude Enterprise plan. Requires an API key with the `read:analytics`scope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -115,7 +115,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.ProjectsB
             return new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.ProjectsBetaTrue.ProjectsBetaTrueRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get per-project activity for a given day, with cursor-based pagination.Returns activity metrics for each project in the new projects experience,sorted by project ID. Classic projects are reported by`/apps/chat/projects` instead. Use `group_by[]` to break projects out permember or per RBAC group, and `filter[]` to scope results; the parameterdescriptions list the supported dimensions. Available to organizations ona Claude Enterprise plan that have these projects turned on; otherorganizations get a 404. Requires an API key with the `read:analytics`scope.
+        /// Get per-project activity for a given day, with cursor-based pagination.Returns activity metrics for each project in the new projects experience,sorted by project ID. Classic projects are reported by`/apps/chat/projects` instead. Use `group_by[]` to break projects out permember or per RBAC group, and `filter[]` to scope results; the parameterdescriptions list the supported dimensions. Available to organizations ona Claude Enterprise plan. Requires an API key with the `read:analytics`scope.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ProjectsBetaTrueRequestBuilderGetQueryParameters 

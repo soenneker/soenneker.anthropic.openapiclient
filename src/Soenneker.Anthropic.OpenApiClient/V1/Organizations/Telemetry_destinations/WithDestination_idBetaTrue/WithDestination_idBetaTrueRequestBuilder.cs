@@ -36,7 +36,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Telemetry_destinati
         {
         }
         /// <summary>
-        /// Delete a destination and its workspace list.The API stops sending spans to the destination. The spans of the workspaces it covered still go to the other destinations that cover them. A deleted destination can&apos;t be read, listed, or restored.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health) to learn more about managing a destination.
+        /// Delete a destination and its workspace list.The API stops sending spans to the destination. The spans of the workspaces it covered still go to the other destinations that cover them. A deleted destination can&apos;t be read, listed, or restored.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) to learn more about managing a destination.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaDeletedTelemetryDestination"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -87,7 +87,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Telemetry_destinati
             return await RequestAdapter.SendAsync<global::Soenneker.Anthropic.OpenApiClient.Models.BetaDeletedTelemetryDestination>(requestInfo, global::Soenneker.Anthropic.OpenApiClient.Models.BetaDeletedTelemetryDestination.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Read a destination&apos;s configuration, state, and most recent delivery results.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health) to learn how the API delivers spans and when it disables a destination.
+        /// Read a destination&apos;s configuration, state, and most recent delivery results.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) to learn how the API delivers spans and when it disables a destination.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestination"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -138,7 +138,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Telemetry_destinati
             return await RequestAdapter.SendAsync<global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestination>(requestInfo, global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestination.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Change a telemetry destination&apos;s settings, its state, or which workspaces it covers.Send at least one field. Omitted fields keep their stored values, except the registered headers, which a change of the endpoint&apos;s hostname or port removes. Only `display_name`, `traces`, `traces.endpoint_url`, `traces.content_mode`, `traces.max_content_bytes`, and individual `headers` values accept `null`.If another request changes the destination while the update runs, the API returns a 409 `conflict_error`. Read the destination again, then retry the update.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health) to learn more about changing a destination.
+        /// Change a telemetry destination&apos;s settings, its state, or which workspaces it covers.Send at least one field. Omitted fields keep their stored values, except the registered headers, which a change of the endpoint&apos;s hostname or port removes. Only `display_name`, `traces`, `traces.endpoint_url`, `traces.content_mode`, `traces.max_content_bytes`, and individual `headers` values accept `null`.If another request changes the destination while the update runs, the API returns a 409 `conflict_error`. Read the destination again, then retry the update.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) to learn more about changing a destination.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestination"/></returns>
         /// <param name="body">The request body</param>
@@ -191,7 +191,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Telemetry_destinati
             return await RequestAdapter.SendAsync<global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestination>(requestInfo, global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestination.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete a destination and its workspace list.The API stops sending spans to the destination. The spans of the workspaces it covered still go to the other destinations that cover them. A deleted destination can&apos;t be read, listed, or restored.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health) to learn more about managing a destination.
+        /// Delete a destination and its workspace list.The API stops sending spans to the destination. The spans of the workspaces it covered still go to the other destinations that cover them. A deleted destination can&apos;t be read, listed, or restored.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) to learn more about managing a destination.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -210,7 +210,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Telemetry_destinati
             return requestInfo;
         }
         /// <summary>
-        /// Read a destination&apos;s configuration, state, and most recent delivery results.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health) to learn how the API delivers spans and when it disables a destination.
+        /// Read a destination&apos;s configuration, state, and most recent delivery results.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) to learn how the API delivers spans and when it disables a destination.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -229,7 +229,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Telemetry_destinati
             return requestInfo;
         }
         /// <summary>
-        /// Change a telemetry destination&apos;s settings, its state, or which workspaces it covers.Send at least one field. Omitted fields keep their stored values, except the registered headers, which a change of the endpoint&apos;s hostname or port removes. Only `display_name`, `traces`, `traces.endpoint_url`, `traces.content_mode`, `traces.max_content_bytes`, and individual `headers` values accept `null`.If another request changes the destination while the update runs, the API returns a 409 `conflict_error`. Read the destination again, then retry the update.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health) to learn more about changing a destination.
+        /// Change a telemetry destination&apos;s settings, its state, or which workspaces it covers.Send at least one field. Omitted fields keep their stored values, except the registered headers, which a change of the endpoint&apos;s hostname or port removes. Only `display_name`, `traces`, `traces.endpoint_url`, `traces.content_mode`, `traces.max_content_bytes`, and individual `headers` values accept `null`.If another request changes the destination while the update runs, the API returns a 409 `conflict_error`. Read the destination again, then retry the update.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) to learn more about changing a destination.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -34,7 +34,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Telemetry_destinati
         {
         }
         /// <summary>
-        /// List the organization&apos;s destinations, newest first, optionally only those that cover given workspaces.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#set-up-api-tracing) to learn more about destinations.
+        /// List the organization&apos;s destinations, newest first, optionally only those that cover given workspaces.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api) to learn more about destinations.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaListTelemetryDestinationsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -85,7 +85,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Telemetry_destinati
             return await RequestAdapter.SendAsync<global::Soenneker.Anthropic.OpenApiClient.Models.BetaListTelemetryDestinationsResponse>(requestInfo, global::Soenneker.Anthropic.OpenApiClient.Models.BetaListTelemetryDestinationsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Register an OpenTelemetry destination for the organization.The destination starts in state `enabled`. An organization can have at most 10 destinations, including disabled ones.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#add-a-destination) to learn more about adding a destination.
+        /// Register an OpenTelemetry destination for the organization.The destination starts in state `enabled`. An organization can have at most 10 destinations, including disabled ones.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#add-a-destination) to learn more about adding a destination.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestination"/></returns>
         /// <param name="body">The settings of a new telemetry destination for the organization.</param>
@@ -138,7 +138,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Telemetry_destinati
             return await RequestAdapter.SendAsync<global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestination>(requestInfo, global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestination.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List the organization&apos;s destinations, newest first, optionally only those that cover given workspaces.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#set-up-api-tracing) to learn more about destinations.
+        /// List the organization&apos;s destinations, newest first, optionally only those that cover given workspaces.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api) to learn more about destinations.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -157,7 +157,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Telemetry_destinati
             return requestInfo;
         }
         /// <summary>
-        /// Register an OpenTelemetry destination for the organization.The destination starts in state `enabled`. An organization can have at most 10 destinations, including disabled ones.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#add-a-destination) to learn more about adding a destination.
+        /// Register an OpenTelemetry destination for the organization.The destination starts in state `enabled`. An organization can have at most 10 destinations, including disabled ones.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#add-a-destination) to learn more about adding a destination.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The settings of a new telemetry destination for the organization.</param>
@@ -188,7 +188,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Telemetry_destinati
             return new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Telemetry_destinationsBetaTrue.Telemetry_destinationsBetaTrueRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List the organization&apos;s destinations, newest first, optionally only those that cover given workspaces.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#set-up-api-tracing) to learn more about destinations.
+        /// List the organization&apos;s destinations, newest first, optionally only those that cover given workspaces.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api) to learn more about destinations.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Telemetry_destinationsBetaTrueRequestBuilderGetQueryParameters 

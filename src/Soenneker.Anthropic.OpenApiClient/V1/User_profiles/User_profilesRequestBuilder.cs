@@ -4,6 +4,8 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Anthropic.OpenApiClient.Models;
+using Soenneker.Anthropic.OpenApiClient.V1.User_profiles.Eligibility_lists;
+using Soenneker.Anthropic.OpenApiClient.V1.User_profiles.Eligibility_listsBetaTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.User_profiles.Item;
 using Soenneker.Anthropic.OpenApiClient.V1.User_profiles.WithUser_profile_idBetaTrue;
 using System.Collections.Generic;
@@ -19,6 +21,16 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.User_profiles
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class User_profilesRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The eligibility_lists property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.User_profiles.Eligibility_lists.Eligibility_listsRequestBuilder Eligibility_lists
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.User_profiles.Eligibility_lists.Eligibility_listsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The eligibility_listsBetaTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.User_profiles.Eligibility_listsBetaTrue.Eligibility_listsBetaTrueRequestBuilder Eligibility_listsBetaTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.User_profiles.Eligibility_listsBetaTrue.Eligibility_listsBetaTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>Gets an item from the Soenneker.Anthropic.OpenApiClient.v1.user_profiles.item collection</summary>
         /// <param name="position">The ID of the user profile to get (`uprof_...`).</param>
         /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.User_profiles.Item.WithUser_profile_ItemRequestBuilder"/></returns>

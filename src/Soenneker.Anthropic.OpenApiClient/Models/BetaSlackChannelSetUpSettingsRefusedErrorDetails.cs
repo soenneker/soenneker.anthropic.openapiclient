@@ -11,8 +11,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
     /// The request set the channel up, and `settings` was then refused. The channel stays set up with every setting unset.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class BetaSlackChannelSetUpSettingsRefusedErrorDetails : IParsable
+    public partial class BetaSlackChannelSetUpSettingsRefusedErrorDetails : IAdditionalDataHolder, IParsable
     {
+        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
+        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>A stable code that names the cause.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -29,6 +31,13 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public string SlackChannelId { get; set; }
 #endif
+        /// <summary>
+        /// Instantiates a new <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaSlackChannelSetUpSettingsRefusedErrorDetails"/> and sets the default values.
+        /// </summary>
+        public BetaSlackChannelSetUpSettingsRefusedErrorDetails()
+        {
+            AdditionalData = new Dictionary<string, object>();
+        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -60,6 +69,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("error_code", ErrorCode);
             writer.WriteStringValue("slack_channel_id", SlackChannelId);
+            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

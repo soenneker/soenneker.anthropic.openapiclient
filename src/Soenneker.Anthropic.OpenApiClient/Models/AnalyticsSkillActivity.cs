@@ -97,6 +97,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillOfficeMetrics OfficeMetrics { get; set; }
 #endif
+        /// <summary>ID of the plugin recorded as having delivered the skill (for example `plugin_01JyHfbRkZvD1gW7oTqXc3Ne`): the `id` that the Plugins API (`/v1/organizations/plugins`) returns for that plugin, so that a skill&apos;s usage can be matched to its plugin. The value is the same on every `group_by[]` and `filter[]` cut of the skill. In date-range rollup mode (`starting_date`/`ending_date`) it is the one ID recorded in the range, or null if more than one was. Null when `skill_name` is a name rather than an opaque skill id, when no plugin is recorded as having delivered the skill, for skills from plugins that Anthropic publishes, and when plugin IDs are not enabled for this organization. One skill&apos;s usage can be split between a row keyed by its id and a row keyed by its name, so a sum by `plugin_id` can under-count a plugin&apos;s use. The plugin may since have been deleted, so a lookup of the ID can return 404. This is not the `plugin_id` of `/v1/organizations/analytics/plugins`, which is a `name@marketplace` identifier.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_plugin_id? PluginId { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_plugin_id PluginId { get; set; }
+#endif
         /// <summary>Product that produced this row&apos;s activity: one of `chat`, `claude_code`, `cowork`, `office_agent`, or `chat_cowork_unified` (Chat and Cowork unified). These are the canonical Cost &amp; Usage product names; an `office_agent` row&apos;s per-surface breakdown is in its `office_metrics`. On `/plugins` only `cowork`, `claude_code` and `chat_cowork_unified` occur (the only surfaces with plugin attribution); on `/artifacts` only `chat`, `claude_code`, `cowork` and `chat_cowork_unified` occur (the surfaces that create artifacts); `/apps/chat/projects` does not support the product dimension (a `product` entry in `group_by[]` or `filter[]` there is rejected). Present only when the request grouped by `product`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -189,6 +197,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 { "estimated_overage_spend", n => { EstimatedOverageSpend = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_estimated_overage_spend>(global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_estimated_overage_spend.CreateFromDiscriminatorValue); } },
                 { "invocation_count", n => { InvocationCount = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_invocation_count>(global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_invocation_count.CreateFromDiscriminatorValue); } },
                 { "office_metrics", n => { OfficeMetrics = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillOfficeMetrics>(global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillOfficeMetrics.CreateFromDiscriminatorValue); } },
+                { "plugin_id", n => { PluginId = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_plugin_id>(global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_plugin_id.CreateFromDiscriminatorValue); } },
                 { "product", n => { Product = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_product>(global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_product.CreateFromDiscriminatorValue); } },
                 { "rbac_group_id", n => { RbacGroupId = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_rbac_group_id>(global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_rbac_group_id.CreateFromDiscriminatorValue); } },
                 { "rbac_group_name", n => { RbacGroupName = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_rbac_group_name>(global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_rbac_group_name.CreateFromDiscriminatorValue); } },
@@ -216,6 +225,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_estimated_overage_spend>("estimated_overage_spend", EstimatedOverageSpend);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_invocation_count>("invocation_count", InvocationCount);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillOfficeMetrics>("office_metrics", OfficeMetrics);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_plugin_id>("plugin_id", PluginId);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_product>("product", Product);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_rbac_group_id>("rbac_group_id", RbacGroupId);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_rbac_group_name>("rbac_group_name", RbacGroupName);
@@ -550,6 +560,74 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 }
                 else {
                     writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity_invocation_countMember1>(null, AnalyticsSkillActivityInvocationCountMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity_plugin_idMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class AnalyticsSkillActivity_plugin_id : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity_plugin_idMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity_plugin_idMember1? AnalyticsSkillActivityPluginIdMember1 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity_plugin_idMember1 AnalyticsSkillActivityPluginIdMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_plugin_id"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_plugin_id CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity.AnalyticsSkillActivity_plugin_id();
+                if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.AnalyticsSkillActivityPluginIdMember1 = new global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity_plugin_idMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(AnalyticsSkillActivityPluginIdMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(AnalyticsSkillActivityPluginIdMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsSkillActivity_plugin_idMember1>(null, AnalyticsSkillActivityPluginIdMember1);
                 }
             }
         }

@@ -12,7 +12,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
     public partial class BetaClaudeCodeRbacGroupManagedSettingsSetParams : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document. At most 1 MiB as the server stores it, which can be larger than the request body.</summary>
+        /// <summary>The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document. At most 1 MiB, measured as compact JSON with non-ASCII characters written as Unicode escapes.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaClaudeCodeRbacGroupManagedSettingsSetParams_settings? Settings { get; set; }

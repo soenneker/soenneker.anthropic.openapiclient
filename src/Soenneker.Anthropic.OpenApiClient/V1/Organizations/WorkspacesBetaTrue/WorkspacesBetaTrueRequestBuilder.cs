@@ -22,7 +22,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.WorkspacesBetaTrue
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WorkspacesBetaTrueRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/workspaces?beta=true{&after_id*,before_id*,ids%5B%5D*,include_archived*,include_default*,limit*}", pathParameters)
+        public WorkspacesBetaTrueRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/workspaces?beta=true{&after_id*,before_id*,ids%5B%5D*,include_archived*,include_default*,limit*,user_profile_ids%5B%5D*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.WorkspacesBetaTrue
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WorkspacesBetaTrueRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/workspaces?beta=true{&after_id*,before_id*,ids%5B%5D*,include_archived*,include_default*,limit*}", rawUrl)
+        public WorkspacesBetaTrueRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/workspaces?beta=true{&after_id*,before_id*,ids%5B%5D*,include_archived*,include_default*,limit*,user_profile_ids%5B%5D*}", rawUrl)
         {
         }
         /// <summary>
@@ -236,6 +236,16 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.WorkspacesBetaTrue
             /// <summary>Number of items to return per page.Defaults to `20`. Ranges from `1` to `1000`.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
+            /// <summary>Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `before_id` isn&apos;t accepted with this filter; page forward with `after_id`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("user_profile_ids%5B%5D")]
+            public string[]? UserProfileIds { get; set; }
+#nullable restore
+#else
+            [QueryParameter("user_profile_ids%5B%5D")]
+            public string[] UserProfileIds { get; set; }
+#endif
         }
     }
 }

@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
     /// <summary>
-    /// One of the organization&apos;s approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+    /// One of the organization&apos;s approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BetaAuthorizationCheckUnavailableErrorDetails : IAdditionalDataHolder, IParsable

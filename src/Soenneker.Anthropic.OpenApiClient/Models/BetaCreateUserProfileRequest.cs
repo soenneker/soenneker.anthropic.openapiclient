@@ -15,14 +15,6 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
     {
         /// <summary>How the platform uses the API for this entity. `application` (default): the profile represents an individual end-user of the platform&apos;s product. `passthrough`: the profile identifies a company the platform resells Claude access to.</summary>
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaUserProfileAccessType? AccessType { get; set; }
-        /// <summary>Platform&apos;s own identifier for this user. Not enforced unique. Maximum 255 characters. Legacy field, accepted only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, send `external_user_details.reference_id`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest.BetaCreateUserProfileRequest_external_id? ExternalId { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest.BetaCreateUserProfileRequest_external_id ExternalId { get; set; }
-#endif
         /// <summary>Details about the entity this profile represents, as the platform states them. Every field is optional. Not accepted under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which take the top-level `external_id` (and, under `user-profiles-2026-08-18`, `external_user_onboarded_at`) instead.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -31,8 +23,6 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaUserProfileExternalUserDetailsParams ExternalUserDetails { get; set; }
 #endif
-        /// <summary>When the entity this profile represents opened its account with the platform, in RFC 3339 format: for an `application` profile, when the end-user signed up; for a `passthrough` profile, when the company became the platform&apos;s customer. Must be a complete timestamp no more than 1 minute in the future. Optional. Legacy field, accepted only under the `user-profiles-2026-08-18` beta header; without a legacy header, send `external_user_details.onboarded_at`.</summary>
-        public DateTimeOffset? ExternalUserOnboardedAt { get; set; }
         /// <summary>Free-form key-value data to attach to this user profile. Maximum 16 keys, with keys up to 64 characters and values up to 512 characters. Values must be non-empty strings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -48,6 +38,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #nullable restore
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest.BetaCreateUserProfileRequest_name Name { get; set; }
+#endif
+        /// <summary>Policy attestations to record on the new profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. A key sent with `null` records nothing. Keys must be attestation keys that Anthropic has published; any other key is rejected. Needs the `platform-efs-attestation-2026-11-05` beta header, and only platforms that Anthropic has approved for this can send it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest_policy_attestations? PolicyAttestations { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest_policy_attestations PolicyAttestations { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -68,11 +66,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "access_type", n => { AccessType = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaUserProfileAccessType>(); } },
-                { "external_id", n => { ExternalId = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest.BetaCreateUserProfileRequest_external_id>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest.BetaCreateUserProfileRequest_external_id.CreateFromDiscriminatorValue); } },
                 { "external_user_details", n => { ExternalUserDetails = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaUserProfileExternalUserDetailsParams>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaUserProfileExternalUserDetailsParams.CreateFromDiscriminatorValue); } },
-                { "external_user_onboarded_at", n => { ExternalUserOnboardedAt = n.GetDateTimeOffsetValue(); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest_metadata>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest_metadata.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest.BetaCreateUserProfileRequest_name>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest.BetaCreateUserProfileRequest_name.CreateFromDiscriminatorValue); } },
+                { "policy_attestations", n => { PolicyAttestations = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest_policy_attestations>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest_policy_attestations.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -83,79 +80,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaUserProfileAccessType>("access_type", AccessType);
-            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest.BetaCreateUserProfileRequest_external_id>("external_id", ExternalId);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaUserProfileExternalUserDetailsParams>("external_user_details", ExternalUserDetails);
-            writer.WriteDateTimeOffsetValue("external_user_onboarded_at", ExternalUserOnboardedAt);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest_metadata>("metadata", Metadata);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest.BetaCreateUserProfileRequest_name>("name", Name);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest_external_idMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class BetaCreateUserProfileRequest_external_id : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest_external_idMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest_external_idMember1? BetaCreateUserProfileRequestExternalIdMember1 { get; set; }
-#nullable restore
-#else
-            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest_external_idMember1 BetaCreateUserProfileRequestExternalIdMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest.BetaCreateUserProfileRequest_external_id"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest.BetaCreateUserProfileRequest_external_id CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest.BetaCreateUserProfileRequest_external_id();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.BetaCreateUserProfileRequestExternalIdMember1 = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest_external_idMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(BetaCreateUserProfileRequestExternalIdMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaCreateUserProfileRequestExternalIdMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest_external_idMember1>(null, BetaCreateUserProfileRequestExternalIdMember1);
-                }
-            }
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest_policy_attestations>("policy_attestations", PolicyAttestations);
         }
         /// <summary>
         /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateUserProfileRequest_nameMember1"/>, <see cref="string"/>

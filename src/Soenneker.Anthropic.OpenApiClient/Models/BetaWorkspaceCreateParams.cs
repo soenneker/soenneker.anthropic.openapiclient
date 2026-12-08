@@ -60,7 +60,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public UntypedNode Tags { get; set; }
 #endif
-        /// <summary>ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can&apos;t be replaced or removed later; only deleting the user profile clears it.</summary>
+        /// <summary>ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can&apos;t be replaced or removed later, and it can&apos;t be deleted until every Workspace that has it is archived.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaWorkspaceCreateParams.BetaWorkspaceCreateParams_user_profile_id? UserProfileId { get; set; }

@@ -17,7 +17,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestinationContentMode? ContentMode { get; set; }
         /// <summary>Whether the destination receives traces. A destination whose `enabled` is false keeps its other settings.</summary>
         public bool? Enabled { get; set; }
-        /// <summary>The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn&apos;t have one.When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces` appended.</summary>
+        /// <summary>The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn&apos;t have one.When it is `null`, the API posts traces to the destination&apos;s `endpoint_url` with `/v1/traces` appended.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestinationTraces.BetaTelemetryDestinationTraces_endpoint_url? EndpointUrl { get; set; }

@@ -8,29 +8,45 @@ using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
     /// <summary>
-    /// Trust grants for this profile, keyed by grant name. Key omitted when no grant is active or in flight.
+    /// Anthropic has no room for this External Storage at the moment. Contact your Anthropic account team.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class BetaUserProfile_trust_grants : IAdditionalDataHolder, IParsable
+    public partial class BetaStorageCapacityReachedErrorDetails : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The error_code property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ErrorCode { get; set; }
+#nullable restore
+#else
+        public string ErrorCode { get; set; }
+#endif
+        /// <summary>The request field at fault.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Field { get; set; }
+#nullable restore
+#else
+        public string Field { get; set; }
+#endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaUserProfile_trust_grants"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaStorageCapacityReachedErrorDetails"/> and sets the default values.
         /// </summary>
-        public BetaUserProfile_trust_grants()
+        public BetaStorageCapacityReachedErrorDetails()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaUserProfile_trust_grants"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaStorageCapacityReachedErrorDetails"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.Anthropic.OpenApiClient.Models.BetaUserProfile_trust_grants CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.Anthropic.OpenApiClient.Models.BetaStorageCapacityReachedErrorDetails CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Soenneker.Anthropic.OpenApiClient.Models.BetaUserProfile_trust_grants();
+            return new global::Soenneker.Anthropic.OpenApiClient.Models.BetaStorageCapacityReachedErrorDetails();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -40,6 +56,8 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "error_code", n => { ErrorCode = n.GetStringValue(); } },
+                { "field", n => { Field = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -49,6 +67,8 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("error_code", ErrorCode);
+            writer.WriteStringValue("field", Field);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

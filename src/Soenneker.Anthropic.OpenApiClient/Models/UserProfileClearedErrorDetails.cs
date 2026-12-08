@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
     /// <summary>
-    /// Deleting a user profile removed it from the Workspace, and a user profile can&apos;t be attached to that Workspace again. Create a new Workspace for the user profile.
+    /// An earlier delete of a user profile removed it from the Workspace, and a user profile can&apos;t be attached to that Workspace again. Create a new Workspace for the user profile.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class UserProfileClearedErrorDetails : IAdditionalDataHolder, IParsable

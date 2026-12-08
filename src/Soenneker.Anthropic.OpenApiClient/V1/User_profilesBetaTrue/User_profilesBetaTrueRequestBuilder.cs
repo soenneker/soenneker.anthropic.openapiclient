@@ -22,7 +22,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.User_profilesBetaTrue
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public User_profilesBetaTrueRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/user_profiles?beta=true{&limit*,order*,order_by*,page*}", pathParameters)
+        public User_profilesBetaTrueRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/user_profiles?beta=true{&enforcement_status%5B%5D*,limit*,order*,order_by*,page*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.User_profilesBetaTrue
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public User_profilesBetaTrueRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/user_profiles?beta=true{&limit*,order*,order_by*,page*}", rawUrl)
+        public User_profilesBetaTrueRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/user_profiles?beta=true{&enforcement_status%5B%5D*,limit*,order*,order_by*,page*}", rawUrl)
         {
         }
         /// <summary>
@@ -193,6 +193,16 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.User_profilesBetaTrue
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class User_profilesBetaTrueRequestBuilderGetQueryParameters 
         {
+            /// <summary>Return only the user profiles whose `enforcement_status` is one of these values: `unrestricted`, `pending`, `restricted` or `banned`. Repeat the parameter to match any of several. With it set, a page may hold fewer than `limit` profiles, or none, and still carry a `next_page`: the service examines a bounded number of profiles per request, and only a null `next_page` means the listing is complete. Rejected with `invalid_request_error` under the `user-profiles-2026-09-04` and earlier beta headers. Fails with `overloaded_error` when a profile&apos;s enforcement actions cannot be read for the moment.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("enforcement_status%5B%5D")]
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaUserProfileEnforcementStatus[]? EnforcementStatus { get; set; }
+#nullable restore
+#else
+            [QueryParameter("enforcement_status%5B%5D")]
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaUserProfileEnforcementStatus[] EnforcementStatus { get; set; }
+#endif
             /// <summary>The maximum number of user profiles to return, from 1 to 100. Defaults to 20.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
