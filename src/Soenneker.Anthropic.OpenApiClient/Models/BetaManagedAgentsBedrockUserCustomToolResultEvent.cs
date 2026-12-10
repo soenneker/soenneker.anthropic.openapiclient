@@ -21,7 +21,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public List<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsToolResultContentBlock> Content { get; set; }
 #endif
-        /// <summary>The id of the `agent.custom_tool_use` event this result corresponds to. It is also listed in the last `session.status_idle` event&apos;s `stop_reason.event_ids` field.</summary>
+        /// <summary>The id of the `agent.custom_tool_use` event this result corresponds to. A `session.status_idle` event&apos;s `stop_reason.event_ids` field can also list the id, but that event can come much later, or never.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CustomToolUseId { get; set; }

@@ -8,12 +8,14 @@ using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
     /// <summary>
-    /// An action that Anthropic took on the flagged traffic.
+    /// An action that Anthropic took on the flagged traffic. New types can appear, so accept a type that you don&apos;t know.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class BetaComplianceReviewEnforcementAction : IParsable
+    public partial class BetaComplianceReviewEnforcementAction : IAdditionalDataHolder, IParsable
     {
-        /// <summary>The kind of action. New values can appear, so accept a value that you don&apos;t know.</summary>
+        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
+        public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The type property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Type { get; set; }
@@ -21,6 +23,13 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public string Type { get; set; }
 #endif
+        /// <summary>
+        /// Instantiates a new <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaComplianceReviewEnforcementAction"/> and sets the default values.
+        /// </summary>
+        public BetaComplianceReviewEnforcementAction()
+        {
+            AdditionalData = new Dictionary<string, object>();
+        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -50,6 +59,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("type", Type);
+            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

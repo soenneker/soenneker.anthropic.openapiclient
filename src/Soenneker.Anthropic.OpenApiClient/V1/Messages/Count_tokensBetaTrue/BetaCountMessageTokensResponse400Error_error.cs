@@ -84,7 +84,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokensBetaTrue
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAvailableToolsLimitExceededErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaClaudeCodeKeyCreatorNotMemberErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCompactionBlockAmbiguousErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCompactionBlockMisplacedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCompactionContentMismatchErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCompactionNothingToSummarizeErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCompactionSignatureInvalidErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCompactionToolChangesMismatchErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaOrganizationOnHoldErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaOrganizationUrlFetchDisabledErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaRequestBodyEncodingInvalidErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaRequestBodyEncodingUnsupportedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaToolNameConflictErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaToolReferenceUnresolvedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokensBetaTrue.BetaCountMessageTokensResponse400Error_error_detailsMember1"/>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAvailableToolsLimitExceededErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaClaudeCodeKeyCreatorNotMemberErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCompactionBlockAmbiguousErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCompactionBlockMisplacedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCompactionContentMismatchErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCompactionNothingToSummarizeErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCompactionSignatureInvalidErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCompactionToolChangesMismatchErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaDocumentTextLimitExceededErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaMediaProcessingFailedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaOrganizationOnHoldErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaOrganizationUrlFetchDisabledErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaRequestBodyEncodingInvalidErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaRequestBodyEncodingUnsupportedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaRequestJsonValuesLimitExceededErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaToolNameConflictErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaToolReferenceUnresolvedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokensBetaTrue.BetaCountMessageTokensResponse400Error_error_detailsMember1"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BetaCountMessageTokensResponse400Error_error_details : IComposedTypeWrapper, IParsable
@@ -161,6 +161,22 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokensBetaTrue
 #else
             public global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokensBetaTrue.BetaCountMessageTokensResponse400Error_error_detailsMember1 BetaCountMessageTokensResponse400ErrorErrorDetailsMember1 { get; set; }
 #endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaDocumentTextLimitExceededErrorDetails"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaDocumentTextLimitExceededErrorDetails? BetaDocumentTextLimitExceededErrorDetails { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaDocumentTextLimitExceededErrorDetails BetaDocumentTextLimitExceededErrorDetails { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaMediaProcessingFailedErrorDetails"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaMediaProcessingFailedErrorDetails? BetaMediaProcessingFailedErrorDetails { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaMediaProcessingFailedErrorDetails BetaMediaProcessingFailedErrorDetails { get; set; }
+#endif
             /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaOrganizationOnHoldErrorDetails"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -192,6 +208,14 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokensBetaTrue
 #nullable restore
 #else
             public global::Soenneker.Anthropic.OpenApiClient.Models.BetaRequestBodyEncodingUnsupportedErrorDetails BetaRequestBodyEncodingUnsupportedErrorDetails { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaRequestJsonValuesLimitExceededErrorDetails"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaRequestJsonValuesLimitExceededErrorDetails? BetaRequestJsonValuesLimitExceededErrorDetails { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaRequestJsonValuesLimitExceededErrorDetails BetaRequestJsonValuesLimitExceededErrorDetails { get; set; }
 #endif
             /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaToolNameConflictErrorDetails"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -227,10 +251,13 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokensBetaTrue
                 result.BetaCompactionSignatureInvalidErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaCompactionSignatureInvalidErrorDetails();
                 result.BetaCompactionToolChangesMismatchErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaCompactionToolChangesMismatchErrorDetails();
                 result.BetaCountMessageTokensResponse400ErrorErrorDetailsMember1 = new global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokensBetaTrue.BetaCountMessageTokensResponse400Error_error_detailsMember1();
+                result.BetaDocumentTextLimitExceededErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaDocumentTextLimitExceededErrorDetails();
+                result.BetaMediaProcessingFailedErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaMediaProcessingFailedErrorDetails();
                 result.BetaOrganizationOnHoldErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaOrganizationOnHoldErrorDetails();
                 result.BetaOrganizationUrlFetchDisabledErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaOrganizationUrlFetchDisabledErrorDetails();
                 result.BetaRequestBodyEncodingInvalidErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaRequestBodyEncodingInvalidErrorDetails();
                 result.BetaRequestBodyEncodingUnsupportedErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaRequestBodyEncodingUnsupportedErrorDetails();
+                result.BetaRequestJsonValuesLimitExceededErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaRequestJsonValuesLimitExceededErrorDetails();
                 result.BetaToolNameConflictErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaToolNameConflictErrorDetails();
                 result.BetaToolReferenceUnresolvedErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaToolReferenceUnresolvedErrorDetails();
                 return result;
@@ -241,9 +268,9 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokensBetaTrue
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(BetaAvailableToolsLimitExceededErrorDetails != null || BetaClaudeCodeKeyCreatorNotMemberErrorDetails != null || BetaCompactionBlockAmbiguousErrorDetails != null || BetaCompactionBlockMisplacedErrorDetails != null || BetaCompactionContentMismatchErrorDetails != null || BetaCompactionNothingToSummarizeErrorDetails != null || BetaCompactionSignatureInvalidErrorDetails != null || BetaCompactionToolChangesMismatchErrorDetails != null || BetaCountMessageTokensResponse400ErrorErrorDetailsMember1 != null || BetaOrganizationOnHoldErrorDetails != null || BetaOrganizationUrlFetchDisabledErrorDetails != null || BetaRequestBodyEncodingInvalidErrorDetails != null || BetaRequestBodyEncodingUnsupportedErrorDetails != null || BetaToolNameConflictErrorDetails != null || BetaToolReferenceUnresolvedErrorDetails != null)
+                if(BetaAvailableToolsLimitExceededErrorDetails != null || BetaClaudeCodeKeyCreatorNotMemberErrorDetails != null || BetaCompactionBlockAmbiguousErrorDetails != null || BetaCompactionBlockMisplacedErrorDetails != null || BetaCompactionContentMismatchErrorDetails != null || BetaCompactionNothingToSummarizeErrorDetails != null || BetaCompactionSignatureInvalidErrorDetails != null || BetaCompactionToolChangesMismatchErrorDetails != null || BetaCountMessageTokensResponse400ErrorErrorDetailsMember1 != null || BetaDocumentTextLimitExceededErrorDetails != null || BetaMediaProcessingFailedErrorDetails != null || BetaOrganizationOnHoldErrorDetails != null || BetaOrganizationUrlFetchDisabledErrorDetails != null || BetaRequestBodyEncodingInvalidErrorDetails != null || BetaRequestBodyEncodingUnsupportedErrorDetails != null || BetaRequestJsonValuesLimitExceededErrorDetails != null || BetaToolNameConflictErrorDetails != null || BetaToolReferenceUnresolvedErrorDetails != null)
                 {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaAvailableToolsLimitExceededErrorDetails, BetaClaudeCodeKeyCreatorNotMemberErrorDetails, BetaCompactionBlockAmbiguousErrorDetails, BetaCompactionBlockMisplacedErrorDetails, BetaCompactionContentMismatchErrorDetails, BetaCompactionNothingToSummarizeErrorDetails, BetaCompactionSignatureInvalidErrorDetails, BetaCompactionToolChangesMismatchErrorDetails, BetaCountMessageTokensResponse400ErrorErrorDetailsMember1, BetaOrganizationOnHoldErrorDetails, BetaOrganizationUrlFetchDisabledErrorDetails, BetaRequestBodyEncodingInvalidErrorDetails, BetaRequestBodyEncodingUnsupportedErrorDetails, BetaToolNameConflictErrorDetails, BetaToolReferenceUnresolvedErrorDetails);
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaAvailableToolsLimitExceededErrorDetails, BetaClaudeCodeKeyCreatorNotMemberErrorDetails, BetaCompactionBlockAmbiguousErrorDetails, BetaCompactionBlockMisplacedErrorDetails, BetaCompactionContentMismatchErrorDetails, BetaCompactionNothingToSummarizeErrorDetails, BetaCompactionSignatureInvalidErrorDetails, BetaCompactionToolChangesMismatchErrorDetails, BetaCountMessageTokensResponse400ErrorErrorDetailsMember1, BetaDocumentTextLimitExceededErrorDetails, BetaMediaProcessingFailedErrorDetails, BetaOrganizationOnHoldErrorDetails, BetaOrganizationUrlFetchDisabledErrorDetails, BetaRequestBodyEncodingInvalidErrorDetails, BetaRequestBodyEncodingUnsupportedErrorDetails, BetaRequestJsonValuesLimitExceededErrorDetails, BetaToolNameConflictErrorDetails, BetaToolReferenceUnresolvedErrorDetails);
                 }
                 return new Dictionary<string, Action<IParseNode>>();
             }
@@ -254,7 +281,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokensBetaTrue
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAvailableToolsLimitExceededErrorDetails>(null, BetaAvailableToolsLimitExceededErrorDetails, BetaClaudeCodeKeyCreatorNotMemberErrorDetails, BetaCompactionBlockAmbiguousErrorDetails, BetaCompactionBlockMisplacedErrorDetails, BetaCompactionContentMismatchErrorDetails, BetaCompactionNothingToSummarizeErrorDetails, BetaCompactionSignatureInvalidErrorDetails, BetaCompactionToolChangesMismatchErrorDetails, BetaCountMessageTokensResponse400ErrorErrorDetailsMember1, BetaOrganizationOnHoldErrorDetails, BetaOrganizationUrlFetchDisabledErrorDetails, BetaRequestBodyEncodingInvalidErrorDetails, BetaRequestBodyEncodingUnsupportedErrorDetails, BetaToolNameConflictErrorDetails, BetaToolReferenceUnresolvedErrorDetails);
+                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAvailableToolsLimitExceededErrorDetails>(null, BetaAvailableToolsLimitExceededErrorDetails, BetaClaudeCodeKeyCreatorNotMemberErrorDetails, BetaCompactionBlockAmbiguousErrorDetails, BetaCompactionBlockMisplacedErrorDetails, BetaCompactionContentMismatchErrorDetails, BetaCompactionNothingToSummarizeErrorDetails, BetaCompactionSignatureInvalidErrorDetails, BetaCompactionToolChangesMismatchErrorDetails, BetaCountMessageTokensResponse400ErrorErrorDetailsMember1, BetaDocumentTextLimitExceededErrorDetails, BetaMediaProcessingFailedErrorDetails, BetaOrganizationOnHoldErrorDetails, BetaOrganizationUrlFetchDisabledErrorDetails, BetaRequestBodyEncodingInvalidErrorDetails, BetaRequestBodyEncodingUnsupportedErrorDetails, BetaRequestJsonValuesLimitExceededErrorDetails, BetaToolNameConflictErrorDetails, BetaToolReferenceUnresolvedErrorDetails);
             }
         }
     }

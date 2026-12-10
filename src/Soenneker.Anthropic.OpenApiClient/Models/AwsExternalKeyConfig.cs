@@ -28,7 +28,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.AwsExternalKeyConfig.AwsExternalKeyConfig_region Region { get; set; }
 #endif
-        /// <summary>IAM role ARN. Deprecated; this field is ignored.</summary>
+        /// <summary>IAM role ARN. This field is ignored.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

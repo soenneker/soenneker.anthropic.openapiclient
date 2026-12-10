@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
     /// <summary>
-    /// This Bundle&apos;s instructions are managed in claude.ai and can&apos;t be changed through the API.
+    /// This Bundle is managed in claude.ai and can&apos;t be changed through the API.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BetaBundleOnCallErrorDetails : IAdditionalDataHolder, IParsable

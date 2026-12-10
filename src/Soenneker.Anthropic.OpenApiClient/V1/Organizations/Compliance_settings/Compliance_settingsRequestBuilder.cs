@@ -87,13 +87,13 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Compliance_settings
             return await RequestAdapter.SendAsync<global::Soenneker.Anthropic.OpenApiClient.Models.ComplianceSettings>(requestInfo, global::Soenneker.Anthropic.OpenApiClient.Models.ComplianceSettings.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update your organization&apos;s Compliance Settings.Setting `state` to `enabled` turns on the Compliance API and beginscapturing organization activity events. Setting it to `disabled` turnsboth off. Access Transparency events are an exception: they are stillcaptured while the Compliance API is disabled, and the Compliance APIactivity feed returns them once it is enabled again. `state` reflectswhether the Compliance API is enabled.A request that sets `state` to its current value succeeds and leaves theresource unchanged. A `disabled` request stays in effect until a later`enabled` request or the organization&apos;s next provisioning action thatenables Access Transparency: enabling Access Transparency also enablesthe Compliance API, which serves its activity events, so suchprovisioning (including re-runs) re-enables the Compliance API evenafter a `disabled` request. Automated provisioning never disablescompliance settings.
+        /// Update your organization&apos;s Compliance Settings.Setting `state` to `enabled` turns on the Compliance API and beginscapturing organization activity events. Setting it to `disabled` turnsboth off. Access Transparency events are an exception: they are stillcaptured while the Compliance API is disabled, and the Compliance APIactivity feed returns them once it is enabled again. `state` reflectswhether the Compliance API is enabled.A request that sets `state` to its current value succeeds and leaves theresource unchanged. Automated provisioning never disables compliancesettings.A `disabled` request that would turn the Compliance API off can be refusedwith a 400 error (`error_code` `compliance_api_in_use`) if the organizationhas a feature that requires it. The error message says which feature.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.ComplianceSettings"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Compliance_settings.ComplianceSettings400Error">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Compliance_settings.ComplianceSettings403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse">When receiving a 404 status code</exception>
@@ -122,7 +122,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Compliance_settings
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "400", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "400", global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Compliance_settings.ComplianceSettings400Error.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "403", global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Compliance_settings.ComplianceSettings403Error.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
@@ -161,7 +161,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Compliance_settings
             return requestInfo;
         }
         /// <summary>
-        /// Update your organization&apos;s Compliance Settings.Setting `state` to `enabled` turns on the Compliance API and beginscapturing organization activity events. Setting it to `disabled` turnsboth off. Access Transparency events are an exception: they are stillcaptured while the Compliance API is disabled, and the Compliance APIactivity feed returns them once it is enabled again. `state` reflectswhether the Compliance API is enabled.A request that sets `state` to its current value succeeds and leaves theresource unchanged. A `disabled` request stays in effect until a later`enabled` request or the organization&apos;s next provisioning action thatenables Access Transparency: enabling Access Transparency also enablesthe Compliance API, which serves its activity events, so suchprovisioning (including re-runs) re-enables the Compliance API evenafter a `disabled` request. Automated provisioning never disablescompliance settings.
+        /// Update your organization&apos;s Compliance Settings.Setting `state` to `enabled` turns on the Compliance API and beginscapturing organization activity events. Setting it to `disabled` turnsboth off. Access Transparency events are an exception: they are stillcaptured while the Compliance API is disabled, and the Compliance APIactivity feed returns them once it is enabled again. `state` reflectswhether the Compliance API is enabled.A request that sets `state` to its current value succeeds and leaves theresource unchanged. Automated provisioning never disables compliancesettings.A `disabled` request that would turn the Compliance API off can be refusedwith a 400 error (`error_code` `compliance_api_in_use`) if the organizationhas a feature that requires it. The error message says which feature.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

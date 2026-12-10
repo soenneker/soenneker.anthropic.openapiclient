@@ -8,11 +8,21 @@ using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
     /// <summary>
-    /// Event emitted when the agent calls a custom tool. The session goes idle until the client sends a `user.custom_tool_result` event with the result. The client can send it as soon as this event arrives, without waiting for `session.status_idle`.
+    /// Event emitted when the agent calls a custom tool. When `evaluated_permission` is present, act on it as soon as this event arrives, without waiting for `session.status_idle`: on `allow`, run the tool and send `user.custom_tool_result`; on `ask`, send `user.tool_confirmation`; on `deny`, do not run the tool. The session stays `running` while it has other work to do, so an idle event for this call can come much later, or never. When `evaluated_permission` is absent, no decision is shown and the server may have refused the call: run it only once a `session.status_idle` lists its id in `stop_reason.event_ids`, even if that takes a long time or never happens. In either case, the server can close a call before the client answers it, for example at an interrupt: a result for this event&apos;s id that the client did not send then appears on the thread that made the call. The call is then over: do not start the tool, stop it if it is running, and send nothing more for this id.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BetaManagedAgentsAgentCustomToolUseEvent : IParsable
     {
+        /// <summary>The server&apos;s permission decision for this call. allow: the call waits for the client to run the tool and send `user.custom_tool_result`. ask: the call waits for a `user.tool_confirmation` naming this event&apos;s id; if the client allows the call, it then runs the tool and sends `user.custom_tool_result` for the same id, and no new `agent.custom_tool_use` event comes for it. deny: the call is not for the client to run; the server closes it with an error result itself, and any result the client sends for this id has no effect. Can be absent, for example on events recorded before custom tools carried a permission policy. An absent value is not a decision, and the server may have refused the call: run such a call only once a `session.status_idle` lists its id in `stop_reason.event_ids`. If `evaluated_permission` is present, do not wait for an idle event.</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsAgentEvaluatedPermission? EvaluatedPermission { get; set; }
+        /// <summary>Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server&apos;s per-invocation judgement). Absent when evaluated_permission is absent, and when the server refused the call before any policy applied (for example, the tool was removed from the session); such a refusal has evaluated_permission deny.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsAgentToolEvaluation? Evaluation { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsAgentToolEvaluation Evaluation { get; set; }
+#endif
         /// <summary>Unique identifier for this event.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -73,6 +83,8 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "evaluated_permission", n => { EvaluatedPermission = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsAgentEvaluatedPermission>(); } },
+                { "evaluation", n => { Evaluation = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsAgentToolEvaluation>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsAgentToolEvaluation.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "input", n => { Input = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsStruct>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsStruct.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -88,6 +100,8 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsAgentEvaluatedPermission>("evaluated_permission", EvaluatedPermission);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsAgentToolEvaluation>("evaluation", Evaluation);
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsStruct>("input", Input);
             writer.WriteStringValue("name", Name);

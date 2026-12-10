@@ -173,7 +173,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.SkillsBet
             [QueryParameter("order")]
             public string Order { get; set; }
 #endif
-            /// <summary>Sort field. Restricted to the endpoint&apos;s sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint&apos;s documented orderable set).</summary>
+            /// <summary>Sort field. Supported on this endpoint: `skill_name`, `attributed_list_price`, `distinct_user_count`, `estimated_overage_spend`, `invocation_count`. An unsupported value returns 400. The default is `skill_name`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `product`, `rbac_group_id`, or `user_id`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("order_by")]

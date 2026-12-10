@@ -9,6 +9,12 @@ using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_code;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Compliance_settings;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Compliance_settingsBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Connector_request_blocks;
+using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Connector_request_blocksBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Connector_requests;
+using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Connector_requestsBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Connectors;
+using Soenneker.Anthropic.OpenApiClient.V1.Organizations.ConnectorsBetaTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Cost_reportBetaTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.External_keys;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.External_keysBetaTrue;
@@ -20,6 +26,7 @@ using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Federation_rules;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Federation_rulesBetaTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Invites;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.InvitesBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Ip_allowlistBetaTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Me;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.MeBetaTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Plugin_marketplaces;
@@ -97,6 +104,36 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations
         {
             get => new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Compliance_settingsBetaTrue.Compliance_settingsBetaTrueRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The connector_request_blocks property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Connector_request_blocks.Connector_request_blocksRequestBuilder Connector_request_blocks
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Connector_request_blocks.Connector_request_blocksRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The connector_request_blocksBetaTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Connector_request_blocksBetaTrue.Connector_request_blocksBetaTrueRequestBuilder Connector_request_blocksBetaTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Connector_request_blocksBetaTrue.Connector_request_blocksBetaTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The connector_requests property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Connector_requests.Connector_requestsRequestBuilder Connector_requests
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Connector_requests.Connector_requestsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The connector_requestsBetaTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Connector_requestsBetaTrue.Connector_requestsBetaTrueRequestBuilder Connector_requestsBetaTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Connector_requestsBetaTrue.Connector_requestsBetaTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The connectors property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Connectors.ConnectorsRequestBuilder Connectors
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Connectors.ConnectorsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The connectorsBetaTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.ConnectorsBetaTrue.ConnectorsBetaTrueRequestBuilder ConnectorsBetaTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.ConnectorsBetaTrue.ConnectorsBetaTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The cost_reportBetaTrue property</summary>
         public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Cost_reportBetaTrue.Cost_reportBetaTrueRequestBuilder Cost_reportBetaTrue
         {
@@ -151,6 +188,11 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations
         public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.InvitesBetaTrue.InvitesBetaTrueRequestBuilder InvitesBetaTrue
         {
             get => new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.InvitesBetaTrue.InvitesBetaTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The ip_allowlistBetaTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Ip_allowlistBetaTrue.Ip_allowlistBetaTrueRequestBuilder Ip_allowlistBetaTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Ip_allowlistBetaTrue.Ip_allowlistBetaTrueRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The me property</summary>
         public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Me.MeRequestBuilder Me

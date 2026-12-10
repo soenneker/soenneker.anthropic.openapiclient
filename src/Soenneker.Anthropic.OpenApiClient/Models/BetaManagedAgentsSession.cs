@@ -29,6 +29,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTimestamp ArchivedAt { get; set; }
 #endif
+        /// <summary>Whether the agent can keep working and respond to messages while its tool calls run.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsSessionAsyncTools? AsyncTools { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsSessionAsyncTools AsyncTools { get; set; }
+#endif
         /// <summary>The session&apos;s enforced spend ceiling, or null when no budget is set.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -151,6 +159,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             {
                 { "agent", n => { Agent = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsSessionAgent>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsSessionAgent.CreateFromDiscriminatorValue); } },
                 { "archived_at", n => { ArchivedAt = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaTimestamp>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaTimestamp.CreateFromDiscriminatorValue); } },
+                { "async_tools", n => { AsyncTools = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsSessionAsyncTools>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsSessionAsyncTools.CreateFromDiscriminatorValue); } },
                 { "budget", n => { Budget = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsBudget>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsBudget.CreateFromDiscriminatorValue); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "deployment_id", n => { DeploymentId = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsSession.BetaManagedAgentsSession_deployment_id>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsSession.BetaManagedAgentsSession_deployment_id.CreateFromDiscriminatorValue); } },
@@ -177,6 +186,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsSessionAgent>("agent", Agent);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaTimestamp>("archived_at", ArchivedAt);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsSessionAsyncTools>("async_tools", AsyncTools);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsBudget>("budget", Budget);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsSession.BetaManagedAgentsSession_deployment_id>("deployment_id", DeploymentId);

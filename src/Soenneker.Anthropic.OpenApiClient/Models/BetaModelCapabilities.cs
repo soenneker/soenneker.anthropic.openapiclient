@@ -15,6 +15,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaCapabilitySupport? AsyncTools { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaCapabilitySupport AsyncTools { get; set; }
+#endif
         /// <summary>Whether the model supports the Batch API.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -128,6 +136,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "async_tools", n => { AsyncTools = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCapabilitySupport>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaCapabilitySupport.CreateFromDiscriminatorValue); } },
                 { "batch", n => { Batch = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCapabilitySupport>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaCapabilitySupport.CreateFromDiscriminatorValue); } },
                 { "citations", n => { Citations = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCapabilitySupport>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaCapabilitySupport.CreateFromDiscriminatorValue); } },
                 { "code_execution", n => { CodeExecution = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCapabilitySupport>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaCapabilitySupport.CreateFromDiscriminatorValue); } },
@@ -148,6 +157,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCapabilitySupport>("async_tools", AsyncTools);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCapabilitySupport>("batch", Batch);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCapabilitySupport>("citations", Citations);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCapabilitySupport>("code_execution", CodeExecution);

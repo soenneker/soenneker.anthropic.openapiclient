@@ -37,6 +37,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public string Name { get; set; }
 #endif
+        /// <summary>Permission policy for this tool. Can be absent when none was set, which means always_allow.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsPermissionPolicy? PermissionPolicy { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsPermissionPolicy PermissionPolicy { get; set; }
+#endif
         /// <summary>The type property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -66,6 +74,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "input_schema", n => { InputSchema = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsCustomToolInputSchema>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsCustomToolInputSchema.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "permission_policy", n => { PermissionPolicy = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsPermissionPolicy>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsPermissionPolicy.CreateFromDiscriminatorValue); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
         }
@@ -79,6 +88,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             writer.WriteStringValue("description", Description);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsCustomToolInputSchema>("input_schema", InputSchema);
             writer.WriteStringValue("name", Name);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsPermissionPolicy>("permission_policy", PermissionPolicy);
             writer.WriteStringValue("type", Type);
         }
     }

@@ -84,7 +84,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokens
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.AvailableToolsLimitExceededErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.ClaudeCodeKeyCreatorNotMemberErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.CompactionBlockAmbiguousErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.CompactionBlockMisplacedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.CompactionContentMismatchErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.CompactionNothingToSummarizeErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.CompactionSignatureInvalidErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.CompactionToolChangesMismatchErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.OrganizationOnHoldErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.OrganizationUrlFetchDisabledErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.RequestBodyEncodingInvalidErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.RequestBodyEncodingUnsupportedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.ToolNameConflictErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.ToolReferenceUnresolvedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokens.CountMessageTokensResponse400Error_error_detailsMember1"/>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.AvailableToolsLimitExceededErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.ClaudeCodeKeyCreatorNotMemberErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.CompactionBlockAmbiguousErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.CompactionBlockMisplacedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.CompactionContentMismatchErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.CompactionNothingToSummarizeErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.CompactionSignatureInvalidErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.CompactionToolChangesMismatchErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.DocumentTextLimitExceededErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.MediaProcessingFailedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.OrganizationOnHoldErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.OrganizationUrlFetchDisabledErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.RequestBodyEncodingInvalidErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.RequestBodyEncodingUnsupportedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.RequestJsonValuesLimitExceededErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.ToolNameConflictErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.ToolReferenceUnresolvedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokens.CountMessageTokensResponse400Error_error_detailsMember1"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CountMessageTokensResponse400Error_error_details : IComposedTypeWrapper, IParsable
@@ -161,6 +161,22 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokens
 #else
             public global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokens.CountMessageTokensResponse400Error_error_detailsMember1 CountMessageTokensResponse400ErrorErrorDetailsMember1 { get; set; }
 #endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.DocumentTextLimitExceededErrorDetails"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.DocumentTextLimitExceededErrorDetails? DocumentTextLimitExceededErrorDetails { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.DocumentTextLimitExceededErrorDetails DocumentTextLimitExceededErrorDetails { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.MediaProcessingFailedErrorDetails"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.MediaProcessingFailedErrorDetails? MediaProcessingFailedErrorDetails { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.MediaProcessingFailedErrorDetails MediaProcessingFailedErrorDetails { get; set; }
+#endif
             /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.OrganizationOnHoldErrorDetails"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -192,6 +208,14 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokens
 #nullable restore
 #else
             public global::Soenneker.Anthropic.OpenApiClient.Models.RequestBodyEncodingUnsupportedErrorDetails RequestBodyEncodingUnsupportedErrorDetails { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.RequestJsonValuesLimitExceededErrorDetails"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.RequestJsonValuesLimitExceededErrorDetails? RequestJsonValuesLimitExceededErrorDetails { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.RequestJsonValuesLimitExceededErrorDetails RequestJsonValuesLimitExceededErrorDetails { get; set; }
 #endif
             /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.ToolNameConflictErrorDetails"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -227,10 +251,13 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokens
                 result.CompactionSignatureInvalidErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.CompactionSignatureInvalidErrorDetails();
                 result.CompactionToolChangesMismatchErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.CompactionToolChangesMismatchErrorDetails();
                 result.CountMessageTokensResponse400ErrorErrorDetailsMember1 = new global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokens.CountMessageTokensResponse400Error_error_detailsMember1();
+                result.DocumentTextLimitExceededErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.DocumentTextLimitExceededErrorDetails();
+                result.MediaProcessingFailedErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.MediaProcessingFailedErrorDetails();
                 result.OrganizationOnHoldErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.OrganizationOnHoldErrorDetails();
                 result.OrganizationUrlFetchDisabledErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.OrganizationUrlFetchDisabledErrorDetails();
                 result.RequestBodyEncodingInvalidErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.RequestBodyEncodingInvalidErrorDetails();
                 result.RequestBodyEncodingUnsupportedErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.RequestBodyEncodingUnsupportedErrorDetails();
+                result.RequestJsonValuesLimitExceededErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.RequestJsonValuesLimitExceededErrorDetails();
                 result.ToolNameConflictErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.ToolNameConflictErrorDetails();
                 result.ToolReferenceUnresolvedErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.ToolReferenceUnresolvedErrorDetails();
                 return result;
@@ -241,9 +268,9 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokens
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(AvailableToolsLimitExceededErrorDetails != null || ClaudeCodeKeyCreatorNotMemberErrorDetails != null || CompactionBlockAmbiguousErrorDetails != null || CompactionBlockMisplacedErrorDetails != null || CompactionContentMismatchErrorDetails != null || CompactionNothingToSummarizeErrorDetails != null || CompactionSignatureInvalidErrorDetails != null || CompactionToolChangesMismatchErrorDetails != null || CountMessageTokensResponse400ErrorErrorDetailsMember1 != null || OrganizationOnHoldErrorDetails != null || OrganizationUrlFetchDisabledErrorDetails != null || RequestBodyEncodingInvalidErrorDetails != null || RequestBodyEncodingUnsupportedErrorDetails != null || ToolNameConflictErrorDetails != null || ToolReferenceUnresolvedErrorDetails != null)
+                if(AvailableToolsLimitExceededErrorDetails != null || ClaudeCodeKeyCreatorNotMemberErrorDetails != null || CompactionBlockAmbiguousErrorDetails != null || CompactionBlockMisplacedErrorDetails != null || CompactionContentMismatchErrorDetails != null || CompactionNothingToSummarizeErrorDetails != null || CompactionSignatureInvalidErrorDetails != null || CompactionToolChangesMismatchErrorDetails != null || CountMessageTokensResponse400ErrorErrorDetailsMember1 != null || DocumentTextLimitExceededErrorDetails != null || MediaProcessingFailedErrorDetails != null || OrganizationOnHoldErrorDetails != null || OrganizationUrlFetchDisabledErrorDetails != null || RequestBodyEncodingInvalidErrorDetails != null || RequestBodyEncodingUnsupportedErrorDetails != null || RequestJsonValuesLimitExceededErrorDetails != null || ToolNameConflictErrorDetails != null || ToolReferenceUnresolvedErrorDetails != null)
                 {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(AvailableToolsLimitExceededErrorDetails, ClaudeCodeKeyCreatorNotMemberErrorDetails, CompactionBlockAmbiguousErrorDetails, CompactionBlockMisplacedErrorDetails, CompactionContentMismatchErrorDetails, CompactionNothingToSummarizeErrorDetails, CompactionSignatureInvalidErrorDetails, CompactionToolChangesMismatchErrorDetails, CountMessageTokensResponse400ErrorErrorDetailsMember1, OrganizationOnHoldErrorDetails, OrganizationUrlFetchDisabledErrorDetails, RequestBodyEncodingInvalidErrorDetails, RequestBodyEncodingUnsupportedErrorDetails, ToolNameConflictErrorDetails, ToolReferenceUnresolvedErrorDetails);
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(AvailableToolsLimitExceededErrorDetails, ClaudeCodeKeyCreatorNotMemberErrorDetails, CompactionBlockAmbiguousErrorDetails, CompactionBlockMisplacedErrorDetails, CompactionContentMismatchErrorDetails, CompactionNothingToSummarizeErrorDetails, CompactionSignatureInvalidErrorDetails, CompactionToolChangesMismatchErrorDetails, CountMessageTokensResponse400ErrorErrorDetailsMember1, DocumentTextLimitExceededErrorDetails, MediaProcessingFailedErrorDetails, OrganizationOnHoldErrorDetails, OrganizationUrlFetchDisabledErrorDetails, RequestBodyEncodingInvalidErrorDetails, RequestBodyEncodingUnsupportedErrorDetails, RequestJsonValuesLimitExceededErrorDetails, ToolNameConflictErrorDetails, ToolReferenceUnresolvedErrorDetails);
                 }
                 return new Dictionary<string, Action<IParseNode>>();
             }
@@ -254,7 +281,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages.Count_tokens
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.AvailableToolsLimitExceededErrorDetails>(null, AvailableToolsLimitExceededErrorDetails, ClaudeCodeKeyCreatorNotMemberErrorDetails, CompactionBlockAmbiguousErrorDetails, CompactionBlockMisplacedErrorDetails, CompactionContentMismatchErrorDetails, CompactionNothingToSummarizeErrorDetails, CompactionSignatureInvalidErrorDetails, CompactionToolChangesMismatchErrorDetails, CountMessageTokensResponse400ErrorErrorDetailsMember1, OrganizationOnHoldErrorDetails, OrganizationUrlFetchDisabledErrorDetails, RequestBodyEncodingInvalidErrorDetails, RequestBodyEncodingUnsupportedErrorDetails, ToolNameConflictErrorDetails, ToolReferenceUnresolvedErrorDetails);
+                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.AvailableToolsLimitExceededErrorDetails>(null, AvailableToolsLimitExceededErrorDetails, ClaudeCodeKeyCreatorNotMemberErrorDetails, CompactionBlockAmbiguousErrorDetails, CompactionBlockMisplacedErrorDetails, CompactionContentMismatchErrorDetails, CompactionNothingToSummarizeErrorDetails, CompactionSignatureInvalidErrorDetails, CompactionToolChangesMismatchErrorDetails, CountMessageTokensResponse400ErrorErrorDetailsMember1, DocumentTextLimitExceededErrorDetails, MediaProcessingFailedErrorDetails, OrganizationOnHoldErrorDetails, OrganizationUrlFetchDisabledErrorDetails, RequestBodyEncodingInvalidErrorDetails, RequestBodyEncodingUnsupportedErrorDetails, RequestJsonValuesLimitExceededErrorDetails, ToolNameConflictErrorDetails, ToolReferenceUnresolvedErrorDetails);
             }
         }
     }

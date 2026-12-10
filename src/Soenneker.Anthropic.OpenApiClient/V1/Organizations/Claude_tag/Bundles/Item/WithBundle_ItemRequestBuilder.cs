@@ -2,6 +2,8 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.PluginsBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.RepositoriesBetaTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.Targets;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.TargetsBetaTrue;
 using System.Collections.Generic;
@@ -16,6 +18,16 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithBundle_ItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The pluginsBetaTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.PluginsBetaTrue.PluginsBetaTrueRequestBuilder PluginsBetaTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.PluginsBetaTrue.PluginsBetaTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The repositoriesBetaTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.RepositoriesBetaTrue.RepositoriesBetaTrueRequestBuilder RepositoriesBetaTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.RepositoriesBetaTrue.RepositoriesBetaTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The targets property</summary>
         public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.Targets.TargetsRequestBuilder Targets
         {

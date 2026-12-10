@@ -76,7 +76,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaOutputConfig OutputConfig { get; set; }
 #endif
-        /// <summary>Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)A schema to specify Claude&apos;s output format in responses. This parameter will be removed in a future release.</summary>
+        /// <summary>A schema to specify Claude&apos;s output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -242,7 +242,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             }
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAdvisorTool_20260301"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaBashTool_20241022"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaBashTool_20250124"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaBrowserToolset_20260801"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCodeExecutionTool_20250522"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCodeExecutionTool_20250825"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCodeExecutionTool_20260120"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCodeExecutionTool_20260521"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaComputerToolset_20260801"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaComputerUseTool_20241022"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaComputerUseTool_20250124"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaComputerUseTool_20251124"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaMCPToolset"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaMemoryTool_20250818"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaTextEditor_20241022"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaTextEditor_20250124"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaTextEditor_20250429"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaTextEditor_20250728"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaTool"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaToolSearchToolBM25_20251119"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaToolSearchToolRegex_20251119"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaWebFetchTool_20250910"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaWebFetchTool_20260209"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaWebFetchTool_20260309"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaWebFetchTool_20260318"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaWebSearchTool_20250305"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaWebSearchTool_20260209"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaWebSearchTool_20260318"/>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAdvisorTool_20260301"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaBashTool_20241022"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaBashTool_20250124"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaBrowserToolset_20260801"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCodeExecutionTool_20250522"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCodeExecutionTool_20250825"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCodeExecutionTool_20260120"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCodeExecutionTool_20260521"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaComputerToolset_20260801"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaComputerUseTool_20241022"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaComputerUseTool_20250124"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaComputerUseTool_20251124"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaMCPToolset"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaMemoryTool_20250818"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaTextEditor_20241022"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaTextEditor_20250124"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaTextEditor_20250429"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaTextEditor_20250728"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaTool"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaToolSearchToolBM25_20251119"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaToolSearchToolRegex_20251119"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaWaitTool_20261101"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaWebFetchTool_20250910"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaWebFetchTool_20260209"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaWebFetchTool_20260309"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaWebFetchTool_20260318"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaWebSearchTool_20250305"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaWebSearchTool_20260209"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaWebSearchTool_20260318"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BetaCountMessageTokensParams_tools : IComposedTypeWrapper, IParsable
@@ -415,6 +415,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
             public global::Soenneker.Anthropic.OpenApiClient.Models.BetaToolSearchToolRegex_20251119 BetaToolSearchToolRegex20251119 { get; set; }
 #endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaWaitTool_20261101"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaWaitTool_20261101? BetaWaitTool20261101 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaWaitTool_20261101 BetaWaitTool20261101 { get; set; }
+#endif
             /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaWebFetchTool_20250910"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -565,6 +573,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 {
                     result.BetaToolSearchToolRegex20251119 = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaToolSearchToolRegex_20251119();
                 }
+                else if("BetaWaitTool_20261101".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.BetaWaitTool20261101 = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaWaitTool_20261101();
+                }
                 else if("BetaWebFetchTool_20250910".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
                 {
                     result.BetaWebFetchTool20250910 = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaWebFetchTool_20250910();
@@ -684,6 +696,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 else if(BetaToolSearchToolRegex20251119 != null)
                 {
                     return BetaToolSearchToolRegex20251119.GetFieldDeserializers();
+                }
+                else if(BetaWaitTool20261101 != null)
+                {
+                    return BetaWaitTool20261101.GetFieldDeserializers();
                 }
                 else if(BetaWebFetchTool20250910 != null)
                 {
@@ -805,6 +821,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 else if(BetaToolSearchToolRegex20251119 != null)
                 {
                     writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaToolSearchToolRegex_20251119>(null, BetaToolSearchToolRegex20251119);
+                }
+                else if(BetaWaitTool20261101 != null)
+                {
+                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaWaitTool_20261101>(null, BetaWaitTool20261101);
                 }
                 else if(BetaWebFetchTool20250910 != null)
                 {

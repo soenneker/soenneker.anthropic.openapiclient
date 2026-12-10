@@ -35,7 +35,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsChatMetrics.AnalyticsChatMetrics_distinct_conversation_count DistinctConversationCount { get; set; }
 #endif
-        /// <summary>Number of distinct files uploaded. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Number of distinct files linked to the user. This includes files they upload and images Claude&apos;s tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsChatMetrics.AnalyticsChatMetrics_distinct_files_uploaded_count? DistinctFilesUploadedCount { get; set; }

@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
     /// <summary>
-    /// One of the Plugin&apos;s skills has the name of an organization skill. `skill_name` is that name.
+    /// One of the Plugin&apos;s skills has the name of an organization skill that this API does not list. `skill_name` is that name.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BetaSkillNameTakenErrorDetails : IAdditionalDataHolder, IParsable

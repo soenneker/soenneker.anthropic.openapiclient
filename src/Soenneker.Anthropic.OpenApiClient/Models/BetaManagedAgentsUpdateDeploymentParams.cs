@@ -21,6 +21,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public string Agent { get; set; }
 #endif
+        /// <summary>Whether the agent in future sessions can keep working and respond to messages while its tool calls run. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. Omit to preserve; cannot be null. Applies from the next run.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsSessionAsyncToolsParams? AsyncTools { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsSessionAsyncToolsParams AsyncTools { get; set; }
+#endif
         /// <summary>Spend ceiling for future sessions. Full replacement. Omit to preserve; send null to clear (sessions created afterwards are uncapped). The deployment agent&apos;s model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -112,6 +120,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "agent", n => { Agent = n.GetStringValue(); } },
+                { "async_tools", n => { AsyncTools = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsSessionAsyncToolsParams>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsSessionAsyncToolsParams.CreateFromDiscriminatorValue); } },
                 { "budget", n => { Budget = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsBudget>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsBudget.CreateFromDiscriminatorValue); } },
                 { "description", n => { Description = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsUpdateDeploymentParams.BetaManagedAgentsUpdateDeploymentParams_description>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsUpdateDeploymentParams.BetaManagedAgentsUpdateDeploymentParams_description.CreateFromDiscriminatorValue); } },
                 { "environment_id", n => { EnvironmentId = n.GetStringValue(); } },
@@ -131,6 +140,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("agent", Agent);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsSessionAsyncToolsParams>("async_tools", AsyncTools);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsBudget>("budget", Budget);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsUpdateDeploymentParams.BetaManagedAgentsUpdateDeploymentParams_description>("description", Description);
             writer.WriteStringValue("environment_id", EnvironmentId);

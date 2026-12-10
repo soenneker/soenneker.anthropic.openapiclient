@@ -15,7 +15,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
     {
         /// <summary>When Anthropic sent the case. The time you have to respond starts here.</summary>
         public DateTimeOffset? CreatedAt { get; set; }
-        /// <summary>The action that Anthropic took before it sent the case. Null when it took none.</summary>
+        /// <summary>The action that Anthropic took before it sent the case. Null when none of this field&apos;s types applied to the case at that time.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaComplianceReviewEnforcementAction? EnforcementAction { get; set; }

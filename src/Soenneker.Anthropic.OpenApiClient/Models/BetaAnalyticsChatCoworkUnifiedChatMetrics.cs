@@ -35,7 +35,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatCoworkUnifiedChatMetrics.BetaAnalyticsChatCoworkUnifiedChatMetrics_distinct_conversation_count DistinctConversationCount { get; set; }
 #endif
-        /// <summary>Same measure as `chat_metrics.distinct_files_uploaded_count`, for activity recorded while members had Chat and Cowork unified turned on. It counts uploaded files as well as files Claude created and images returned by Claude&apos;s tools, such as screenshots. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Number of distinct files linked to the user while they had Chat and Cowork unified turned on, such as files they upload and images Claude&apos;s tools return while it works. Unlike `chat_metrics.distinct_files_uploaded_count`, it often includes files Claude delivers to them in Chat. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatCoworkUnifiedChatMetrics.BetaAnalyticsChatCoworkUnifiedChatMetrics_distinct_files_uploaded_count? DistinctFilesUploadedCount { get; set; }

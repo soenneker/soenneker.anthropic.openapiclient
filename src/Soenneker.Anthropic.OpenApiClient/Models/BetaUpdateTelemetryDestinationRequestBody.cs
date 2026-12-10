@@ -52,7 +52,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestinationTracesParams Traces { get; set; }
 #endif
-        /// <summary>The new workspace scope, in the same form as on create. The field can&apos;t be `null`.The API refuses an update that changes the type or sends `workspace_ids` while the destination&apos;s list has more than 750 workspaces. Remove workspaces one at a time until 750 or fewer remain, then send the update again.</summary>
+        /// <summary>The new workspace scope, in the same form as on create. The field can&apos;t be `null`.The API refuses an update that changes the type or sends `workspace_ids` while the destination&apos;s list has more than 750 workspaces.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestinationWorkspacesParams? Workspaces { get; set; }

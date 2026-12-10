@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
     /// <summary>
-    /// The Bundle has an attachment this API does not support editing, so its instructions can be changed only in claude.ai.
+    /// The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BetaBundleAttachmentNotSupportedErrorDetails : IAdditionalDataHolder, IParsable

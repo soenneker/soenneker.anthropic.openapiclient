@@ -76,7 +76,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             writer.WriteStringValue("type", Type);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsBillingError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsCompactionLimitReachedError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsCredentialHostUnreachableError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMcpAuthenticationFailedError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMcpConnectionFailedError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsModelOverloadedError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsModelRateLimitedError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsModelRequestFailedError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRepositoryAuthenticationError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRepositoryCheckoutError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRepositoryCloneError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRepositoryForbiddenError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRepositoryNotFoundError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsToolUseLimitReachedError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsUnknownError"/>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsBillingError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsCompactionLimitReachedError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsCredentialHostUnreachableError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsFileNotFoundError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsImageDimensionsTooLargeError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMcpAuthenticationFailedError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMcpConnectionFailedError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMediaDownloadFailedError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMediaProcessingFailedError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMediaRejectedError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsModelOverloadedError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsModelRateLimitedError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsModelRequestFailedError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRepositoryAuthenticationError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRepositoryCheckoutError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRepositoryCloneError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRepositoryForbiddenError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRepositoryNotFoundError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsToolUseLimitReachedError"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsUnknownError"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BetaManagedAgentsSessionErrorEvent_error : IComposedTypeWrapper, IParsable
@@ -105,6 +105,22 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
             public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsCredentialHostUnreachableError BetaManagedAgentsCredentialHostUnreachableError { get; set; }
 #endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsFileNotFoundError"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsFileNotFoundError? BetaManagedAgentsFileNotFoundError { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsFileNotFoundError BetaManagedAgentsFileNotFoundError { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsImageDimensionsTooLargeError"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsImageDimensionsTooLargeError? BetaManagedAgentsImageDimensionsTooLargeError { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsImageDimensionsTooLargeError BetaManagedAgentsImageDimensionsTooLargeError { get; set; }
+#endif
             /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMcpAuthenticationFailedError"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -120,6 +136,30 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #nullable restore
 #else
             public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMcpConnectionFailedError BetaManagedAgentsMcpConnectionFailedError { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMediaDownloadFailedError"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMediaDownloadFailedError? BetaManagedAgentsMediaDownloadFailedError { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMediaDownloadFailedError BetaManagedAgentsMediaDownloadFailedError { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMediaProcessingFailedError"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMediaProcessingFailedError? BetaManagedAgentsMediaProcessingFailedError { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMediaProcessingFailedError BetaManagedAgentsMediaProcessingFailedError { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMediaRejectedError"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMediaRejectedError? BetaManagedAgentsMediaRejectedError { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMediaRejectedError BetaManagedAgentsMediaRejectedError { get; set; }
 #endif
             /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsModelOverloadedError"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -223,6 +263,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 {
                     result.BetaManagedAgentsCredentialHostUnreachableError = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsCredentialHostUnreachableError();
                 }
+                else if("file_not_found_error".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.BetaManagedAgentsFileNotFoundError = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsFileNotFoundError();
+                }
+                else if("image_dimensions_too_large_error".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.BetaManagedAgentsImageDimensionsTooLargeError = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsImageDimensionsTooLargeError();
+                }
                 else if("mcp_authentication_failed_error".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
                 {
                     result.BetaManagedAgentsMcpAuthenticationFailedError = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMcpAuthenticationFailedError();
@@ -230,6 +278,18 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 else if("mcp_connection_failed_error".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
                 {
                     result.BetaManagedAgentsMcpConnectionFailedError = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMcpConnectionFailedError();
+                }
+                else if("media_download_failed_error".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.BetaManagedAgentsMediaDownloadFailedError = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMediaDownloadFailedError();
+                }
+                else if("media_processing_failed_error".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.BetaManagedAgentsMediaProcessingFailedError = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMediaProcessingFailedError();
+                }
+                else if("media_rejected_error".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.BetaManagedAgentsMediaRejectedError = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMediaRejectedError();
                 }
                 else if("model_overloaded_error".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
                 {
@@ -291,6 +351,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 {
                     return BetaManagedAgentsCredentialHostUnreachableError.GetFieldDeserializers();
                 }
+                else if(BetaManagedAgentsFileNotFoundError != null)
+                {
+                    return BetaManagedAgentsFileNotFoundError.GetFieldDeserializers();
+                }
+                else if(BetaManagedAgentsImageDimensionsTooLargeError != null)
+                {
+                    return BetaManagedAgentsImageDimensionsTooLargeError.GetFieldDeserializers();
+                }
                 else if(BetaManagedAgentsMcpAuthenticationFailedError != null)
                 {
                     return BetaManagedAgentsMcpAuthenticationFailedError.GetFieldDeserializers();
@@ -298,6 +366,18 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 else if(BetaManagedAgentsMcpConnectionFailedError != null)
                 {
                     return BetaManagedAgentsMcpConnectionFailedError.GetFieldDeserializers();
+                }
+                else if(BetaManagedAgentsMediaDownloadFailedError != null)
+                {
+                    return BetaManagedAgentsMediaDownloadFailedError.GetFieldDeserializers();
+                }
+                else if(BetaManagedAgentsMediaProcessingFailedError != null)
+                {
+                    return BetaManagedAgentsMediaProcessingFailedError.GetFieldDeserializers();
+                }
+                else if(BetaManagedAgentsMediaRejectedError != null)
+                {
+                    return BetaManagedAgentsMediaRejectedError.GetFieldDeserializers();
                 }
                 else if(BetaManagedAgentsModelOverloadedError != null)
                 {
@@ -360,6 +440,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 {
                     writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsCredentialHostUnreachableError>(null, BetaManagedAgentsCredentialHostUnreachableError);
                 }
+                else if(BetaManagedAgentsFileNotFoundError != null)
+                {
+                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsFileNotFoundError>(null, BetaManagedAgentsFileNotFoundError);
+                }
+                else if(BetaManagedAgentsImageDimensionsTooLargeError != null)
+                {
+                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsImageDimensionsTooLargeError>(null, BetaManagedAgentsImageDimensionsTooLargeError);
+                }
                 else if(BetaManagedAgentsMcpAuthenticationFailedError != null)
                 {
                     writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMcpAuthenticationFailedError>(null, BetaManagedAgentsMcpAuthenticationFailedError);
@@ -367,6 +455,18 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 else if(BetaManagedAgentsMcpConnectionFailedError != null)
                 {
                     writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMcpConnectionFailedError>(null, BetaManagedAgentsMcpConnectionFailedError);
+                }
+                else if(BetaManagedAgentsMediaDownloadFailedError != null)
+                {
+                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMediaDownloadFailedError>(null, BetaManagedAgentsMediaDownloadFailedError);
+                }
+                else if(BetaManagedAgentsMediaProcessingFailedError != null)
+                {
+                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMediaProcessingFailedError>(null, BetaManagedAgentsMediaProcessingFailedError);
+                }
+                else if(BetaManagedAgentsMediaRejectedError != null)
+                {
+                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsMediaRejectedError>(null, BetaManagedAgentsMediaRejectedError);
                 }
                 else if(BetaManagedAgentsModelOverloadedError != null)
                 {
