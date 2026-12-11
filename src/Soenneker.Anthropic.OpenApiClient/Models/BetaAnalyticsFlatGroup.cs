@@ -41,6 +41,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_api_key_id ApiKeyId { get; set; }
 #endif
+        /// <summary>claude.ai Project the usage ran in, as its Project ID (for example `claude_proj_...` or `chan_...`), never the Project name. Claude Enterprise organizations only: where the organization can&apos;t use this dimension, a request that groups or filters by it gets a 400. Null unless `claude_project_id` is in `group_by[]`; also null for usage outside a Project, for products that do not record a Project, for most usage from before Project IDs were captured, and for some usage that had no Project assigned when it ran. Grouping by it cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. Grouped only by it, by Project tags, or by both (on `/cost`, `cost_type` and `token_type` don&apos;t count as other dimensions), the date range may span at most 3 days with `time_bucket_width` &quot;1h&quot; and at most 6 hours with &quot;1m&quot;; a parent organization&apos;s API key can group by it only with daily buckets or none, and can&apos;t group by a Project tag. Grouping by it or a Project tag with any other dimension needs daily buckets or none, an `ending_at`, and a date range of at most 3 days; a parent organization&apos;s API key can&apos;t group that way.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_claude_project_id? ClaudeProjectId { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_claude_project_id ClaudeProjectId { get; set; }
+#endif
         /// <summary>Claude Tag (Claude in Slack) spend category: `engaged` (a person addressed Claude in a channel or thread), `proactive` (Claude responded without being addressed), `scheduled` (a scheduled routine ran), `monitoring` (Claude watching a channel it was asked to monitor), or `dm` (direct messages with Claude). Populated only when `claude_tag_category` is in `group_by[]`; null for usage that is not Claude Tag. New categories may be added over time.</summary>
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsClaudeTagCategory? ClaudeTagCategory { get; set; }
         /// <summary>Slack user ID (for example `U0123ABCDEF`) of the member the Claude Tag (Claude in Slack) usage is attributed to, not a claude.ai user ID. Populated only when `claude_tag_user_id` is in `group_by[]`; null for usage that is not Claude Tag and for Claude Tag usage that is not attributed to a single user (for example `monitoring`, and `proactive` usage Claude initiated), so per-user rows can sum to less than the Claude Tag total. Cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter.</summary>
@@ -123,6 +131,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #endif
         /// <summary>Inference speed mode of the usage or cost: `fast` or `standard`. Null unless `speed` is in `group_by[]`.</summary>
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsSpeed? Speed { get; set; }
+        /// <summary>The row&apos;s value for each tag in `group_by[]`, under its namespace, as in `{&quot;claude_project&quot;: {&quot;cost_code&quot;: &quot;CC4410&quot;}}`. A value is null for usage with no value for that key. Project tag keys match ignoring case, so a row&apos;s key can differ in case from the key you sent. Null unless a tag is in `group_by[]`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public UntypedNode? Tags { get; set; }
+#nullable restore
+#else
+        public UntypedNode Tags { get; set; }
+#endif
         /// <summary>User profile the usage was attributed to, as a tagged `uprof_` ID. Populated only when `user_profile_id` is in `group_by[]`; null for usage that named no profile.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -168,6 +184,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 { "actor_type", n => { ActorType = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsActorType>(); } },
                 { "agent_id", n => { AgentId = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_agent_id>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_agent_id.CreateFromDiscriminatorValue); } },
                 { "api_key_id", n => { ApiKeyId = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_api_key_id>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_api_key_id.CreateFromDiscriminatorValue); } },
+                { "claude_project_id", n => { ClaudeProjectId = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_claude_project_id>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_claude_project_id.CreateFromDiscriminatorValue); } },
                 { "claude_tag_category", n => { ClaudeTagCategory = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsClaudeTagCategory>(); } },
                 { "claude_tag_user_id", n => { ClaudeTagUserId = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_claude_tag_user_id>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_claude_tag_user_id.CreateFromDiscriminatorValue); } },
                 { "context_window", n => { ContextWindow = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaMessagesUsageReportContextWindow>(); } },
@@ -182,6 +199,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 { "session_id", n => { SessionId = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_session_id>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_session_id.CreateFromDiscriminatorValue); } },
                 { "slack_channel_id", n => { SlackChannelId = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_slack_channel_id>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_slack_channel_id.CreateFromDiscriminatorValue); } },
                 { "speed", n => { Speed = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsSpeed>(); } },
+                { "tags", n => { Tags = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "user_profile_id", n => { UserProfileId = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_user_profile_id>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_user_profile_id.CreateFromDiscriminatorValue); } },
                 { "workspace_id", n => { WorkspaceId = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_workspace_id>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_workspace_id.CreateFromDiscriminatorValue); } },
             };
@@ -197,6 +215,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsActorType>("actor_type", ActorType);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_agent_id>("agent_id", AgentId);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_api_key_id>("api_key_id", ApiKeyId);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_claude_project_id>("claude_project_id", ClaudeProjectId);
             writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsClaudeTagCategory>("claude_tag_category", ClaudeTagCategory);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_claude_tag_user_id>("claude_tag_user_id", ClaudeTagUserId);
             writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaMessagesUsageReportContextWindow>("context_window", ContextWindow);
@@ -211,6 +230,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_session_id>("session_id", SessionId);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_slack_channel_id>("slack_channel_id", SlackChannelId);
             writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsSpeed>("speed", Speed);
+            writer.WriteObjectValue<UntypedNode>("tags", Tags);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_user_profile_id>("user_profile_id", UserProfileId);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_workspace_id>("workspace_id", WorkspaceId);
             writer.WriteAdditionalData(AdditionalData);
@@ -348,6 +368,74 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 }
                 else {
                     writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup_api_key_idMember1>(null, BetaAnalyticsFlatGroupApiKeyIdMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup_claude_project_idMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class BetaAnalyticsFlatGroup_claude_project_id : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup_claude_project_idMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup_claude_project_idMember1? BetaAnalyticsFlatGroupClaudeProjectIdMember1 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup_claude_project_idMember1 BetaAnalyticsFlatGroupClaudeProjectIdMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_claude_project_id"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_claude_project_id CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_claude_project_id();
+                if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.BetaAnalyticsFlatGroupClaudeProjectIdMember1 = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup_claude_project_idMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(BetaAnalyticsFlatGroupClaudeProjectIdMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaAnalyticsFlatGroupClaudeProjectIdMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup_claude_project_idMember1>(null, BetaAnalyticsFlatGroupClaudeProjectIdMember1);
                 }
             }
         }

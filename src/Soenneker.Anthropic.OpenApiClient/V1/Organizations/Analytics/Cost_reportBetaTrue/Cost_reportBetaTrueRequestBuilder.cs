@@ -246,7 +246,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.Cost_repo
             [QueryParameter("speeds%5B%5D")]
             public string Speeds { get; set; }
 #endif
-            /// <summary>Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.</summary>
+            /// <summary>Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.</summary>
             [QueryParameter("starting_at")]
             public DateTimeOffset? StartingAt { get; set; }
             /// <summary>Filter to specific users by tagged user ID.</summary>

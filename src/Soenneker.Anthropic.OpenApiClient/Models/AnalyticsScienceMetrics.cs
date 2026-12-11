@@ -17,7 +17,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Number of delegations (handoffs to a specialized agent) in Claude Science sessions</summary>
         public int? DelegationCount { get; set; }
-        /// <summary>Number of distinct Claude Science sessions. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Number of distinct Claude Science sessions. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsScienceMetrics.AnalyticsScienceMetrics_distinct_session_count? DistinctSessionCount { get; set; }

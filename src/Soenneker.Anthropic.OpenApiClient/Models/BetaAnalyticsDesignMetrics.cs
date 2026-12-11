@@ -17,7 +17,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Number of distinct Claude Design projects created. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it.</summary>
         public int? DistinctProjectsCreatedCount { get; set; }
-        /// <summary>Number of distinct Claude Design projects the user worked in. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Number of distinct Claude Design projects the user worked in. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsDesignMetrics.BetaAnalyticsDesignMetrics_distinct_projects_used_count? DistinctProjectsUsedCount { get; set; }
@@ -25,7 +25,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsDesignMetrics.BetaAnalyticsDesignMetrics_distinct_projects_used_count DistinctProjectsUsedCount { get; set; }
 #endif
-        /// <summary>Number of distinct Claude Design sessions. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Number of distinct Claude Design sessions. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsDesignMetrics.BetaAnalyticsDesignMetrics_distinct_session_count? DistinctSessionCount { get; set; }

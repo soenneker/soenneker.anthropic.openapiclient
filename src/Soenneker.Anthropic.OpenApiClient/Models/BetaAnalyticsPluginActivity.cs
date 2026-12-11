@@ -39,9 +39,9 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginCoworkMetrics CoworkMetrics { get; set; }
 #endif
-        /// <summary>Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window&apos;s per-member daily rows, never a sum of per-day values.</summary>
+        /// <summary>Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.</summary>
         public int? DistinctUserCount { get; set; }
-        /// <summary>Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window&apos;s per-member daily rows, never a sum of per-day values.</summary>
+        /// <summary>Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_install_count? InstallCount { get; set; }

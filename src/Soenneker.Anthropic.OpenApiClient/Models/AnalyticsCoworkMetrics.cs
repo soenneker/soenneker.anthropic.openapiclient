@@ -23,7 +23,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         public int? ConnectorsUsedCount { get; set; }
         /// <summary>Number of Dispatch (background agent) turns completed</summary>
         public int? DispatchTurnCount { get; set; }
-        /// <summary>Number of distinct connectors used in Cowork sessions. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Number of distinct connectors used in Cowork sessions. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsCoworkMetrics.AnalyticsCoworkMetrics_distinct_connectors_used_count? DistinctConnectorsUsedCount { get; set; }
@@ -31,7 +31,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsCoworkMetrics.AnalyticsCoworkMetrics_distinct_connectors_used_count DistinctConnectorsUsedCount { get; set; }
 #endif
-        /// <summary>Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsCoworkMetrics.AnalyticsCoworkMetrics_distinct_plugins_used_count? DistinctPluginsUsedCount { get; set; }
@@ -39,7 +39,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsCoworkMetrics.AnalyticsCoworkMetrics_distinct_plugins_used_count DistinctPluginsUsedCount { get; set; }
 #endif
-        /// <summary>Number of distinct Cowork sessions. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Number of distinct Cowork sessions. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsCoworkMetrics.AnalyticsCoworkMetrics_distinct_session_count? DistinctSessionCount { get; set; }
@@ -47,7 +47,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsCoworkMetrics.AnalyticsCoworkMetrics_distinct_session_count DistinctSessionCount { get; set; }
 #endif
-        /// <summary>Number of distinct skills used in Cowork sessions. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Number of distinct skills used in Cowork sessions. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsCoworkMetrics.AnalyticsCoworkMetrics_distinct_skills_used_count? DistinctSkillsUsedCount { get; set; }
@@ -97,7 +97,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsCoworkMetrics.AnalyticsCoworkMetrics_plugins_used_count PluginsUsedCount { get; set; }
 #endif
-        /// <summary>Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsCoworkMetrics.AnalyticsCoworkMetrics_sessions_with_file_edits_count? SessionsWithFileEditsCount { get; set; }

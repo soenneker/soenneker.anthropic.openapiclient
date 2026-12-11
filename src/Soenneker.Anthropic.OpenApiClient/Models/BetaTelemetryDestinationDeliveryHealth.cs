@@ -13,7 +13,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BetaTelemetryDestinationDeliveryHealth : IParsable
     {
-        /// <summary>A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn&apos;t exist and for an address that isn&apos;t publicly routable. It never contains the endpoint&apos;s response body, a header value, a network address, or TLS details.`last_error` and `last_error_at` always change together. A later successful delivery doesn&apos;t clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors) to learn the likely cause of each error.</summary>
+        /// <summary>Deprecated: read `delivery_health.traces.last_error` instead.A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn&apos;t exist and for an address that isn&apos;t publicly routable. It never contains the endpoint&apos;s response body, a header value, a network address, or TLS details.`last_error` and `last_error_at` always change together. A later successful delivery doesn&apos;t clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors) to learn the likely cause of each error.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestinationDeliveryHealth.BetaTelemetryDestinationDeliveryHealth_last_error? LastError { get; set; }
@@ -21,7 +21,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestinationDeliveryHealth.BetaTelemetryDestinationDeliveryHealth_last_error LastError { get; set; }
 #endif
-        /// <summary>Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.</summary>
+        /// <summary>Deprecated: read `delivery_health.traces.last_error_at` instead.Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTimestamp? LastErrorAt { get; set; }
@@ -29,13 +29,21 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTimestamp LastErrorAt { get; set; }
 #endif
-        /// <summary>Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.</summary>
+        /// <summary>Deprecated: read `delivery_health.traces.last_success_at` instead.Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTimestamp? LastSuccessAt { get; set; }
 #nullable restore
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTimestamp LastSuccessAt { get; set; }
+#endif
+        /// <summary>The most recent results of the deliveries of spans to this destination.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestinationSignalDeliveryHealth? Traces { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestinationSignalDeliveryHealth Traces { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -58,6 +66,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 { "last_error", n => { LastError = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestinationDeliveryHealth.BetaTelemetryDestinationDeliveryHealth_last_error>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestinationDeliveryHealth.BetaTelemetryDestinationDeliveryHealth_last_error.CreateFromDiscriminatorValue); } },
                 { "last_error_at", n => { LastErrorAt = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaTimestamp>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaTimestamp.CreateFromDiscriminatorValue); } },
                 { "last_success_at", n => { LastSuccessAt = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaTimestamp>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaTimestamp.CreateFromDiscriminatorValue); } },
+                { "traces", n => { Traces = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestinationSignalDeliveryHealth>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestinationSignalDeliveryHealth.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -70,6 +79,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestinationDeliveryHealth.BetaTelemetryDestinationDeliveryHealth_last_error>("last_error", LastError);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaTimestamp>("last_error_at", LastErrorAt);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaTimestamp>("last_success_at", LastSuccessAt);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestinationSignalDeliveryHealth>("traces", Traces);
         }
         /// <summary>
         /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestinationDeliveryHealth_last_errorMember1"/>, <see cref="string"/>

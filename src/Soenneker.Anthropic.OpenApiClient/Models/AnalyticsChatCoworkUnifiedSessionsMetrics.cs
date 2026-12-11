@@ -23,7 +23,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         public int? ConnectorsUsedCount { get; set; }
         /// <summary>Same measure as `cowork_metrics.dispatch_turn_count`, for activity recorded while members had Chat and Cowork unified turned on.</summary>
         public int? DispatchTurnCount { get; set; }
-        /// <summary>Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsChatCoworkUnifiedSessionsMetrics.AnalyticsChatCoworkUnifiedSessionsMetrics_distinct_connectors_used_count? DistinctConnectorsUsedCount { get; set; }
@@ -31,7 +31,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsChatCoworkUnifiedSessionsMetrics.AnalyticsChatCoworkUnifiedSessionsMetrics_distinct_connectors_used_count DistinctConnectorsUsedCount { get; set; }
 #endif
-        /// <summary>Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsChatCoworkUnifiedSessionsMetrics.AnalyticsChatCoworkUnifiedSessionsMetrics_distinct_plugins_used_count? DistinctPluginsUsedCount { get; set; }
@@ -39,7 +39,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsChatCoworkUnifiedSessionsMetrics.AnalyticsChatCoworkUnifiedSessionsMetrics_distinct_plugins_used_count DistinctPluginsUsedCount { get; set; }
 #endif
-        /// <summary>Same measure as `cowork_metrics.distinct_session_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Same measure as `cowork_metrics.distinct_session_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsChatCoworkUnifiedSessionsMetrics.AnalyticsChatCoworkUnifiedSessionsMetrics_distinct_session_count? DistinctSessionCount { get; set; }
@@ -47,7 +47,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsChatCoworkUnifiedSessionsMetrics.AnalyticsChatCoworkUnifiedSessionsMetrics_distinct_session_count DistinctSessionCount { get; set; }
 #endif
-        /// <summary>Same measure as `cowork_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Same measure as `cowork_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsChatCoworkUnifiedSessionsMetrics.AnalyticsChatCoworkUnifiedSessionsMetrics_distinct_skills_used_count? DistinctSkillsUsedCount { get; set; }
@@ -97,7 +97,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsChatCoworkUnifiedSessionsMetrics.AnalyticsChatCoworkUnifiedSessionsMetrics_plugins_used_count PluginsUsedCount { get; set; }
 #endif
-        /// <summary>Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsChatCoworkUnifiedSessionsMetrics.AnalyticsChatCoworkUnifiedSessionsMetrics_sessions_with_file_edits_count? SessionsWithFileEditsCount { get; set; }

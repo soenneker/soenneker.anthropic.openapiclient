@@ -39,7 +39,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.AnalyticsProjectActivity.AnalyticsProjectActivity_distinct_conversation_count DistinctConversationCount { get; set; }
 #endif
-        /// <summary>Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window&apos;s per-member daily rows, never a sum of per-day values.</summary>
+        /// <summary>Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.</summary>
         public int? DistinctUserCount { get; set; }
         /// <summary>Number of messages sent in the project on the requested day</summary>
         public int? MessageCount { get; set; }

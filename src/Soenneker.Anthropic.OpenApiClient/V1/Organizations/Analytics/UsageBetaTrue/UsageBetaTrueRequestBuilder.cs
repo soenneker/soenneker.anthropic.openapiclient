@@ -22,7 +22,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.UsageBeta
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public UsageBetaTrueRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/analytics/usage?beta=true?starting_at={starting_at}{&actor_ids%5B%5D*,actor_types%5B%5D*,agent_ids%5B%5D*,api_key_ids%5B%5D*,claude_tag_categories%5B%5D*,claude_tag_user_ids%5B%5D*,context_windows%5B%5D*,deployment_ids%5B%5D*,ending_at*,environment_ids%5B%5D*,exclude_deleted_users*,group_by%5B%5D*,inference_geos%5B%5D*,limit*,models%5B%5D*,order*,order_by*,organization_ids%5B%5D*,page*,products%5B%5D*,rbac_group_ids%5B%5D*,service_tiers%5B%5D*,session_ids%5B%5D*,slack_channel_ids%5B%5D*,speeds%5B%5D*,time_bucket_width*,user_profile_ids%5B%5D*,workspace_ids%5B%5D*}", pathParameters)
+        public UsageBetaTrueRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/analytics/usage?beta=true?starting_at={starting_at}{&actor_ids%5B%5D*,actor_types%5B%5D*,agent_ids%5B%5D*,api_key_ids%5B%5D*,claude_project_ids%5B%5D*,claude_tag_categories%5B%5D*,claude_tag_user_ids%5B%5D*,context_windows%5B%5D*,deployment_ids%5B%5D*,ending_at*,environment_ids%5B%5D*,exclude_deleted_users*,group_by%5B%5D*,inference_geos%5B%5D*,limit*,models%5B%5D*,order*,order_by*,organization_ids%5B%5D*,page*,products%5B%5D*,rbac_group_ids%5B%5D*,service_tiers%5B%5D*,session_ids%5B%5D*,slack_channel_ids%5B%5D*,speeds%5B%5D*,tags*,time_bucket_width*,user_profile_ids%5B%5D*,workspace_ids%5B%5D*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.UsageBeta
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public UsageBetaTrueRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/analytics/usage?beta=true?starting_at={starting_at}{&actor_ids%5B%5D*,actor_types%5B%5D*,agent_ids%5B%5D*,api_key_ids%5B%5D*,claude_tag_categories%5B%5D*,claude_tag_user_ids%5B%5D*,context_windows%5B%5D*,deployment_ids%5B%5D*,ending_at*,environment_ids%5B%5D*,exclude_deleted_users*,group_by%5B%5D*,inference_geos%5B%5D*,limit*,models%5B%5D*,order*,order_by*,organization_ids%5B%5D*,page*,products%5B%5D*,rbac_group_ids%5B%5D*,service_tiers%5B%5D*,session_ids%5B%5D*,slack_channel_ids%5B%5D*,speeds%5B%5D*,time_bucket_width*,user_profile_ids%5B%5D*,workspace_ids%5B%5D*}", rawUrl)
+        public UsageBetaTrueRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/analytics/usage?beta=true?starting_at={starting_at}{&actor_ids%5B%5D*,actor_types%5B%5D*,agent_ids%5B%5D*,api_key_ids%5B%5D*,claude_project_ids%5B%5D*,claude_tag_categories%5B%5D*,claude_tag_user_ids%5B%5D*,context_windows%5B%5D*,deployment_ids%5B%5D*,ending_at*,environment_ids%5B%5D*,exclude_deleted_users*,group_by%5B%5D*,inference_geos%5B%5D*,limit*,models%5B%5D*,order*,order_by*,organization_ids%5B%5D*,page*,products%5B%5D*,rbac_group_ids%5B%5D*,service_tiers%5B%5D*,session_ids%5B%5D*,slack_channel_ids%5B%5D*,speeds%5B%5D*,tags*,time_bucket_width*,user_profile_ids%5B%5D*,workspace_ids%5B%5D*}", rawUrl)
         {
         }
         /// <summary>
@@ -160,6 +160,16 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.UsageBeta
             [QueryParameter("api_key_ids%5B%5D")]
             public string ApiKeyIds { get; set; }
 #endif
+            /// <summary>Filter to usage in specific claude.ai Projects, by Project ID (for example `claude_proj_...` or `chan_...`), matched exactly. Usage outside a Project never matches. Use `group_by[]=claude_project_id` to break out per-Project values.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("claude_project_ids%5B%5D")]
+            public string? ClaudeProjectIds { get; set; }
+#nullable restore
+#else
+            [QueryParameter("claude_project_ids%5B%5D")]
+            public string ClaudeProjectIds { get; set; }
+#endif
             /// <summary>Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage with no category never matches. Use `group_by[]=claude_tag_category` to break out per-category values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -200,7 +210,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.UsageBeta
             [QueryParameter("deployment_ids%5B%5D")]
             public string DeploymentIds { get; set; }
 #endif
-            /// <summary>End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.</summary>
+            /// <summary>End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a Project tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("ending_at")]
@@ -223,7 +233,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.UsageBeta
             /// <summary>If true, omit rows whose `actor` is a `user_actor` with `deleted: true`. Requires `group_by[]=actor`. Rows for other actor types, and rows whose `actor` is null, are always kept. A page may contain fewer than `limit` rows; use `has_more` and `next_page` to paginate as usual.</summary>
             [QueryParameter("exclude_deleted_users")]
             public bool? ExcludeDeletedUsers { get; set; }
-            /// <summary>Dimensions to break usage out by (at most 5): one row per combination of their values with usage in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. When omitted, a single row aggregates the whole range.</summary>
+            /// <summary>Dimensions to break usage out by (at most 5): one row per combination of their values with usage in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. When omitted, a single row aggregates the whole range. Also takes up to 5 claude.ai Project tags, as `tags.claude_project[&lt;key&gt;]`, such as `tags.claude_project[cost_code]`; these don&apos;t count toward the 5 dimensions. With `time_bucket_width` &quot;1h&quot; or &quot;1m&quot; it takes only 1 tag. Grouping by a tag has the date-range limits given on the `claude_project_id` row field, and cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. For a parent organization&apos;s API key, or where the organization can&apos;t use Project tags, a request that groups by one gets a 400.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("group_by%5B%5D")]
@@ -342,10 +352,20 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.UsageBeta
             [QueryParameter("speeds%5B%5D")]
             public string Speeds { get; set; }
 #endif
-            /// <summary>Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.</summary>
+            /// <summary>Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.</summary>
             [QueryParameter("starting_at")]
             public DateTimeOffset? StartingAt { get; set; }
-            /// <summary>Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row&apos;s `starting_at` and `ending_at` are that bucket&apos;s bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width=&quot;1m&quot;` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.</summary>
+            /// <summary>Filters by the tags of the claude.ai Project the usage ran in, such as `tags[claude_project][cost_code][]=CC4410`. Values for one key combine with OR, and different keys combine with AND. An empty value matches usage with no value for that key. A request may hold at most 20 values across all keys. A filter&apos;s keys and values are part of the URL, so they can appear in request logs. For a parent organization&apos;s API key, or where the organization can&apos;t use Project tags, a request with this filter gets a 400.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("tags")]
+            public string? Tags { get; set; }
+#nullable restore
+#else
+            [QueryParameter("tags")]
+            public string Tags { get; set; }
+#endif
+            /// <summary>Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row&apos;s `starting_at` and `ending_at` are that bucket&apos;s bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width=&quot;1m&quot;` the range may span at most 24 hours, or 6 hours when `group_by[]` has `claude_project_id` or a Project tag. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("time_bucket_width")]

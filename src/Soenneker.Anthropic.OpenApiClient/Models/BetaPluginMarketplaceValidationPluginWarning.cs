@@ -22,7 +22,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public string ErrorCode { get; set; }
 #endif
-        /// <summary>What would be left out, and why.</summary>
+        /// <summary>What the warning is about, such as what would be left out and why.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Message { get; set; }

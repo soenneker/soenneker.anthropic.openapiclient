@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
     /// <summary>
-    /// The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `&quot;user_profile&quot;` and name the customer&apos;s user profile in the `anthropic-user-profile-id` header.
+    /// The organization can only send requests that are billed to a customer through Linked billing. This request doesn&apos;t bill a user profile, or it bills one that&apos;s linked to the organization itself. Set `billing_policy.bill_to` to `&quot;user_profile&quot;` and name the customer&apos;s user profile in the `anthropic-user-profile-id` header.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class LinkedBillingRequiredErrorDetails : IAdditionalDataHolder, IParsable

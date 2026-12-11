@@ -19,7 +19,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         public int? ConnectorsUsedCount { get; set; }
         /// <summary>Number of distinct artifacts created. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it.</summary>
         public int? DistinctArtifactsCreatedCount { get; set; }
-        /// <summary>Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatMetrics.BetaAnalyticsChatMetrics_distinct_connectors_used_count? DistinctConnectorsUsedCount { get; set; }
@@ -27,7 +27,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatMetrics.BetaAnalyticsChatMetrics_distinct_connectors_used_count DistinctConnectorsUsedCount { get; set; }
 #endif
-        /// <summary>Number of distinct conversations the user participated in. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Number of distinct conversations the user participated in. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatMetrics.BetaAnalyticsChatMetrics_distinct_conversation_count? DistinctConversationCount { get; set; }
@@ -35,7 +35,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatMetrics.BetaAnalyticsChatMetrics_distinct_conversation_count DistinctConversationCount { get; set; }
 #endif
-        /// <summary>Number of distinct files linked to the user. This includes files they upload and images Claude&apos;s tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Number of distinct files linked to the user. This includes files they upload and images Claude&apos;s tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatMetrics.BetaAnalyticsChatMetrics_distinct_files_uploaded_count? DistinctFilesUploadedCount { get; set; }
@@ -45,7 +45,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #endif
         /// <summary>Number of distinct projects created. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it.</summary>
         public int? DistinctProjectsCreatedCount { get; set; }
-        /// <summary>Number of distinct projects used. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Number of distinct projects used. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatMetrics.BetaAnalyticsChatMetrics_distinct_projects_used_count? DistinctProjectsUsedCount { get; set; }
@@ -53,7 +53,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatMetrics.BetaAnalyticsChatMetrics_distinct_projects_used_count DistinctProjectsUsedCount { get; set; }
 #endif
-        /// <summary>Number of distinct shared artifacts the user viewed. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Number of distinct shared artifacts the user viewed. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatMetrics.BetaAnalyticsChatMetrics_distinct_shared_artifacts_viewed_count? DistinctSharedArtifactsViewedCount { get; set; }
@@ -61,7 +61,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatMetrics.BetaAnalyticsChatMetrics_distinct_shared_artifacts_viewed_count DistinctSharedArtifactsViewedCount { get; set; }
 #endif
-        /// <summary>Number of distinct skills used. Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
+        /// <summary>Number of distinct skills used. Approximate (typical error &lt;2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatMetrics.BetaAnalyticsChatMetrics_distinct_skills_used_count? DistinctSkillsUsedCount { get; set; }

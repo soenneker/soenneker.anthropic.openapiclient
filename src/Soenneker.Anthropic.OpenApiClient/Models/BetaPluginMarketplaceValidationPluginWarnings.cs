@@ -22,7 +22,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The parts of the plugin a synchronization would leave out.</summary>
+        /// <summary>The plugin&apos;s warnings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplaceValidationPluginWarning>? Warnings { get; set; }

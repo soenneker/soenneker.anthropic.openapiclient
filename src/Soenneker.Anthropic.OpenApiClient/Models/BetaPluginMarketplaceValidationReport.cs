@@ -47,7 +47,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public List<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplaceValidationPluginError> PluginErrors { get; set; }
 #endif
-        /// <summary>One entry per plugin that would synchronize with some of its contents left out, keyed by the plugin&apos;s name in marketplace.json.</summary>
+        /// <summary>One entry per plugin that has warnings, keyed by the plugin&apos;s name in marketplace.json.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplaceValidationPluginWarnings>? PluginWarnings { get; set; }
