@@ -14,7 +14,8 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>ID of the vault that triggered the event.</summary>
+        /// <summary>ID of the resource named by the prefix of `type`.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -37,6 +38,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #nullable restore
 #else
         public string Type { get; set; }
+#endif
+        /// <summary>ID of the vault that triggered the event.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? VaultId { get; set; }
+#nullable restore
+#else
+        public string VaultId { get; set; }
 #endif
         /// <summary>The workspace_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -74,6 +83,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "organization_id", n => { OrganizationId = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
+                { "vault_id", n => { VaultId = n.GetStringValue(); } },
                 { "workspace_id", n => { WorkspaceId = n.GetStringValue(); } },
             };
         }
@@ -87,6 +97,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("organization_id", OrganizationId);
             writer.WriteStringValue("type", Type);
+            writer.WriteStringValue("vault_id", VaultId);
             writer.WriteStringValue("workspace_id", WorkspaceId);
             writer.WriteAdditionalData(AdditionalData);
         }

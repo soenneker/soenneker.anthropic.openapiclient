@@ -17,13 +17,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         /// <summary>RFC 3339.</summary>
         public DateTimeOffset? CreatedAt { get; set; }
         /// <summary>Organization plugin marketplace: the organization-wide setting every Plugin in it with no setting of its own gets. Null for a member&apos;s personal plugin marketplace. One of `required`, `auto_install`, `available`, `not_available`; a value this API does not yet name is returned as stored.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_default_installation_preference? DefaultInstallationPreference { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_default_installation_preference DefaultInstallationPreference { get; set; }
-#endif
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginInstallationPreference? DefaultInstallationPreference { get; set; }
         /// <summary>The plugin marketplace&apos;s ID, prefixed `marketplace_`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -59,13 +53,13 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         /// <summary>The organization, or the member whose personal plugin marketplace it is.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_owner? Owner { get; set; }
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginOwner? Owner { get; set; }
 #nullable restore
 #else
-        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_owner Owner { get; set; }
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginOwner Owner { get; set; }
 #endif
         /// <summary>Where the plugin marketplace&apos;s Plugins come from: `manual` when they are uploaded; `github`, `gitlab` or `public_git` when they are synchronized from the Git repository the owner connected, into which nothing can be uploaded; `directory` is Anthropic&apos;s own catalog, which this API does not list. A value this API does not yet name is returned as stored.</summary>
-        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace_source? Source { get; set; }
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplaceSource? Source { get; set; }
         /// <summary>Outcome of the plugin marketplace&apos;s most recent synchronization: one of `success`, `in_progress`, `failed_content`, `failed_transient`, `failed_auth`, `failed_limits`; a value this API does not yet name is returned as stored. Null until a synchronization is first attempted — so always for a `manual` plugin marketplace.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -109,13 +103,13 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "default_installation_preference", n => { DefaultInstallationPreference = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_default_installation_preference>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_default_installation_preference.CreateFromDiscriminatorValue); } },
+                { "default_installation_preference", n => { DefaultInstallationPreference = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginInstallationPreference>(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "last_sync_ended_at", n => { LastSyncEndedAt = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_last_sync_ended_at>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_last_sync_ended_at.CreateFromDiscriminatorValue); } },
                 { "last_sync_read_sha", n => { LastSyncReadSha = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_last_sync_read_sha>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_last_sync_read_sha.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "owner", n => { Owner = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_owner>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_owner.CreateFromDiscriminatorValue); } },
-                { "source", n => { Source = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace_source>(); } },
+                { "owner", n => { Owner = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginOwner>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginOwner.CreateFromDiscriminatorValue); } },
+                { "source", n => { Source = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplaceSource>(); } },
                 { "sync_status", n => { SyncStatus = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_sync_status>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_sync_status.CreateFromDiscriminatorValue); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
@@ -128,84 +122,16 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
-            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_default_installation_preference>("default_installation_preference", DefaultInstallationPreference);
+            writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginInstallationPreference>("default_installation_preference", DefaultInstallationPreference);
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_last_sync_ended_at>("last_sync_ended_at", LastSyncEndedAt);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_last_sync_read_sha>("last_sync_read_sha", LastSyncReadSha);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_owner>("owner", Owner);
-            writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace_source>("source", Source);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginOwner>("owner", Owner);
+            writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplaceSource>("source", Source);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_sync_status>("sync_status", SyncStatus);
             writer.WriteStringValue("type", Type);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace_default_installation_preferenceMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class BetaPluginMarketplace_default_installation_preference : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace_default_installation_preferenceMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace_default_installation_preferenceMember1? BetaPluginMarketplaceDefaultInstallationPreferenceMember1 { get; set; }
-#nullable restore
-#else
-            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace_default_installation_preferenceMember1 BetaPluginMarketplaceDefaultInstallationPreferenceMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_default_installation_preference"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_default_installation_preference CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_default_installation_preference();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.BetaPluginMarketplaceDefaultInstallationPreferenceMember1 = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace_default_installation_preferenceMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(BetaPluginMarketplaceDefaultInstallationPreferenceMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaPluginMarketplaceDefaultInstallationPreferenceMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace_default_installation_preferenceMember1>(null, BetaPluginMarketplaceDefaultInstallationPreferenceMember1);
-                }
-            }
         }
         /// <summary>
         /// Composed type wrapper for classes <see cref="DateTimeOffset"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace_last_sync_ended_atMember1"/>
@@ -334,81 +260,6 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 }
                 else {
                     writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace_last_sync_read_shaMember1>(null, BetaPluginMarketplaceLastSyncReadShaMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginOwnerOrganization"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginOwnerUser"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class BetaPluginMarketplace_owner : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginOwnerOrganization"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginOwnerOrganization? BetaPluginOwnerOrganization { get; set; }
-#nullable restore
-#else
-            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginOwnerOrganization BetaPluginOwnerOrganization { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginOwnerUser"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginOwnerUser? BetaPluginOwnerUser { get; set; }
-#nullable restore
-#else
-            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginOwnerUser BetaPluginOwnerUser { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_owner"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_owner CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var mappingValue = parseNode.GetChildNode("type")?.GetStringValue();
-                var result = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplace.BetaPluginMarketplace_owner();
-                if("organization".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-                {
-                    result.BetaPluginOwnerOrganization = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginOwnerOrganization();
-                }
-                else if("user".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-                {
-                    result.BetaPluginOwnerUser = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginOwnerUser();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(BetaPluginOwnerOrganization != null)
-                {
-                    return BetaPluginOwnerOrganization.GetFieldDeserializers();
-                }
-                else if(BetaPluginOwnerUser != null)
-                {
-                    return BetaPluginOwnerUser.GetFieldDeserializers();
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(BetaPluginOwnerOrganization != null)
-                {
-                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginOwnerOrganization>(null, BetaPluginOwnerOrganization);
-                }
-                else if(BetaPluginOwnerUser != null)
-                {
-                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginOwnerUser>(null, BetaPluginOwnerUser);
                 }
             }
         }

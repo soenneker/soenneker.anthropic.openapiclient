@@ -17,6 +17,15 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         /// <summary>ID of the agent that triggered the event.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
+        public string? AgentId { get; set; }
+#nullable restore
+#else
+        public string AgentId { get; set; }
+#endif
+        /// <summary>ID of the resource named by the prefix of `type`.</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public string? Id { get; set; }
 #nullable restore
 #else
@@ -71,6 +80,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "agent_id", n => { AgentId = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "organization_id", n => { OrganizationId = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
@@ -84,6 +94,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("agent_id", AgentId);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("organization_id", OrganizationId);
             writer.WriteStringValue("type", Type);

@@ -35,10 +35,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         /// <summary>Who uploaded this version; null when not recorded.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CreatedBy { get; set; }
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginActor? CreatedBy { get; set; }
 #nullable restore
 #else
-        public UntypedNode CreatedBy { get; set; }
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginActor CreatedBy { get; set; }
 #endif
         /// <summary>The manifest&apos;s description; null when it declares none. The value can be longer than 500 characters, the limit on `description` in an uploaded manifest. A description that the manifest takes from a `SKILL.md` is cut to its first 500 characters. So if the manifest&apos;s description is the first 500 characters of exactly one distinct skill `description` in `components`, that skill `description` is returned instead.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -81,13 +81,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         public string PluginId { get; set; }
 #endif
         /// <summary>How far the version reaches: `remote`, `privileged`, `contained`, or `null`, as defined on the Plugin&apos;s `reach`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_reach? Reach { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_reach Reach { get; set; }
-#endif
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginReach? Reach { get; set; }
         /// <summary>As supplied with the upload; null when none were supplied.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -133,13 +127,13 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 { "components", n => { Components = n.GetCollectionOfObjectValues<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginComponent>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginComponent.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "content_scan", n => { ContentScan = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginContentScan>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginContentScan.CreateFromDiscriminatorValue); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "created_by", n => { CreatedBy = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "created_by", n => { CreatedBy = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginActor>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginActor.CreateFromDiscriminatorValue); } },
                 { "description", n => { Description = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_description>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_description.CreateFromDiscriminatorValue); } },
                 { "display_name", n => { DisplayName = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_display_name>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_display_name.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "manifest_version", n => { ManifestVersion = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_manifest_version>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_manifest_version.CreateFromDiscriminatorValue); } },
                 { "plugin_id", n => { PluginId = n.GetStringValue(); } },
-                { "reach", n => { Reach = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_reach>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_reach.CreateFromDiscriminatorValue); } },
+                { "reach", n => { Reach = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginReach>(); } },
                 { "release_notes", n => { ReleaseNotes = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_release_notes>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_release_notes.CreateFromDiscriminatorValue); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
@@ -154,13 +148,13 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginComponent>("components", Components);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginContentScan>("content_scan", ContentScan);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
-            writer.WriteObjectValue<UntypedNode>("created_by", CreatedBy);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginActor>("created_by", CreatedBy);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_description>("description", Description);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_display_name>("display_name", DisplayName);
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_manifest_version>("manifest_version", ManifestVersion);
             writer.WriteStringValue("plugin_id", PluginId);
-            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_reach>("reach", Reach);
+            writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginReach>("reach", Reach);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_release_notes>("release_notes", ReleaseNotes);
             writer.WriteStringValue("type", Type);
             writer.WriteAdditionalData(AdditionalData);
@@ -366,74 +360,6 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 }
                 else {
                     writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion_manifest_versionMember1>(null, BetaPluginVersionManifestVersionMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion_reachMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class BetaPluginVersion_reach : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion_reachMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion_reachMember1? BetaPluginVersionReachMember1 { get; set; }
-#nullable restore
-#else
-            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion_reachMember1 BetaPluginVersionReachMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_reach"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_reach CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion.BetaPluginVersion_reach();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.BetaPluginVersionReachMember1 = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion_reachMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(BetaPluginVersionReachMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaPluginVersionReachMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginVersion_reachMember1>(null, BetaPluginVersionReachMember1);
                 }
             }
         }

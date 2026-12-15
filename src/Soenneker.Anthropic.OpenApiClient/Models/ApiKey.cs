@@ -40,6 +40,8 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public string Id { get; set; }
 #endif
+        /// <summary>Type of the API key.- `&quot;user&quot;` or `&quot;service_account&quot;`: acts as the user or service account in `principal`.- `&quot;legacy_workspace&quot;`: has a Workspace and no `principal`.- `&quot;legacy_admin&quot;`: an Admin API key, which has no Workspace and no `principal`.No type will ever need more data, because `principal` and `scope` hold it.</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.Models.ApiKeyType? KeyType { get; set; }
         /// <summary>Name of the API key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -64,7 +66,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public UntypedNode Principal { get; set; }
 #endif
-        /// <summary>Where the API key belongs: its Workspace (`{&quot;type&quot;: &quot;workspace&quot;, &quot;workspace_id&quot;: &quot;wrkspc_...&quot;}`, with the Workspace&apos;s real ID even when it is the organization&apos;s default Workspace), or the organization (`{&quot;type&quot;: &quot;organization&quot;}`) for a principal-bound API key that has no Workspace.</summary>
+        /// <summary>Where the API key belongs: its Workspace (`{&quot;type&quot;: &quot;workspace&quot;, &quot;workspace_id&quot;: &quot;wrkspc_...&quot;}`, with the Workspace&apos;s real ID even when it is the organization&apos;s default Workspace), or the organization (`{&quot;type&quot;: &quot;organization&quot;}`) for an Admin API key or a principal-bound API key that has no Workspace.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.ApiKey.ApiKey_scope? Scope { get; set; }
@@ -112,6 +114,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 { "created_by", n => { CreatedBy = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.CreatedBy>(global::Soenneker.Anthropic.OpenApiClient.Models.CreatedBy.CreateFromDiscriminatorValue); } },
                 { "expires_at", n => { ExpiresAt = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.ApiKey.ApiKey_expires_at>(global::Soenneker.Anthropic.OpenApiClient.Models.ApiKey.ApiKey_expires_at.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "key_type", n => { KeyType = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.ApiKeyType>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "partial_key_hint", n => { PartialKeyHint = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.ApiKey.ApiKey_partial_key_hint>(global::Soenneker.Anthropic.OpenApiClient.Models.ApiKey.ApiKey_partial_key_hint.CreateFromDiscriminatorValue); } },
                 { "principal", n => { Principal = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
@@ -131,6 +134,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.CreatedBy>("created_by", CreatedBy);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.ApiKey.ApiKey_expires_at>("expires_at", ExpiresAt);
             writer.WriteStringValue("id", Id);
+            writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.ApiKeyType>("key_type", KeyType);
             writer.WriteStringValue("name", Name);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.ApiKey.ApiKey_partial_key_hint>("partial_key_hint", PartialKeyHint);
             writer.WriteObjectValue<UntypedNode>("principal", Principal);

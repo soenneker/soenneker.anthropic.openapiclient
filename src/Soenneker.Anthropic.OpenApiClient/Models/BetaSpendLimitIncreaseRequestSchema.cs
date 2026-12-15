@@ -34,6 +34,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #endif
         /// <summary>The period property</summary>
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitPeriod? Period { get; set; }
+        /// <summary>How the request was resolved, or `null` while it is pending.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitIncreaseRequestResolution? Resolution { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitIncreaseRequestResolution Resolution { get; set; }
+#endif
         /// <summary>The resolved_at property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -98,6 +106,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "period", n => { Period = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitPeriod>(); } },
+                { "resolution", n => { Resolution = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitIncreaseRequestResolution>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitIncreaseRequestResolution.CreateFromDiscriminatorValue); } },
                 { "resolved_at", n => { ResolvedAt = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitIncreaseRequestSchema.BetaSpendLimitIncreaseRequestSchema_resolved_at>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitIncreaseRequestSchema.BetaSpendLimitIncreaseRequestSchema_resolved_at.CreateFromDiscriminatorValue); } },
                 { "resolved_by", n => { ResolvedBy = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitIncreaseRequestResolvedBy>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitIncreaseRequestResolvedBy.CreateFromDiscriminatorValue); } },
                 { "spend_summary", n => { SpendSummary = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendSummary>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendSummary.CreateFromDiscriminatorValue); } },
@@ -116,6 +125,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteStringValue("id", Id);
             writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitPeriod>("period", Period);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitIncreaseRequestResolution>("resolution", Resolution);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitIncreaseRequestSchema.BetaSpendLimitIncreaseRequestSchema_resolved_at>("resolved_at", ResolvedAt);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitIncreaseRequestResolvedBy>("resolved_by", ResolvedBy);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendSummary>("spend_summary", SpendSummary);

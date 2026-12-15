@@ -14,7 +14,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Scope type. Always `&quot;organization&quot;`: the API key has no Workspace. Only a principal-bound API key can have this scope.</summary>
+        /// <summary>Scope type. Always `&quot;organization&quot;`: the API key has no Workspace. Only a principal-bound API key or an Admin API key can have this scope.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Type { get; set; }

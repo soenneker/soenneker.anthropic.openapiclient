@@ -14,12 +14,21 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
     public partial class BetaDeletedTelemetryDestination : IParsable
     {
         /// <summary>ID of the deleted destination (`tdst_...`).</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
 #nullable restore
 #else
         public string Id { get; set; }
+#endif
+        /// <summary>ID of the deleted destination (`tdst_...`).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TelemetryDestinationId { get; set; }
+#nullable restore
+#else
+        public string TelemetryDestinationId { get; set; }
 #endif
         /// <summary>The type property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -48,6 +57,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "telemetry_destination_id", n => { TelemetryDestinationId = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
         }
@@ -59,6 +69,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("id", Id);
+            writer.WriteStringValue("telemetry_destination_id", TelemetryDestinationId);
             writer.WriteStringValue("type", Type);
         }
     }

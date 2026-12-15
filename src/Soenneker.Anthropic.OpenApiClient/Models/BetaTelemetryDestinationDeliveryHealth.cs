@@ -13,7 +13,8 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BetaTelemetryDestinationDeliveryHealth : IParsable
     {
-        /// <summary>Deprecated: read `delivery_health.traces.last_error` instead.A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn&apos;t exist and for an address that isn&apos;t publicly routable. It never contains the endpoint&apos;s response body, a header value, a network address, or TLS details.`last_error` and `last_error_at` always change together. A later successful delivery doesn&apos;t clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors) to learn the likely cause of each error.</summary>
+        /// <summary>A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn&apos;t exist and for an address that isn&apos;t publicly routable. It never contains the endpoint&apos;s response body, a header value, a network address, or TLS details.`last_error` and `last_error_at` always change together. A later successful delivery doesn&apos;t clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors) to learn the likely cause of each error.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestinationDeliveryHealth.BetaTelemetryDestinationDeliveryHealth_last_error? LastError { get; set; }
@@ -21,7 +22,8 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTelemetryDestinationDeliveryHealth.BetaTelemetryDestinationDeliveryHealth_last_error LastError { get; set; }
 #endif
-        /// <summary>Deprecated: read `delivery_health.traces.last_error_at` instead.Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.</summary>
+        /// <summary>Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTimestamp? LastErrorAt { get; set; }
@@ -29,7 +31,8 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTimestamp LastErrorAt { get; set; }
 #endif
-        /// <summary>Deprecated: read `delivery_health.traces.last_success_at` instead.Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.</summary>
+        /// <summary>Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaTimestamp? LastSuccessAt { get; set; }

@@ -14,7 +14,8 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>ID of the user profile that triggered the event.</summary>
+        /// <summary>ID of the resource named by the prefix of `type`.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -37,6 +38,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #nullable restore
 #else
         public string Type { get; set; }
+#endif
+        /// <summary>ID of the user profile that triggered the event.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? UserProfileId { get; set; }
+#nullable restore
+#else
+        public string UserProfileId { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaWebhookUserProfileProgramStatusUpdatedEventData"/> and sets the default values.
@@ -66,6 +75,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "organization_id", n => { OrganizationId = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
+                { "user_profile_id", n => { UserProfileId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -78,6 +88,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("organization_id", OrganizationId);
             writer.WriteStringValue("type", Type);
+            writer.WriteStringValue("user_profile_id", UserProfileId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

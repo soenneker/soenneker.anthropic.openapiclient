@@ -82,7 +82,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaBundleAttachmentNotSupportedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaBundleOnCallErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekNotRuledOutErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekOperationUnsupportedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaRepositoryLimitExceededErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaRepositoryNotAvailableErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaRepositoryReadOnlyErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaRepositoryRenamedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.RepositoriesBetaTrue.BetaClaudeTagBundleRepositories400Error_error_detailsMember1"/>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaBundleAttachmentNotSupportedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaBundleOnCallErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekNotRuledOutErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekOperationUnsupportedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaRepositoryLimitExceededErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaRepositoryNotAvailableErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaRepositoryReadOnlyErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaRepositoryRenamedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaRepositoryWritableErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.RepositoriesBetaTrue.BetaClaudeTagBundleRepositories400Error_error_detailsMember1"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BetaClaudeTagBundleRepositories400Error_error_details : IComposedTypeWrapper, IParsable
@@ -159,6 +159,14 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.
 #else
             public global::Soenneker.Anthropic.OpenApiClient.Models.BetaRepositoryRenamedErrorDetails BetaRepositoryRenamedErrorDetails { get; set; }
 #endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaRepositoryWritableErrorDetails"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaRepositoryWritableErrorDetails? BetaRepositoryWritableErrorDetails { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaRepositoryWritableErrorDetails BetaRepositoryWritableErrorDetails { get; set; }
+#endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
             /// </summary>
@@ -177,6 +185,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.
                 result.BetaRepositoryNotAvailableErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaRepositoryNotAvailableErrorDetails();
                 result.BetaRepositoryReadOnlyErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaRepositoryReadOnlyErrorDetails();
                 result.BetaRepositoryRenamedErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaRepositoryRenamedErrorDetails();
+                result.BetaRepositoryWritableErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaRepositoryWritableErrorDetails();
                 return result;
             }
             /// <summary>
@@ -185,9 +194,9 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(BetaBundleAttachmentNotSupportedErrorDetails != null || BetaBundleOnCallErrorDetails != null || BetaClaudeTagBundleRepositories400ErrorErrorDetailsMember1 != null || BetaCmekNotRuledOutErrorDetails != null || BetaCmekOperationUnsupportedErrorDetails != null || BetaRepositoryLimitExceededErrorDetails != null || BetaRepositoryNotAvailableErrorDetails != null || BetaRepositoryReadOnlyErrorDetails != null || BetaRepositoryRenamedErrorDetails != null)
+                if(BetaBundleAttachmentNotSupportedErrorDetails != null || BetaBundleOnCallErrorDetails != null || BetaClaudeTagBundleRepositories400ErrorErrorDetailsMember1 != null || BetaCmekNotRuledOutErrorDetails != null || BetaCmekOperationUnsupportedErrorDetails != null || BetaRepositoryLimitExceededErrorDetails != null || BetaRepositoryNotAvailableErrorDetails != null || BetaRepositoryReadOnlyErrorDetails != null || BetaRepositoryRenamedErrorDetails != null || BetaRepositoryWritableErrorDetails != null)
                 {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaBundleAttachmentNotSupportedErrorDetails, BetaBundleOnCallErrorDetails, BetaClaudeTagBundleRepositories400ErrorErrorDetailsMember1, BetaCmekNotRuledOutErrorDetails, BetaCmekOperationUnsupportedErrorDetails, BetaRepositoryLimitExceededErrorDetails, BetaRepositoryNotAvailableErrorDetails, BetaRepositoryReadOnlyErrorDetails, BetaRepositoryRenamedErrorDetails);
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaBundleAttachmentNotSupportedErrorDetails, BetaBundleOnCallErrorDetails, BetaClaudeTagBundleRepositories400ErrorErrorDetailsMember1, BetaCmekNotRuledOutErrorDetails, BetaCmekOperationUnsupportedErrorDetails, BetaRepositoryLimitExceededErrorDetails, BetaRepositoryNotAvailableErrorDetails, BetaRepositoryReadOnlyErrorDetails, BetaRepositoryRenamedErrorDetails, BetaRepositoryWritableErrorDetails);
                 }
                 return new Dictionary<string, Action<IParseNode>>();
             }
@@ -198,7 +207,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaBundleAttachmentNotSupportedErrorDetails>(null, BetaBundleAttachmentNotSupportedErrorDetails, BetaBundleOnCallErrorDetails, BetaClaudeTagBundleRepositories400ErrorErrorDetailsMember1, BetaCmekNotRuledOutErrorDetails, BetaCmekOperationUnsupportedErrorDetails, BetaRepositoryLimitExceededErrorDetails, BetaRepositoryNotAvailableErrorDetails, BetaRepositoryReadOnlyErrorDetails, BetaRepositoryRenamedErrorDetails);
+                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaBundleAttachmentNotSupportedErrorDetails>(null, BetaBundleAttachmentNotSupportedErrorDetails, BetaBundleOnCallErrorDetails, BetaClaudeTagBundleRepositories400ErrorErrorDetailsMember1, BetaCmekNotRuledOutErrorDetails, BetaCmekOperationUnsupportedErrorDetails, BetaRepositoryLimitExceededErrorDetails, BetaRepositoryNotAvailableErrorDetails, BetaRepositoryReadOnlyErrorDetails, BetaRepositoryRenamedErrorDetails, BetaRepositoryWritableErrorDetails);
             }
         }
     }

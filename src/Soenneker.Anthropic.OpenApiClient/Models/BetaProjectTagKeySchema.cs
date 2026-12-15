@@ -17,6 +17,8 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Whether a project can be given a value that is not on the key&apos;s list. If `true`, it can be given any valid value except the key&apos;s archived listed values. If `false`, it can be given only the key&apos;s active listed values.</summary>
         public bool? AllowAnyValue { get; set; }
+        /// <summary>Whether the tag key is also allowed on chats and sessions. Always `false` while the key is archived.</summary>
+        public bool? AllowOnChatsAndSessions { get; set; }
         /// <summary>RFC 3339 datetime at which the tag key was archived, or `null` while it is active.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -78,6 +80,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "allow_any_value", n => { AllowAnyValue = n.GetBoolValue(); } },
+                { "allow_on_chats_and_sessions", n => { AllowOnChatsAndSessions = n.GetBoolValue(); } },
                 { "archived_at", n => { ArchivedAt = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaProjectTagKeySchema.BetaProjectTagKeySchema_archived_at>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaProjectTagKeySchema.BetaProjectTagKeySchema_archived_at.CreateFromDiscriminatorValue); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -93,6 +96,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("allow_any_value", AllowAnyValue);
+            writer.WriteBoolValue("allow_on_chats_and_sessions", AllowOnChatsAndSessions);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaProjectTagKeySchema.BetaProjectTagKeySchema_archived_at>("archived_at", ArchivedAt);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteStringValue("id", Id);

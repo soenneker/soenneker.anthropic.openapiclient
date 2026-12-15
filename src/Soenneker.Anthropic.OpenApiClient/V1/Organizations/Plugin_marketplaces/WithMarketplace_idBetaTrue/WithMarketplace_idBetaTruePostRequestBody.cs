@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Soenneker.Anthropic.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -14,7 +15,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Plugin_marketplaces
     public partial class WithMarketplace_idBetaTruePostRequestBody : IParsable
     {
         /// <summary>The organization-wide installation setting every Plugin in the marketplace without one of its own gets: one of `required`, `auto_install`, `available`, `not_available`. Once set it can be changed but not removed.</summary>
-        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Plugin_marketplaces.WithMarketplace_idBetaTrue.WithMarketplace_idBetaTruePostRequestBody_default_installation_preference? DefaultInstallationPreference { get; set; }
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginInstallationPreference? DefaultInstallationPreference { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -33,7 +34,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Plugin_marketplaces
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "default_installation_preference", n => { DefaultInstallationPreference = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Plugin_marketplaces.WithMarketplace_idBetaTrue.WithMarketplace_idBetaTruePostRequestBody_default_installation_preference>(); } },
+                { "default_installation_preference", n => { DefaultInstallationPreference = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginInstallationPreference>(); } },
             };
         }
         /// <summary>
@@ -43,7 +44,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Plugin_marketplaces
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Plugin_marketplaces.WithMarketplace_idBetaTrue.WithMarketplace_idBetaTruePostRequestBody_default_installation_preference>("default_installation_preference", DefaultInstallationPreference);
+            writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginInstallationPreference>("default_installation_preference", DefaultInstallationPreference);
         }
     }
 }

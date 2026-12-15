@@ -22,7 +22,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Api_keysBetaTrue
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Api_keysBetaTrueRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/api_keys?beta=true{&after_id*,before_id*,created_by_user_id*,limit*,status*,workspace_id*}", pathParameters)
+        public Api_keysBetaTrueRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/api_keys?beta=true{&after_id*,before_id*,created_by_user_id*,key_types%5B%5D*,limit*,principal_ids%5B%5D*,status*,workspace_id*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Api_keysBetaTrue
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Api_keysBetaTrueRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/api_keys?beta=true{&after_id*,before_id*,created_by_user_id*,limit*,status*,workspace_id*}", rawUrl)
+        public Api_keysBetaTrueRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/api_keys?beta=true{&after_id*,before_id*,created_by_user_id*,key_types%5B%5D*,limit*,principal_ids%5B%5D*,status*,workspace_id*}", rawUrl)
         {
         }
         /// <summary>
@@ -150,9 +150,29 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Api_keysBetaTrue
             [QueryParameter("created_by_user_id")]
             public string CreatedByUserId { get; set; }
 #endif
+            /// <summary>Filter by type of API key. Admin API keys are listed only if you ask for them.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("key_types%5B%5D")]
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaApiKeyType[]? KeyTypes { get; set; }
+#nullable restore
+#else
+            [QueryParameter("key_types%5B%5D")]
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaApiKeyType[] KeyTypes { get; set; }
+#endif
             /// <summary>Number of items to return per page.Defaults to `20`. Ranges from `1` to `1000`.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
+            /// <summary>Filter by the ID of the user or service account that the API key acts as.An empty value matches the API keys that act as neither.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("principal_ids%5B%5D")]
+            public string[]? PrincipalIds { get; set; }
+#nullable restore
+#else
+            [QueryParameter("principal_ids%5B%5D")]
+            public string[] PrincipalIds { get; set; }
+#endif
             /// <summary>Filter by API key status.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

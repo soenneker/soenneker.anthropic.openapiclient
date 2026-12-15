@@ -23,6 +23,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.SpendLimit.SpendLimit_amount Amount { get; set; }
 #endif
+        /// <summary>Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member&apos;s per-user limit can have one. The raise is set when the member&apos;s spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise&apos;s `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period&apos;s automatic approval can start a new raise on the same limit.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.SpendLimitAutoRaise? AutoRaise { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.SpendLimitAutoRaise AutoRaise { get; set; }
+#endif
         /// <summary>RFC 3339 datetime at which the spend limit was created.</summary>
         public DateTimeOffset? CreatedAt { get; set; }
         /// <summary>ISO 4217 code of the organization&apos;s billing currency; the unit for `amount`.</summary>
@@ -90,6 +98,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "amount", n => { Amount = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.SpendLimit.SpendLimit_amount>(global::Soenneker.Anthropic.OpenApiClient.Models.SpendLimit.SpendLimit_amount.CreateFromDiscriminatorValue); } },
+                { "auto_raise", n => { AutoRaise = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.SpendLimitAutoRaise>(global::Soenneker.Anthropic.OpenApiClient.Models.SpendLimitAutoRaise.CreateFromDiscriminatorValue); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -108,6 +117,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.SpendLimit.SpendLimit_amount>("amount", Amount);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.SpendLimitAutoRaise>("auto_raise", AutoRaise);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteStringValue("currency", Currency);
             writer.WriteStringValue("id", Id);

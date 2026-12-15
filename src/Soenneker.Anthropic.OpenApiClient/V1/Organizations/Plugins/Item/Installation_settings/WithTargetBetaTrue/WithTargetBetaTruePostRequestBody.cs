@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Soenneker.Anthropic.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -14,7 +15,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Plugins.Item.Instal
     public partial class WithTargetBetaTruePostRequestBody : IParsable
     {
         /// <summary>The installation setting the target is to hold for this Plugin: one of `required`, `auto_install`, `available`, `not_available`.</summary>
-        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Plugins.Item.Installation_settings.WithTargetBetaTrue.WithTargetBetaTruePostRequestBody_installation_preference? InstallationPreference { get; set; }
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginInstallationPreference? InstallationPreference { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -33,7 +34,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Plugins.Item.Instal
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "installation_preference", n => { InstallationPreference = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Plugins.Item.Installation_settings.WithTargetBetaTrue.WithTargetBetaTruePostRequestBody_installation_preference>(); } },
+                { "installation_preference", n => { InstallationPreference = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginInstallationPreference>(); } },
             };
         }
         /// <summary>
@@ -43,7 +44,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Plugins.Item.Instal
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Plugins.Item.Installation_settings.WithTargetBetaTrue.WithTargetBetaTruePostRequestBody_installation_preference>("installation_preference", InstallationPreference);
+            writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginInstallationPreference>("installation_preference", InstallationPreference);
         }
     }
 }

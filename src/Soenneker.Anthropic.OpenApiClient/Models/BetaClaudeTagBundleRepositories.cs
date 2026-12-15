@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
     /// <summary>
-    /// The GitHub repositories a Bundle grants Claude read and write access to.
+    /// The GitHub repositories a Bundle grants Claude write access or read-only access to.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BetaClaudeTagBundleRepositories : IParsable
@@ -21,7 +21,15 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public string BundleId { get; set; }
 #endif
-        /// <summary>Entries of the form `owner/repo`, or `owner/*` for every repository Claude&apos;s GitHub App reaches in that GitHub organization, with `host/` in front on a GitHub Enterprise host. Each is spelled as GitHub spells it now, and the list is sorted by code point after lowercasing.</summary>
+        /// <summary>The repositories with read-only access, spelled and sorted like `repositories`. A repository with write access is only in `repositories`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ReadOnlyRepositories { get; set; }
+#nullable restore
+#else
+        public List<string> ReadOnlyRepositories { get; set; }
+#endif
+        /// <summary>The repositories with write access. Entries of the form `owner/repo`, or `owner/*` for every repository Claude&apos;s GitHub App reaches in that GitHub organization, with `host/` in front on a GitHub Enterprise host. Each is spelled as GitHub spells it now, and the list is sorted by code point after lowercasing.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Repositories { get; set; }
@@ -56,6 +64,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "bundle_id", n => { BundleId = n.GetStringValue(); } },
+                { "read_only_repositories", n => { ReadOnlyRepositories = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "repositories", n => { Repositories = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
@@ -68,6 +77,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("bundle_id", BundleId);
+            writer.WriteCollectionOfPrimitiveValues<string>("read_only_repositories", ReadOnlyRepositories);
             writer.WriteCollectionOfPrimitiveValues<string>("repositories", Repositories);
             writer.WriteStringValue("type", Type);
         }

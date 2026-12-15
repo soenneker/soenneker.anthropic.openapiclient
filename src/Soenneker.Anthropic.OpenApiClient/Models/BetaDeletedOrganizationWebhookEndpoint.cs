@@ -16,6 +16,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>ID of the deleted webhook endpoint.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -30,6 +31,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #nullable restore
 #else
         public string Type { get; set; }
+#endif
+        /// <summary>ID of the deleted webhook endpoint.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? WebhookEndpointId { get; set; }
+#nullable restore
+#else
+        public string WebhookEndpointId { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaDeletedOrganizationWebhookEndpoint"/> and sets the default values.
@@ -59,6 +68,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             {
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
+                { "webhook_endpoint_id", n => { WebhookEndpointId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -70,6 +80,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("type", Type);
+            writer.WriteStringValue("webhook_endpoint_id", WebhookEndpointId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

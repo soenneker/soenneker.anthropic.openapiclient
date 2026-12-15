@@ -84,7 +84,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Skills.Item.VersionsBetaTrue
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaClaudeCodeKeyCreatorNotMemberErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekKeyDisabledErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekKeyNetworkBlockedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaOrganizationOnHoldErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Skills.Item.VersionsBetaTrue.BetaSkillVersion400Error_error_detailsMember1"/>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaClaudeCodeKeyCreatorNotMemberErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekKeyDisabledErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekKeyNetworkBlockedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaOrganizationOnHoldErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaStorageQuotaExceededErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Skills.Item.VersionsBetaTrue.BetaSkillVersion400Error_error_detailsMember1"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BetaSkillVersion400Error_error_details : IComposedTypeWrapper, IParsable
@@ -129,6 +129,14 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Skills.Item.VersionsBetaTrue
 #else
             public global::Soenneker.Anthropic.OpenApiClient.V1.Skills.Item.VersionsBetaTrue.BetaSkillVersion400Error_error_detailsMember1 BetaSkillVersion400ErrorErrorDetailsMember1 { get; set; }
 #endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaStorageQuotaExceededErrorDetails"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaStorageQuotaExceededErrorDetails? BetaStorageQuotaExceededErrorDetails { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaStorageQuotaExceededErrorDetails BetaStorageQuotaExceededErrorDetails { get; set; }
+#endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
             /// </summary>
@@ -143,6 +151,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Skills.Item.VersionsBetaTrue
                 result.BetaCmekKeyNetworkBlockedErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekKeyNetworkBlockedErrorDetails();
                 result.BetaOrganizationOnHoldErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaOrganizationOnHoldErrorDetails();
                 result.BetaSkillVersion400ErrorErrorDetailsMember1 = new global::Soenneker.Anthropic.OpenApiClient.V1.Skills.Item.VersionsBetaTrue.BetaSkillVersion400Error_error_detailsMember1();
+                result.BetaStorageQuotaExceededErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaStorageQuotaExceededErrorDetails();
                 return result;
             }
             /// <summary>
@@ -151,9 +160,9 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Skills.Item.VersionsBetaTrue
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(BetaClaudeCodeKeyCreatorNotMemberErrorDetails != null || BetaCmekKeyDisabledErrorDetails != null || BetaCmekKeyNetworkBlockedErrorDetails != null || BetaOrganizationOnHoldErrorDetails != null || BetaSkillVersion400ErrorErrorDetailsMember1 != null)
+                if(BetaClaudeCodeKeyCreatorNotMemberErrorDetails != null || BetaCmekKeyDisabledErrorDetails != null || BetaCmekKeyNetworkBlockedErrorDetails != null || BetaOrganizationOnHoldErrorDetails != null || BetaSkillVersion400ErrorErrorDetailsMember1 != null || BetaStorageQuotaExceededErrorDetails != null)
                 {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaClaudeCodeKeyCreatorNotMemberErrorDetails, BetaCmekKeyDisabledErrorDetails, BetaCmekKeyNetworkBlockedErrorDetails, BetaOrganizationOnHoldErrorDetails, BetaSkillVersion400ErrorErrorDetailsMember1);
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaClaudeCodeKeyCreatorNotMemberErrorDetails, BetaCmekKeyDisabledErrorDetails, BetaCmekKeyNetworkBlockedErrorDetails, BetaOrganizationOnHoldErrorDetails, BetaSkillVersion400ErrorErrorDetailsMember1, BetaStorageQuotaExceededErrorDetails);
                 }
                 return new Dictionary<string, Action<IParseNode>>();
             }
@@ -164,7 +173,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Skills.Item.VersionsBetaTrue
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaClaudeCodeKeyCreatorNotMemberErrorDetails>(null, BetaClaudeCodeKeyCreatorNotMemberErrorDetails, BetaCmekKeyDisabledErrorDetails, BetaCmekKeyNetworkBlockedErrorDetails, BetaOrganizationOnHoldErrorDetails, BetaSkillVersion400ErrorErrorDetailsMember1);
+                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaClaudeCodeKeyCreatorNotMemberErrorDetails>(null, BetaClaudeCodeKeyCreatorNotMemberErrorDetails, BetaCmekKeyDisabledErrorDetails, BetaCmekKeyNetworkBlockedErrorDetails, BetaOrganizationOnHoldErrorDetails, BetaSkillVersion400ErrorErrorDetailsMember1, BetaStorageQuotaExceededErrorDetails);
             }
         }
     }

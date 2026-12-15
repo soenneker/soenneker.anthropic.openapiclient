@@ -17,6 +17,15 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         /// <summary>ID of the deleted External Key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
+        public string? ExternalKeyId { get; set; }
+#nullable restore
+#else
+        public string ExternalKeyId { get; set; }
+#endif
+        /// <summary>ID of the deleted External Key.</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public string? Id { get; set; }
 #nullable restore
 #else
@@ -56,6 +65,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "external_key_id", n => { ExternalKeyId = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
@@ -67,6 +77,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("external_key_id", ExternalKeyId);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("type", Type);
             writer.WriteAdditionalData(AdditionalData);

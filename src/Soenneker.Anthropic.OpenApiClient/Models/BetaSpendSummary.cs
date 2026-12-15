@@ -31,6 +31,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendSummary.BetaSpendSummary_amount Amount { get; set; }
 #endif
+        /// <summary>The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member&apos;s own per-user limit (type `user`) and that limit has an automatic raise.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitAutoRaise? AutoRaise { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitAutoRaise AutoRaise { get; set; }
+#endif
         /// <summary>ISO 4217 code of the organization&apos;s billing currency; the unit for `amount` and `period_to_date_spend`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -100,6 +108,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             {
                 { "actor", n => { Actor = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendSummary.BetaSpendSummary_actor>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendSummary.BetaSpendSummary_actor.CreateFromDiscriminatorValue); } },
                 { "amount", n => { Amount = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendSummary.BetaSpendSummary_amount>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendSummary.BetaSpendSummary_amount.CreateFromDiscriminatorValue); } },
+                { "auto_raise", n => { AutoRaise = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitAutoRaise>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitAutoRaise.CreateFromDiscriminatorValue); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "period", n => { Period = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitPeriod>(); } },
                 { "period_to_date_spend", n => { PeriodToDateSpend = n.GetStringValue(); } },
@@ -117,6 +126,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendSummary.BetaSpendSummary_actor>("actor", Actor);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendSummary.BetaSpendSummary_amount>("amount", Amount);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitAutoRaise>("auto_raise", AutoRaise);
             writer.WriteStringValue("currency", Currency);
             writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpendLimitPeriod>("period", Period);
             writer.WriteStringValue("period_to_date_spend", PeriodToDateSpend);

@@ -28,10 +28,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         /// <summary>Who the Plugin is shared with: `organization` (every member), `rbac_group` (one RBAC Group), or `organization_member` (one member).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginShare.BetaPluginShare_target? Target { get; set; }
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginShareTarget? Target { get; set; }
 #nullable restore
 #else
-        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginShare.BetaPluginShare_target Target { get; set; }
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginShareTarget Target { get; set; }
 #endif
         /// <summary>Always `plugin_share`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -69,7 +69,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             {
                 { "granted_at", n => { GrantedAt = n.GetDateTimeOffsetValue(); } },
                 { "plugin_id", n => { PluginId = n.GetStringValue(); } },
-                { "target", n => { Target = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginShare.BetaPluginShare_target>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginShare.BetaPluginShare_target.CreateFromDiscriminatorValue); } },
+                { "target", n => { Target = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginShareTarget>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginShareTarget.CreateFromDiscriminatorValue); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
         }
@@ -82,104 +82,9 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDateTimeOffsetValue("granted_at", GrantedAt);
             writer.WriteStringValue("plugin_id", PluginId);
-            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginShare.BetaPluginShare_target>("target", Target);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginShareTarget>("target", Target);
             writer.WriteStringValue("type", Type);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginTargetOrganization"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginTargetOrganizationMember"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginTargetRbacGroup"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class BetaPluginShare_target : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginTargetOrganization"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginTargetOrganization? BetaPluginTargetOrganization { get; set; }
-#nullable restore
-#else
-            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginTargetOrganization BetaPluginTargetOrganization { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginTargetOrganizationMember"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginTargetOrganizationMember? BetaPluginTargetOrganizationMember { get; set; }
-#nullable restore
-#else
-            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginTargetOrganizationMember BetaPluginTargetOrganizationMember { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginTargetRbacGroup"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginTargetRbacGroup? BetaPluginTargetRbacGroup { get; set; }
-#nullable restore
-#else
-            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginTargetRbacGroup BetaPluginTargetRbacGroup { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginShare.BetaPluginShare_target"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginShare.BetaPluginShare_target CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var mappingValue = parseNode.GetChildNode("type")?.GetStringValue();
-                var result = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginShare.BetaPluginShare_target();
-                if("organization".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-                {
-                    result.BetaPluginTargetOrganization = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginTargetOrganization();
-                }
-                else if("organization_member".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-                {
-                    result.BetaPluginTargetOrganizationMember = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginTargetOrganizationMember();
-                }
-                else if("rbac_group".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-                {
-                    result.BetaPluginTargetRbacGroup = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginTargetRbacGroup();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(BetaPluginTargetOrganization != null)
-                {
-                    return BetaPluginTargetOrganization.GetFieldDeserializers();
-                }
-                else if(BetaPluginTargetOrganizationMember != null)
-                {
-                    return BetaPluginTargetOrganizationMember.GetFieldDeserializers();
-                }
-                else if(BetaPluginTargetRbacGroup != null)
-                {
-                    return BetaPluginTargetRbacGroup.GetFieldDeserializers();
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(BetaPluginTargetOrganization != null)
-                {
-                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginTargetOrganization>(null, BetaPluginTargetOrganization);
-                }
-                else if(BetaPluginTargetOrganizationMember != null)
-                {
-                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginTargetOrganizationMember>(null, BetaPluginTargetOrganizationMember);
-                }
-                else if(BetaPluginTargetRbacGroup != null)
-                {
-                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginTargetRbacGroup>(null, BetaPluginTargetRbacGroup);
-                }
-            }
         }
     }
 }
