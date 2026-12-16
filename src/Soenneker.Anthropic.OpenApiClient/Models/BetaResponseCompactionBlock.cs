@@ -8,14 +8,14 @@ using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
     /// <summary>
-    /// A compaction block returned when autocompact is triggered.When content is None, it indicates the compaction failed to produce a validsummary (e.g., malformed output from the model). Clients may round-tripcompaction blocks with null content; the server treats them as no-ops.
+    /// A summary that stands in for the messages it summarizes.A block that carries a `signature` (the compact-2026-09-04 beta) never hasnull content. A block without a `signature` has null content when nosummary was produced. A block with null content can be sent back asreturned, and the server ignores it.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BetaResponseCompactionBlock : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Summary of compacted content, or null if compaction failed</summary>
+        /// <summary>The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseCompactionBlock.BetaResponseCompactionBlock_content? Content { get; set; }
@@ -39,7 +39,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseCompactionBlock.BetaResponseCompactionBlock_signature Signature { get; set; }
 #endif
-        /// <summary>The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request&apos;s `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.</summary>
+        /// <summary>Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request&apos;s `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request&apos;s `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: &quot;system&quot;` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseToolRemovalBlock>? ToolChanges { get; set; }

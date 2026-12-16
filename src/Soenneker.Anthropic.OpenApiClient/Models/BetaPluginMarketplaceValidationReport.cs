@@ -31,7 +31,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplaceValidationReport.BetaPluginMarketplaceValidationReport_manifest_error ManifestError { get; set; }
 #endif
-        /// <summary>A stable identifier for `manifest_error`; null when that is.</summary>
+        /// <summary>A stable identifier for `manifest_error`; null when that is. For these codes, try the same request again later: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`, `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_validate_deadline_exceeded`, `marketplace_validate_network_error`. Any other code usually means something to fix, which `manifest_error` describes. More codes may be added. `marketplace_validate_deadline_exceeded` can recur when plugin sources outside the marketplace are too many or too large.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaPluginMarketplaceValidationReport.BetaPluginMarketplaceValidationReport_manifest_error_code? ManifestErrorCode { get; set; }

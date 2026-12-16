@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsBedrockSessionActor"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsPersonActor"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRoleActor"/>
+    /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsBedrockSessionActor"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsIamUserActor"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsPersonActor"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRoleActor"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRootUserActor"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BetaManagedAgentsBedrockMemoryActor : IComposedTypeWrapper, IParsable
@@ -20,6 +20,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #nullable restore
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsBedrockSessionActor BetaManagedAgentsBedrockSessionActor { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsIamUserActor"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsIamUserActor? BetaManagedAgentsIamUserActor { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsIamUserActor BetaManagedAgentsIamUserActor { get; set; }
 #endif
         /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsPersonActor"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -37,6 +45,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRoleActor BetaManagedAgentsRoleActor { get; set; }
 #endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRootUserActor"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRootUserActor? BetaManagedAgentsRootUserActor { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRootUserActor BetaManagedAgentsRootUserActor { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -51,6 +67,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             {
                 result.BetaManagedAgentsBedrockSessionActor = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsBedrockSessionActor();
             }
+            else if("iam_user_actor".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                result.BetaManagedAgentsIamUserActor = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsIamUserActor();
+            }
             else if("person_actor".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
                 result.BetaManagedAgentsPersonActor = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsPersonActor();
@@ -58,6 +78,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             else if("role_actor".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
                 result.BetaManagedAgentsRoleActor = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRoleActor();
+            }
+            else if("root_user_actor".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                result.BetaManagedAgentsRootUserActor = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRootUserActor();
             }
             return result;
         }
@@ -71,6 +95,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             {
                 return BetaManagedAgentsBedrockSessionActor.GetFieldDeserializers();
             }
+            else if(BetaManagedAgentsIamUserActor != null)
+            {
+                return BetaManagedAgentsIamUserActor.GetFieldDeserializers();
+            }
             else if(BetaManagedAgentsPersonActor != null)
             {
                 return BetaManagedAgentsPersonActor.GetFieldDeserializers();
@@ -78,6 +106,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             else if(BetaManagedAgentsRoleActor != null)
             {
                 return BetaManagedAgentsRoleActor.GetFieldDeserializers();
+            }
+            else if(BetaManagedAgentsRootUserActor != null)
+            {
+                return BetaManagedAgentsRootUserActor.GetFieldDeserializers();
             }
             return new Dictionary<string, Action<IParseNode>>();
         }
@@ -92,6 +124,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             {
                 writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsBedrockSessionActor>(null, BetaManagedAgentsBedrockSessionActor);
             }
+            else if(BetaManagedAgentsIamUserActor != null)
+            {
+                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsIamUserActor>(null, BetaManagedAgentsIamUserActor);
+            }
             else if(BetaManagedAgentsPersonActor != null)
             {
                 writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsPersonActor>(null, BetaManagedAgentsPersonActor);
@@ -99,6 +135,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             else if(BetaManagedAgentsRoleActor != null)
             {
                 writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRoleActor>(null, BetaManagedAgentsRoleActor);
+            }
+            else if(BetaManagedAgentsRootUserActor != null)
+            {
+                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsRootUserActor>(null, BetaManagedAgentsRootUserActor);
             }
         }
     }

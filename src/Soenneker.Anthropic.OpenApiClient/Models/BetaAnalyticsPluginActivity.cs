@@ -51,7 +51,15 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #endif
         /// <summary>Number of plugin invocations on the requested day</summary>
         public int? InvocationCount { get; set; }
-        /// <summary>Stable plugin identifier when available (e.g. `serena@claude-plugins-official`). Null for third-party Claude Code plugins (redacted at the source) and Cowork slash commands that carry only a hashed id.</summary>
+        /// <summary>ID of the organization&apos;s own plugin, as the Plugins API returns it. Null for other plugins, and if the ID isn&apos;t known. A future API version will return it as `plugin_id` instead.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_organization_plugin_id? OrganizationPluginId { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_organization_plugin_id OrganizationPluginId { get; set; }
+#endif
+        /// <summary>Same as `qualified_plugin_name`. A future API version will return the plugin&apos;s ID here instead.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_plugin_id? PluginId { get; set; }
@@ -74,6 +82,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #nullable restore
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_product Product { get; set; }
+#endif
+        /// <summary>Plugin and marketplace name (e.g. `serena@claude-plugins-official`). Null if it isn&apos;t known.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_qualified_plugin_name? QualifiedPluginName { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_qualified_plugin_name QualifiedPluginName { get; set; }
 #endif
         /// <summary>Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API spelling. Present only when the request grouped by `rbac_group_id`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -130,9 +146,11 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 { "distinct_user_count", n => { DistinctUserCount = n.GetIntValue(); } },
                 { "install_count", n => { InstallCount = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_install_count>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_install_count.CreateFromDiscriminatorValue); } },
                 { "invocation_count", n => { InvocationCount = n.GetIntValue(); } },
+                { "organization_plugin_id", n => { OrganizationPluginId = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_organization_plugin_id>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_organization_plugin_id.CreateFromDiscriminatorValue); } },
                 { "plugin_id", n => { PluginId = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_plugin_id>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_plugin_id.CreateFromDiscriminatorValue); } },
                 { "plugin_name", n => { PluginName = n.GetStringValue(); } },
                 { "product", n => { Product = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_product>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_product.CreateFromDiscriminatorValue); } },
+                { "qualified_plugin_name", n => { QualifiedPluginName = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_qualified_plugin_name>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_qualified_plugin_name.CreateFromDiscriminatorValue); } },
                 { "rbac_group_id", n => { RbacGroupId = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_rbac_group_id>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_rbac_group_id.CreateFromDiscriminatorValue); } },
                 { "rbac_group_name", n => { RbacGroupName = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_rbac_group_name>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_rbac_group_name.CreateFromDiscriminatorValue); } },
                 { "user_id", n => { UserId = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_user_id>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_user_id.CreateFromDiscriminatorValue); } },
@@ -151,9 +169,11 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             writer.WriteIntValue("distinct_user_count", DistinctUserCount);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_install_count>("install_count", InstallCount);
             writer.WriteIntValue("invocation_count", InvocationCount);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_organization_plugin_id>("organization_plugin_id", OrganizationPluginId);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_plugin_id>("plugin_id", PluginId);
             writer.WriteStringValue("plugin_name", PluginName);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_product>("product", Product);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_qualified_plugin_name>("qualified_plugin_name", QualifiedPluginName);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_rbac_group_id>("rbac_group_id", RbacGroupId);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_rbac_group_name>("rbac_group_name", RbacGroupName);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_user_id>("user_id", UserId);
@@ -218,6 +238,74 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 }
                 else {
                     writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity_install_countMember1>(null, BetaAnalyticsPluginActivityInstallCountMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity_organization_plugin_idMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class BetaAnalyticsPluginActivity_organization_plugin_id : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity_organization_plugin_idMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity_organization_plugin_idMember1? BetaAnalyticsPluginActivityOrganizationPluginIdMember1 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity_organization_plugin_idMember1 BetaAnalyticsPluginActivityOrganizationPluginIdMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_organization_plugin_id"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_organization_plugin_id CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_organization_plugin_id();
+                if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.BetaAnalyticsPluginActivityOrganizationPluginIdMember1 = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity_organization_plugin_idMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(BetaAnalyticsPluginActivityOrganizationPluginIdMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaAnalyticsPluginActivityOrganizationPluginIdMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity_organization_plugin_idMember1>(null, BetaAnalyticsPluginActivityOrganizationPluginIdMember1);
                 }
             }
         }
@@ -354,6 +442,74 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 }
                 else {
                     writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity_productMember1>(null, BetaAnalyticsPluginActivityProductMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity_qualified_plugin_nameMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class BetaAnalyticsPluginActivity_qualified_plugin_name : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity_qualified_plugin_nameMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity_qualified_plugin_nameMember1? BetaAnalyticsPluginActivityQualifiedPluginNameMember1 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity_qualified_plugin_nameMember1 BetaAnalyticsPluginActivityQualifiedPluginNameMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_qualified_plugin_name"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_qualified_plugin_name CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity.BetaAnalyticsPluginActivity_qualified_plugin_name();
+                if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.BetaAnalyticsPluginActivityQualifiedPluginNameMember1 = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity_qualified_plugin_nameMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(BetaAnalyticsPluginActivityQualifiedPluginNameMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaAnalyticsPluginActivityQualifiedPluginNameMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsPluginActivity_qualified_plugin_nameMember1>(null, BetaAnalyticsPluginActivityQualifiedPluginNameMember1);
                 }
             }
         }

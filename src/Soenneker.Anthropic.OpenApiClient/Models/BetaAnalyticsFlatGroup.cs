@@ -79,7 +79,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #endif
         /// <summary>Inference region of the usage or cost. Null unless `inference_geo` is in `group_by[]`; it can also be null on grouped rows where the region is not set (the rows that `inference_geos[]=not_available` matches).</summary>
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUsageCostInferenceGeo? InferenceGeo { get; set; }
-        /// <summary>Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution.</summary>
+        /// <summary>Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsFlatGroup.BetaAnalyticsFlatGroup_model? Model { get; set; }

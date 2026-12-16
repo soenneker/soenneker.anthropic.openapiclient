@@ -97,7 +97,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsSkillOfficeMetrics OfficeMetrics { get; set; }
 #endif
-        /// <summary>ID of the plugin recorded as having delivered the skill (for example `plugin_01JyHfbRkZvD1gW7oTqXc3Ne`): the `id` that the Plugins API (`/v1/organizations/plugins`) returns for that plugin, so that a skill&apos;s usage can be matched to its plugin. The value is the same on every `group_by[]` and `filter[]` cut of the skill. In date-range rollup mode (`starting_date`/`ending_date`) it is the one ID recorded in the range, or null if more than one was. Null when `skill_name` is a name rather than an opaque skill id, when no plugin is recorded as having delivered the skill, for skills from plugins that Anthropic publishes, and when plugin IDs are not enabled for this organization. One skill&apos;s usage can be split between a row keyed by its id and a row keyed by its name, so a sum by `plugin_id` can under-count a plugin&apos;s use. The plugin may since have been deleted, so a lookup of the ID can return 404. This is not the `plugin_id` of `/v1/organizations/analytics/plugins`, which is a `name@marketplace` identifier.</summary>
+        /// <summary>ID of the plugin that the skill came from, as the Plugins API returns it. Null if that isn&apos;t known, and for Anthropic&apos;s plugins.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsSkillActivity.BetaAnalyticsSkillActivity_plugin_id? PluginId { get; set; }

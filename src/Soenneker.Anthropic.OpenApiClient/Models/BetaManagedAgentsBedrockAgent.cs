@@ -39,7 +39,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsBedrockAgent.BetaManagedAgentsBedrockAgent_description Description { get; set; }
 #endif
-        /// <summary>The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{&quot;type&quot;: &quot;aws_role&quot;, &quot;role_arn&quot;: &quot;&lt;role ARN&gt;&quot;}`. It is set when the agent is created and never changes, so every version returns the same value. A different role needs a new agent. This field does not limit the roles of the agent&apos;s sessions: a create-session request can name another role. It is not the execution role of the session&apos;s sandbox. This field is null only for an agent that was stored with no role, which no request can create.</summary>
+        /// <summary>The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{&quot;type&quot;: &quot;aws_role&quot;, &quot;role_arn&quot;: &quot;&lt;role ARN&gt;&quot;}`. This field does not limit the roles of the agent&apos;s sessions: a create-session request can name another role. It is not the execution role of the session&apos;s sandbox. This field is null only for an agent that was stored with no role, which no request can create.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsBedrockExecutionIdentity? ExecutionIdentity { get; set; }

@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
     /// <summary>
-    /// The caller that made a request: a person or an IAM role.
+    /// The caller that made a request: a person, an IAM role, an IAM user or an AWS account&apos;s root user. Treat a `type` you don&apos;t know as an unknown caller.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BetaManagedAgentsCallerIdentity : IAdditionalDataHolder, IParsable
@@ -22,6 +22,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #nullable restore
 #else
         public string Arn { get; set; }
+#endif
+        /// <summary>The IAM user&apos;s unique ID.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? IamUserId { get; set; }
+#nullable restore
+#else
+        public string IamUserId { get; set; }
 #endif
         /// <summary>The person&apos;s identity provider.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -81,6 +89,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "arn", n => { Arn = n.GetStringValue(); } },
+                { "iam_user_id", n => { IamUserId = n.GetStringValue(); } },
                 { "issuer", n => { Issuer = n.GetStringValue(); } },
                 { "role_id", n => { RoleId = n.GetStringValue(); } },
                 { "subject", n => { Subject = n.GetStringValue(); } },
@@ -95,6 +104,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("arn", Arn);
+            writer.WriteStringValue("iam_user_id", IamUserId);
             writer.WriteStringValue("issuer", Issuer);
             writer.WriteStringValue("role_id", RoleId);
             writer.WriteStringValue("subject", Subject);
