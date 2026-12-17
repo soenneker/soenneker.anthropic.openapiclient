@@ -2,7 +2,7 @@
   "descriptionHash": "7C9FC803556AD5C94B387911242E62D5A994C0CEA0EF49B56D627F377388B159BAB0EDEFC1932BE88A75E60B07DB9FA8C5D33E9A7C3DA916D63F00BC6D743506",
   "descriptionLocation": "../../openapi.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "AnthropicOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Anthropic.OpenApiClient",
