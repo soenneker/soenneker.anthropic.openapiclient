@@ -84,7 +84,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.MessagesBetaTrue
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaContractSpendLimitReachedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaEnforcedSpendLimitReachedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaRampLimitExceededErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.MessagesBetaTrue.BetaMessage429Error_error_detailsMember1"/>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaContractSpendLimitReachedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaEnforcedSpendLimitReachedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaRampLimitExceededErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaSchemaCompilationRateLimitExceededErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.MessagesBetaTrue.BetaMessage429Error_error_detailsMember1"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BetaMessage429Error_error_details : IComposedTypeWrapper, IParsable
@@ -121,6 +121,14 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.MessagesBetaTrue
 #else
             public global::Soenneker.Anthropic.OpenApiClient.Models.BetaRampLimitExceededErrorDetails BetaRampLimitExceededErrorDetails { get; set; }
 #endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaSchemaCompilationRateLimitExceededErrorDetails"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaSchemaCompilationRateLimitExceededErrorDetails? BetaSchemaCompilationRateLimitExceededErrorDetails { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaSchemaCompilationRateLimitExceededErrorDetails BetaSchemaCompilationRateLimitExceededErrorDetails { get; set; }
+#endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
             /// </summary>
@@ -134,6 +142,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.MessagesBetaTrue
                 result.BetaEnforcedSpendLimitReachedErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaEnforcedSpendLimitReachedErrorDetails();
                 result.BetaMessage429ErrorErrorDetailsMember1 = new global::Soenneker.Anthropic.OpenApiClient.V1.MessagesBetaTrue.BetaMessage429Error_error_detailsMember1();
                 result.BetaRampLimitExceededErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaRampLimitExceededErrorDetails();
+                result.BetaSchemaCompilationRateLimitExceededErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaSchemaCompilationRateLimitExceededErrorDetails();
                 return result;
             }
             /// <summary>
@@ -142,9 +151,9 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.MessagesBetaTrue
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(BetaContractSpendLimitReachedErrorDetails != null || BetaEnforcedSpendLimitReachedErrorDetails != null || BetaMessage429ErrorErrorDetailsMember1 != null || BetaRampLimitExceededErrorDetails != null)
+                if(BetaContractSpendLimitReachedErrorDetails != null || BetaEnforcedSpendLimitReachedErrorDetails != null || BetaMessage429ErrorErrorDetailsMember1 != null || BetaRampLimitExceededErrorDetails != null || BetaSchemaCompilationRateLimitExceededErrorDetails != null)
                 {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaContractSpendLimitReachedErrorDetails, BetaEnforcedSpendLimitReachedErrorDetails, BetaMessage429ErrorErrorDetailsMember1, BetaRampLimitExceededErrorDetails);
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaContractSpendLimitReachedErrorDetails, BetaEnforcedSpendLimitReachedErrorDetails, BetaMessage429ErrorErrorDetailsMember1, BetaRampLimitExceededErrorDetails, BetaSchemaCompilationRateLimitExceededErrorDetails);
                 }
                 return new Dictionary<string, Action<IParseNode>>();
             }
@@ -155,7 +164,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.MessagesBetaTrue
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaContractSpendLimitReachedErrorDetails>(null, BetaContractSpendLimitReachedErrorDetails, BetaEnforcedSpendLimitReachedErrorDetails, BetaMessage429ErrorErrorDetailsMember1, BetaRampLimitExceededErrorDetails);
+                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaContractSpendLimitReachedErrorDetails>(null, BetaContractSpendLimitReachedErrorDetails, BetaEnforcedSpendLimitReachedErrorDetails, BetaMessage429ErrorErrorDetailsMember1, BetaRampLimitExceededErrorDetails, BetaSchemaCompilationRateLimitExceededErrorDetails);
             }
         }
     }

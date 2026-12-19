@@ -87,18 +87,18 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="string"/>, List&lt;global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseTextBlock&gt;
+        /// Composed type wrapper for classes <see cref="string"/>, List&lt;global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseMCPImageBlock&gt;
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BetaResponseMCPToolResultBlock_content : IComposedTypeWrapper, IParsable
         {
-            /// <summary>Composed type representation for type List&lt;global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseTextBlock&gt;</summary>
+            /// <summary>Composed type representation for type List&lt;global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseMCPImageBlock&gt;</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            public List<global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseTextBlock>? BetaResponseTextBlock { get; set; }
+            public List<global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseMCPImageBlock>? BetaResponseMCPImageBlock { get; set; }
 #nullable restore
 #else
-            public List<global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseTextBlock> BetaResponseTextBlock { get; set; }
+            public List<global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseMCPImageBlock> BetaResponseMCPImageBlock { get; set; }
 #endif
             /// <summary>Composed type representation for type <see cref="string"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -121,9 +121,9 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 {
                     result.String = stringValue;
                 }
-                else if(parseNode.GetCollectionOfObjectValues<global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseTextBlock>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseTextBlock.CreateFromDiscriminatorValue)?.AsList() is List<global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseTextBlock> betaResponseTextBlockValue)
+                else if(parseNode.GetCollectionOfObjectValues<global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseMCPImageBlock>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseMCPImageBlock.CreateFromDiscriminatorValue)?.AsList() is List<global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseMCPImageBlock> betaResponseMCPImageBlockValue)
                 {
-                    result.BetaResponseTextBlock = betaResponseTextBlockValue;
+                    result.BetaResponseMCPImageBlock = betaResponseMCPImageBlockValue;
                 }
                 return result;
             }
@@ -146,9 +146,9 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 {
                     writer.WriteStringValue(null, String);
                 }
-                else if(BetaResponseTextBlock != null)
+                else if(BetaResponseMCPImageBlock != null)
                 {
-                    writer.WriteCollectionOfObjectValues<global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseTextBlock>(null, BetaResponseTextBlock);
+                    writer.WriteCollectionOfObjectValues<global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseMCPImageBlock>(null, BetaResponseMCPImageBlock);
                 }
             }
         }

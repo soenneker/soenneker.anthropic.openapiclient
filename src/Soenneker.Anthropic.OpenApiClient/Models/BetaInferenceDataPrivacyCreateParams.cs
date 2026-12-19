@@ -21,7 +21,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaHumanReviewParams HumanReview { get; set; }
 #endif
-        /// <summary>Where the data Anthropic&apos;s safeguards systems retain for the Workspace goes. `external` sends it, once the attach takes effect, to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic&apos;s storage or, on a cloud provider&apos;s platform, to that provider&apos;s storage. When omitted, `internal`. Cannot be null.</summary>
+        /// <summary>Where the data Anthropic&apos;s safeguards systems retain for the Workspace goes. `external` sends it, once the attach takes effect, to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic&apos;s storage or, on a cloud provider&apos;s platform, to that provider&apos;s storage. Organizations with zero data retention must use the Console to change to `internal`. For these organizations, `none` turns retention off and detaches this field&apos;s External Storage, while changing to `external` turns retention on. If an existing Workspace can&apos;t change to `external`, create a new one with that storage. When omitted, `internal`, or `none` with zero data retention. Cannot be null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaStorageMemberParams? SafeguardsStorage { get; set; }

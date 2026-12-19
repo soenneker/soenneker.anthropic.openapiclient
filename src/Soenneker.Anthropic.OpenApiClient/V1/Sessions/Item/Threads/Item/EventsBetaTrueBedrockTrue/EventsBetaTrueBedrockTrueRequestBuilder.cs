@@ -34,7 +34,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.Events
         {
         }
         /// <summary>
-        /// List Session Thread Events
+        /// Lists the thread&apos;s events. The result of a built-in tool call can be a `user.tool_result` event or an `agent.tool_result` event, so handle both.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsListBedrockSessionThreadEventsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -85,7 +85,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.Events
             return await RequestAdapter.SendAsync<global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsListBedrockSessionThreadEventsResponse>(requestInfo, global::Soenneker.Anthropic.OpenApiClient.Models.BetaManagedAgentsListBedrockSessionThreadEventsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List Session Thread Events
+        /// Lists the thread&apos;s events. The result of a built-in tool call can be a `user.tool_result` event or an `agent.tool_result` event, so handle both.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -113,7 +113,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.Events
             return new global::Soenneker.Anthropic.OpenApiClient.V1.Sessions.Item.Threads.Item.EventsBetaTrueBedrockTrue.EventsBetaTrueBedrockTrueRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List Session Thread Events
+        /// Lists the thread&apos;s events. The result of a built-in tool call can be a `user.tool_result` event or an `agent.tool_result` event, so handle both.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EventsBetaTrueBedrockTrueRequestBuilderGetQueryParameters 

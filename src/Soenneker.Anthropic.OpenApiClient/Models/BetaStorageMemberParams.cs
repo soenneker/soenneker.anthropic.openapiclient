@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaExternalStorageMemberParams"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaInternalStorageParams"/>
+    /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaExternalStorageMemberParams"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaInternalStorageParams"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaNoStorageParams"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BetaStorageMemberParams : IComposedTypeWrapper, IParsable
@@ -29,6 +29,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaInternalStorageParams BetaInternalStorageParams { get; set; }
 #endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaNoStorageParams"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaNoStorageParams? BetaNoStorageParams { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaNoStorageParams BetaNoStorageParams { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -47,6 +55,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             {
                 result.BetaInternalStorageParams = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaInternalStorageParams();
             }
+            else if("none".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                result.BetaNoStorageParams = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaNoStorageParams();
+            }
             return result;
         }
         /// <summary>
@@ -62,6 +74,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             else if(BetaInternalStorageParams != null)
             {
                 return BetaInternalStorageParams.GetFieldDeserializers();
+            }
+            else if(BetaNoStorageParams != null)
+            {
+                return BetaNoStorageParams.GetFieldDeserializers();
             }
             return new Dictionary<string, Action<IParseNode>>();
         }
@@ -79,6 +95,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             else if(BetaInternalStorageParams != null)
             {
                 writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaInternalStorageParams>(null, BetaInternalStorageParams);
+            }
+            else if(BetaNoStorageParams != null)
+            {
+                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaNoStorageParams>(null, BetaNoStorageParams);
             }
         }
     }

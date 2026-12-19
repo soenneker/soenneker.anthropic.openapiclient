@@ -84,7 +84,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.LinkedBillingRequiredErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.UserProfileBillingNotAuthorizedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.UserProfileNotBillableErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Message403Error_error_detailsMember1"/>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.LinkedBillingRequiredErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.OrganizationMediaUrlsDisabledErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.UserProfileBillingNotAuthorizedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.UserProfileNotBillableErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Message403Error_error_detailsMember1"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Message403Error_error_details : IComposedTypeWrapper, IParsable
@@ -104,6 +104,14 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages
 #nullable restore
 #else
             public global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Message403Error_error_detailsMember1 Message403ErrorErrorDetailsMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.OrganizationMediaUrlsDisabledErrorDetails"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.OrganizationMediaUrlsDisabledErrorDetails? OrganizationMediaUrlsDisabledErrorDetails { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.OrganizationMediaUrlsDisabledErrorDetails OrganizationMediaUrlsDisabledErrorDetails { get; set; }
 #endif
             /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.UserProfileBillingNotAuthorizedErrorDetails"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -132,6 +140,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages
                 var result = new global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Message403Error_error.Message403Error_error_details();
                 result.LinkedBillingRequiredErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.LinkedBillingRequiredErrorDetails();
                 result.Message403ErrorErrorDetailsMember1 = new global::Soenneker.Anthropic.OpenApiClient.V1.Messages.Message403Error_error_detailsMember1();
+                result.OrganizationMediaUrlsDisabledErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.OrganizationMediaUrlsDisabledErrorDetails();
                 result.UserProfileBillingNotAuthorizedErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.UserProfileBillingNotAuthorizedErrorDetails();
                 result.UserProfileNotBillableErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.UserProfileNotBillableErrorDetails();
                 return result;
@@ -142,9 +151,9 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(LinkedBillingRequiredErrorDetails != null || Message403ErrorErrorDetailsMember1 != null || UserProfileBillingNotAuthorizedErrorDetails != null || UserProfileNotBillableErrorDetails != null)
+                if(LinkedBillingRequiredErrorDetails != null || Message403ErrorErrorDetailsMember1 != null || OrganizationMediaUrlsDisabledErrorDetails != null || UserProfileBillingNotAuthorizedErrorDetails != null || UserProfileNotBillableErrorDetails != null)
                 {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(LinkedBillingRequiredErrorDetails, Message403ErrorErrorDetailsMember1, UserProfileBillingNotAuthorizedErrorDetails, UserProfileNotBillableErrorDetails);
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(LinkedBillingRequiredErrorDetails, Message403ErrorErrorDetailsMember1, OrganizationMediaUrlsDisabledErrorDetails, UserProfileBillingNotAuthorizedErrorDetails, UserProfileNotBillableErrorDetails);
                 }
                 return new Dictionary<string, Action<IParseNode>>();
             }
@@ -155,7 +164,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Messages
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.LinkedBillingRequiredErrorDetails>(null, LinkedBillingRequiredErrorDetails, Message403ErrorErrorDetailsMember1, UserProfileBillingNotAuthorizedErrorDetails, UserProfileNotBillableErrorDetails);
+                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.LinkedBillingRequiredErrorDetails>(null, LinkedBillingRequiredErrorDetails, Message403ErrorErrorDetailsMember1, OrganizationMediaUrlsDisabledErrorDetails, UserProfileBillingNotAuthorizedErrorDetails, UserProfileNotBillableErrorDetails);
             }
         }
     }

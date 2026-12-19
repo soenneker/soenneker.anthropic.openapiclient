@@ -32,6 +32,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatMetrics ChatMetrics { get; set; }
 #endif
+        /// <summary>Number of the user&apos;s requests to Claude models that ran under a tag, across all products. A request in a project counts if the project has a tag. Any other request counts if its chat or session has one. A recent day&apos;s count can still grow. Null if tags aren&apos;t available to the organization, the date range is over 31 days, rows are grouped, the request filters by `rbac_group_id` or `project_id`, or the counts can&apos;t be read.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_claude_apps_tagged_request_count? ClaudeAppsTaggedRequestCount { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_claude_apps_tagged_request_count ClaudeAppsTaggedRequestCount { get; set; }
+#endif
         /// <summary>Claude Code activity metrics for a single user on a given day.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -47,6 +55,22 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #nullable restore
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsClaudeTagMetrics ClaudeTagMetrics { get; set; }
+#endif
+        /// <summary>Number of completed connector file downloads by the user, into any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_connector_file_download_count? ConnectorFileDownloadCount { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_connector_file_download_count ConnectorFileDownloadCount { get; set; }
+#endif
+        /// <summary>Number of completed connector file uploads by the user, from any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_connector_file_upload_count? ConnectorFileUploadCount { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_connector_file_upload_count ConnectorFileUploadCount { get; set; }
 #endif
         /// <summary>Cowork activity metrics for a single user on a given day.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -149,8 +173,11 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             {
                 { "chat_cowork_unified_metrics", n => { ChatCoworkUnifiedMetrics = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatCoworkUnifiedMetrics>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatCoworkUnifiedMetrics.CreateFromDiscriminatorValue); } },
                 { "chat_metrics", n => { ChatMetrics = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatMetrics>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatMetrics.CreateFromDiscriminatorValue); } },
+                { "claude_apps_tagged_request_count", n => { ClaudeAppsTaggedRequestCount = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_claude_apps_tagged_request_count>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_claude_apps_tagged_request_count.CreateFromDiscriminatorValue); } },
                 { "claude_code_metrics", n => { ClaudeCodeMetrics = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsClaudeCodeMetrics>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsClaudeCodeMetrics.CreateFromDiscriminatorValue); } },
                 { "claude_tag_metrics", n => { ClaudeTagMetrics = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsClaudeTagMetrics>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsClaudeTagMetrics.CreateFromDiscriminatorValue); } },
+                { "connector_file_download_count", n => { ConnectorFileDownloadCount = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_connector_file_download_count>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_connector_file_download_count.CreateFromDiscriminatorValue); } },
+                { "connector_file_upload_count", n => { ConnectorFileUploadCount = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_connector_file_upload_count>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_connector_file_upload_count.CreateFromDiscriminatorValue); } },
                 { "cowork_metrics", n => { CoworkMetrics = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsCoworkMetrics>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsCoworkMetrics.CreateFromDiscriminatorValue); } },
                 { "design_metrics", n => { DesignMetrics = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsDesignMetrics>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsDesignMetrics.CreateFromDiscriminatorValue); } },
                 { "distinct_user_count", n => { DistinctUserCount = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_distinct_user_count>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_distinct_user_count.CreateFromDiscriminatorValue); } },
@@ -172,8 +199,11 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatCoworkUnifiedMetrics>("chat_cowork_unified_metrics", ChatCoworkUnifiedMetrics);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsChatMetrics>("chat_metrics", ChatMetrics);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_claude_apps_tagged_request_count>("claude_apps_tagged_request_count", ClaudeAppsTaggedRequestCount);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsClaudeCodeMetrics>("claude_code_metrics", ClaudeCodeMetrics);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsClaudeTagMetrics>("claude_tag_metrics", ClaudeTagMetrics);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_connector_file_download_count>("connector_file_download_count", ConnectorFileDownloadCount);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_connector_file_upload_count>("connector_file_upload_count", ConnectorFileUploadCount);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsCoworkMetrics>("cowork_metrics", CoworkMetrics);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsDesignMetrics>("design_metrics", DesignMetrics);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_distinct_user_count>("distinct_user_count", DistinctUserCount);
@@ -185,6 +215,192 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUser>("user", User);
             writer.WriteIntValue("web_search_count", WebSearchCount);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_claude_apps_tagged_request_countMember1"/>, <see cref="int"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class BetaAnalyticsUserActivity_claude_apps_tagged_request_count : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_claude_apps_tagged_request_countMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_claude_apps_tagged_request_countMember1? BetaAnalyticsUserActivityClaudeAppsTaggedRequestCountMember1 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_claude_apps_tagged_request_countMember1 BetaAnalyticsUserActivityClaudeAppsTaggedRequestCountMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="int"/></summary>
+            public int? Integer { get; set; }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_claude_apps_tagged_request_count"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_claude_apps_tagged_request_count CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_claude_apps_tagged_request_count();
+                if(parseNode.GetIntValue() is int integerValue)
+                {
+                    result.Integer = integerValue;
+                }
+                else {
+                    result.BetaAnalyticsUserActivityClaudeAppsTaggedRequestCountMember1 = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_claude_apps_tagged_request_countMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(BetaAnalyticsUserActivityClaudeAppsTaggedRequestCountMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaAnalyticsUserActivityClaudeAppsTaggedRequestCountMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Integer != null)
+                {
+                    writer.WriteIntValue(null, Integer);
+                }
+                else {
+                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_claude_apps_tagged_request_countMember1>(null, BetaAnalyticsUserActivityClaudeAppsTaggedRequestCountMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_connector_file_download_countMember1"/>, <see cref="int"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class BetaAnalyticsUserActivity_connector_file_download_count : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_connector_file_download_countMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_connector_file_download_countMember1? BetaAnalyticsUserActivityConnectorFileDownloadCountMember1 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_connector_file_download_countMember1 BetaAnalyticsUserActivityConnectorFileDownloadCountMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="int"/></summary>
+            public int? Integer { get; set; }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_connector_file_download_count"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_connector_file_download_count CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_connector_file_download_count();
+                if(parseNode.GetIntValue() is int integerValue)
+                {
+                    result.Integer = integerValue;
+                }
+                else {
+                    result.BetaAnalyticsUserActivityConnectorFileDownloadCountMember1 = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_connector_file_download_countMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(BetaAnalyticsUserActivityConnectorFileDownloadCountMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaAnalyticsUserActivityConnectorFileDownloadCountMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Integer != null)
+                {
+                    writer.WriteIntValue(null, Integer);
+                }
+                else {
+                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_connector_file_download_countMember1>(null, BetaAnalyticsUserActivityConnectorFileDownloadCountMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_connector_file_upload_countMember1"/>, <see cref="int"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class BetaAnalyticsUserActivity_connector_file_upload_count : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_connector_file_upload_countMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_connector_file_upload_countMember1? BetaAnalyticsUserActivityConnectorFileUploadCountMember1 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_connector_file_upload_countMember1 BetaAnalyticsUserActivityConnectorFileUploadCountMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="int"/></summary>
+            public int? Integer { get; set; }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_connector_file_upload_count"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_connector_file_upload_count CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity.BetaAnalyticsUserActivity_connector_file_upload_count();
+                if(parseNode.GetIntValue() is int integerValue)
+                {
+                    result.Integer = integerValue;
+                }
+                else {
+                    result.BetaAnalyticsUserActivityConnectorFileUploadCountMember1 = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_connector_file_upload_countMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(BetaAnalyticsUserActivityConnectorFileUploadCountMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaAnalyticsUserActivityConnectorFileUploadCountMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Integer != null)
+                {
+                    writer.WriteIntValue(null, Integer);
+                }
+                else {
+                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_connector_file_upload_countMember1>(null, BetaAnalyticsUserActivityConnectorFileUploadCountMember1);
+                }
+            }
         }
         /// <summary>
         /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActivity_distinct_user_countMember1"/>, <see cref="int"/>

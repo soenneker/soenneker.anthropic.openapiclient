@@ -301,6 +301,9 @@
                               "$ref": "#/components/schemas/LinkedBillingRequiredErrorDetails"
                             },
                             {
+                              "$ref": "#/components/schemas/OrganizationMediaUrlsDisabledErrorDetails"
+                            },
+                            {
                               "$ref": "#/components/schemas/UserProfileBillingNotAuthorizedErrorDetails"
                             },
                             {
@@ -594,6 +597,9 @@
                             },
                             {
                               "$ref": "#/components/schemas/RampLimitExceededErrorDetails"
+                            },
+                            {
+                              "$ref": "#/components/schemas/SchemaCompilationRateLimitExceededErrorDetails"
                             },
                             {
                               "type": "null"
@@ -2590,7 +2596,74 @@
             "$ref": "#/components/responses/ErrorResponse401"
           },
           "403": {
-            "$ref": "#/components/responses/ErrorResponse403"
+            "description": "Permission denied - The caller does not have permission to execute the specified operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "details": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/components/schemas/OrganizationMediaUrlsDisabledErrorDetails"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "title": "Details",
+                          "description": "Machine-readable detail about the cause of the error. \u0060error_code\u0060 names the cause; branch on it rather than on \u0060message\u0060. Absent when the error has no code. Treat an unrecognized \u0060error_code\u0060 as the bare \u0060type\u0060."
+                        },
+                        "message": {
+                          "type": "string",
+                          "title": "Message",
+                          "description": "A human-readable explanation of the error. Its wording can change, so don\u0027t match on it.",
+                          "default": "Permission denied"
+                        },
+                        "type": {
+                          "type": "string",
+                          "const": "permission_error",
+                          "title": "Type",
+                          "description": "The broad category of the error.",
+                          "default": "permission_error"
+                        }
+                      },
+                      "type": "object",
+                      "required": [
+                        "message",
+                        "type"
+                      ],
+                      "title": "PermissionError"
+                    },
+                    "request_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "title": "Request Id"
+                    },
+                    "type": {
+                      "type": "string",
+                      "const": "error",
+                      "title": "Type",
+                      "default": "error"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "error",
+                    "request_id",
+                    "type"
+                  ],
+                  "title": "ErrorResponse"
+                }
+              }
+            }
           },
           "404": {
             "$ref": "#/components/responses/ErrorResponse404"
@@ -5786,6 +5859,12 @@
                               "$ref": "#/components/schemas/BetaLinkedBillingRequiredErrorDetails"
                             },
                             {
+                              "$ref": "#/components/schemas/BetaOrganizationMcpServersDisabledErrorDetails"
+                            },
+                            {
+                              "$ref": "#/components/schemas/BetaOrganizationMediaUrlsDisabledErrorDetails"
+                            },
+                            {
                               "$ref": "#/components/schemas/BetaUserProfileBillingNotAuthorizedErrorDetails"
                             },
                             {
@@ -6079,6 +6158,9 @@
                             },
                             {
                               "$ref": "#/components/schemas/BetaRampLimitExceededErrorDetails"
+                            },
+                            {
+                              "$ref": "#/components/schemas/BetaSchemaCompilationRateLimitExceededErrorDetails"
                             },
                             {
                               "type": "null"
@@ -8222,7 +8304,77 @@
             "$ref": "#/components/responses/BetaErrorResponse401"
           },
           "403": {
-            "$ref": "#/components/responses/BetaErrorResponse403"
+            "description": "Permission denied - The caller does not have permission to execute the specified operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "details": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/components/schemas/BetaOrganizationMcpServersDisabledErrorDetails"
+                            },
+                            {
+                              "$ref": "#/components/schemas/BetaOrganizationMediaUrlsDisabledErrorDetails"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "title": "Details",
+                          "description": "Machine-readable detail about the cause of the error. \u0060error_code\u0060 names the cause; branch on it rather than on \u0060message\u0060. Absent when the error has no code. Treat an unrecognized \u0060error_code\u0060 as the bare \u0060type\u0060."
+                        },
+                        "message": {
+                          "type": "string",
+                          "title": "Message",
+                          "description": "A human-readable explanation of the error. Its wording can change, so don\u0027t match on it.",
+                          "default": "Permission denied"
+                        },
+                        "type": {
+                          "type": "string",
+                          "const": "permission_error",
+                          "title": "Type",
+                          "description": "The broad category of the error.",
+                          "default": "permission_error"
+                        }
+                      },
+                      "type": "object",
+                      "required": [
+                        "message",
+                        "type"
+                      ],
+                      "title": "PermissionError"
+                    },
+                    "request_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "title": "Request Id"
+                    },
+                    "type": {
+                      "type": "string",
+                      "const": "error",
+                      "title": "Type",
+                      "default": "error"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "error",
+                    "request_id",
+                    "type"
+                  ],
+                  "title": "ErrorResponse"
+                }
+              }
+            }
           },
           "404": {
             "$ref": "#/components/responses/BetaErrorResponse404"
@@ -15776,7 +15928,7 @@
       "post": {
         "operationId": "BetaCreateBedrockSession",
         "summary": "Create Session",
-        "description": "Creates a session. In a session that has an \u0060s3_mount\u0060 or \u0060s3_object\u0060 resource, \u0060initial_events\u0060 start the sandbox, and the request does not wait for it: if the sandbox does not start, the session is still created. In such a session, \u0060session.error\u0060 events report a failed mount or copy, or a \u0060working_directory\u0060 that cannot be created, and can report other causes. Messages the session accepted in \u0060initial_events\u0060 are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, a request with \u0060initial_events\u0060 can wait for the sandbox and fail if it does not start.",
+        "description": "Creates a session. In a session that has an \u0060s3_mount\u0060 or \u0060s3_object\u0060 resource, a request with \u0060initial_events\u0060 tries to start the sandbox and does not wait for it: if the sandbox does not start, the session is still created. In such a session, \u0060session.error\u0060 events report a failed mount or copy, or a \u0060working_directory\u0060 that cannot be created, and can report other causes. Messages the session accepted in \u0060initial_events\u0060 are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, a request with \u0060initial_events\u0060 can wait for the sandbox and fail if it does not start.",
         "requestBody": {
           "required": true,
           "content": {
@@ -17112,6 +17264,7 @@
       "get": {
         "operationId": "BetaListBedrockSessionEvents",
         "summary": "List Events",
+        "description": "Lists the session\u0027s events. The result of a built-in tool call can be a \u0060user.tool_result\u0060 event or an \u0060agent.tool_result\u0060 event, so handle both.",
         "parameters": [
           {
             "name": "anthropic-version",
@@ -17291,7 +17444,7 @@
       "post": {
         "operationId": "BetaSendBedrockSessionEvents",
         "summary": "Send Events",
-        "description": "Sends events to the session. Unless it holds only \u0060user.interrupt\u0060 events, the request starts the session\u0027s sandbox if none is running. In a session that has an \u0060s3_mount\u0060 or \u0060s3_object\u0060 resource, the request does not wait for the sandbox: if the sandbox does not start, the request still succeeds. In such a session, \u0060session.error\u0060 events report a failed mount or copy, or a \u0060working_directory\u0060 that cannot be created, and can report other causes. Messages the session accepted are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, the request can wait for the sandbox and fail if it does not start.",
+        "description": "Sends events to the session. Unless it holds only \u0060user.interrupt\u0060 events, the request tries to start the session\u0027s sandbox if none is running. In a session that has an \u0060s3_mount\u0060 or \u0060s3_object\u0060 resource, the request does not wait for the sandbox: if the sandbox does not start, the request still succeeds. In such a session, \u0060session.error\u0060 events report a failed mount or copy, or a \u0060working_directory\u0060 that cannot be created, and can report other causes. Messages the session accepted are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, the request can wait for the sandbox and fail if it does not start.",
         "parameters": [
           {
             "name": "anthropic-version",
@@ -17716,6 +17869,7 @@
       "get": {
         "operationId": "BetaStreamBedrockSessionEvents",
         "summary": "Stream Events",
+        "description": "Streams the session\u0027s events. The result of a built-in tool call can be a \u0060user.tool_result\u0060 event or an \u0060agent.tool_result\u0060 event, so handle both.",
         "parameters": [
           {
             "name": "anthropic-version",
@@ -18679,6 +18833,7 @@
       "get": {
         "operationId": "BetaListBedrockSessionThreadEvents",
         "summary": "List Session Thread Events",
+        "description": "Lists the thread\u0027s events. The result of a built-in tool call can be a \u0060user.tool_result\u0060 event or an \u0060agent.tool_result\u0060 event, so handle both.",
         "parameters": [
           {
             "name": "anthropic-version",
@@ -18950,6 +19105,7 @@
       "get": {
         "operationId": "BetaStreamBedrockSessionThreadEvents",
         "summary": "Stream Session Thread Events",
+        "description": "Streams the thread\u0027s events. The result of a built-in tool call can be a \u0060user.tool_result\u0060 event or an \u0060agent.tool_result\u0060 event, so handle both.",
         "parameters": [
           {
             "name": "anthropic-version",
@@ -58972,7 +59128,12 @@
                     "description": "The branch to validate the tip of, or the full 40-character SHA of the commit to validate. When omitted, the branch a synchronization would read (usually the repository\u0027s default branch); if that is not the default branch, the report\u0027s \u0060ref\u0060 says which branch was read. An empty string, a value longer than 255 characters, or one that contains \u0060..\u0060 or a character other than ASCII letters, digits, \u0060.\u0060, \u0060_\u0060, \u0060-\u0060, \u0060\u002B\u0060, and \u0060/\u0060, is a 400. Any other value that is not a 40-character SHA is read as a branch name; if the repository has no such branch, the response is a report with \u0060valid: false\u0060, not a 400.",
                     "examples": [
                       "main"
-                    ]
+                    ],
+                    "x-stainless-naming": {
+                      "rust": {
+                        "property_name": "git_ref"
+                      }
+                    }
                   },
                   "repository_url": {
                     "description": "The \u0060https://\u0060 URL of a public repository on github.com that holds the marketplace. A URL longer than 2,048 characters, on any other host or scheme, with a port other than 443 or 80, with credentials in it, or that does not name exactly \u0060owner/repo\u0060 (a trailing \u0060.git\u0060 or \u0060/\u0060 is accepted) is a 400. A private or missing repository is reported in the response, not refused.",
@@ -88400,7 +88561,12 @@
                     "description": "The branch to validate the tip of, or the full 40-character SHA of the commit to validate. When omitted, the branch a synchronization would read (usually the repository\u0027s default branch); if that is not the default branch, the report\u0027s \u0060ref\u0060 says which branch was read. An empty string, a value longer than 255 characters, or one that contains \u0060..\u0060 or a character other than ASCII letters, digits, \u0060.\u0060, \u0060_\u0060, \u0060-\u0060, \u0060\u002B\u0060, and \u0060/\u0060, is a 400. Any other value that is not a 40-character SHA is read as a branch name; if the repository has no such branch, the response is a report with \u0060valid: false\u0060, not a 400.",
                     "examples": [
                       "main"
-                    ]
+                    ],
+                    "x-stainless-naming": {
+                      "rust": {
+                        "property_name": "git_ref"
+                      }
+                    }
                   },
                   "repository_url": {
                     "description": "The \u0060https://\u0060 URL of a public repository on github.com that holds the marketplace. A URL longer than 2,048 characters, on any other host or scheme, with a port other than 443 or 80, with credentials in it, or that does not name exactly \u0060owner/repo\u0060 (a trailing \u0060.git\u0060 or \u0060/\u0060 is accepted) is a 400. A private or missing repository is reported in the response, not refused.",
@@ -91186,22 +91352,13 @@
               "message-threads-2026-08-12",
               "analytics-usage-cost-2026-08-24",
               "experimental-claude-tag-2026-10-21",
-              "message-batches-2024-09-24",
-              "prompt-caching-2024-07-31",
-              "pdfs-2024-09-25",
-              "token-counting-2024-11-01",
-              "token-efficient-tools-2025-02-19",
-              "files-api-2025-04-14",
-              "extended-cache-ttl-2025-04-11",
-              "skills-2025-10-02",
-              "cache-diagnosis-2026-04-07",
-              "ce-user-management-2026-07-13",
               "admin-ip-allowlist-2026-10-22",
               "ce-claude-code-managed-settings-2026-10-06",
               "ce-connectors-2026-09-16",
               "ce-project-tags-2026-10-09",
               "efs-2026-10-01",
               "google-managed-data-controls-2026-09-01",
+              "mcp-client-2026-11-21",
               "platform-efs-attestation-2026-11-05",
               "user-profiles-billing-2026-10-01"
             ],
@@ -91251,17 +91408,7 @@
               false,
               false,
               false,
-              false,
-              "This value is no longer needed. Remove it from your requests.",
-              "This value is no longer needed. Remove it from your requests.",
-              "This value is no longer needed. Remove it from your requests.",
-              "This value is no longer needed. Remove it from your requests.",
-              "This value is no longer needed. Remove it from your requests.",
-              "Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14",
-              "This value is no longer needed. Remove it from your requests.",
-              "Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02",
-              "This value is no longer needed. Remove it from your requests.",
-              "This value is no longer needed. Remove it from your requests."
+              false
             ],
             "x-stainless-nominal": false
           }
@@ -93643,7 +93790,12 @@
             ],
             "default": null,
             "description": "Element reference to read a subtree from. Omit to read from the page root.",
-            "title": "Ref"
+            "title": "Ref",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "element_ref"
+              }
+            }
           },
           "tab_id": {
             "anyOf": [
@@ -93668,7 +93820,12 @@
           "ref": {
             "description": "An element reference (e.g. \u0022ref_7\u0022) returned by a prior \u0060read_page\u0060 or \u0060find\u0060 result.",
             "title": "Ref",
-            "type": "string"
+            "type": "string",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "element_ref"
+              }
+            }
           },
           "type": {
             "const": "ref",
@@ -94495,7 +94652,12 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "type_tool"
+              }
+            }
           },
           "wait": {
             "anyOf": [
@@ -95429,6 +95591,7 @@
         "additionalProperties": false,
         "required": [
           "type",
+          "bundle_target_id",
           "id"
         ],
         "properties": {
@@ -95436,8 +95599,14 @@
             "type": "string",
             "const": "bundle_target_deleted"
           },
+          "bundle_target_id": {
+            "description": "The identifier the Bundle Target had.",
+            "type": "string"
+          },
           "id": {
             "description": "The identifier the Bundle Target had.",
+            "deprecated": true,
+            "x-stainless-deprecation-message": "Use \u0060bundle_target_id\u0060 instead. It always has the same value as \u0060id\u0060.",
             "type": "string"
           }
         }
@@ -95448,6 +95617,7 @@
         "additionalProperties": false,
         "required": [
           "type",
+          "slack_channel_id",
           "id"
         ],
         "properties": {
@@ -95455,8 +95625,14 @@
             "type": "string",
             "const": "slack_channel_deleted"
           },
+          "slack_channel_id": {
+            "description": "The removed channel\u0027s identifier, starting with \u0060slch_\u0060.",
+            "type": "string"
+          },
           "id": {
             "description": "The removed channel\u0027s identifier.",
+            "deprecated": true,
+            "x-stainless-deprecation-message": "Use \u0060slack_channel_id\u0060 instead. It always has the same value as \u0060id\u0060.",
             "type": "string"
           }
         }
@@ -97828,7 +98004,12 @@
               "responded",
               "window_ended",
               "ended_by_anthropic"
-            ]
+            ],
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "reason_type"
+              }
+            }
           }
         }
       },
@@ -98270,7 +98451,12 @@
               "response_requested",
               "warning",
               "question"
-            ]
+            ],
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "notice_type"
+              }
+            }
           }
         }
       },
@@ -99483,7 +99669,12 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "type_tool"
+              }
+            }
           },
           "wait": {
             "anyOf": [
@@ -100175,7 +100366,12 @@
               "anthropic"
             ],
             "title": "Type",
-            "type": "string"
+            "type": "string",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "skill_type"
+              }
+            }
           },
           "version": {
             "description": "The resolved version: a skill version ID for custom skills.",
@@ -100265,7 +100461,8 @@
             "x-anthropic-beta-required": [
               "mcp-client-2025-04-04",
               "mcp-client-2025-11-20",
-              "mcp-client-2026-09-15"
+              "mcp-client-2026-09-15",
+              "mcp-client-2026-11-21"
             ]
           },
           {
@@ -100273,7 +100470,8 @@
             "x-anthropic-beta-required": [
               "mcp-client-2025-04-04",
               "mcp-client-2025-11-20",
-              "mcp-client-2026-09-15"
+              "mcp-client-2026-09-15",
+              "mcp-client-2026-11-21"
             ]
           },
           {
@@ -100296,7 +100494,8 @@
           {
             "$ref": "#/components/schemas/BetaResponseMCPToolListingBlock",
             "x-anthropic-beta-required": [
-              "mcp-client-2026-09-15"
+              "mcp-client-2026-09-15",
+              "mcp-client-2026-11-21"
             ]
           }
         ]
@@ -100476,7 +100675,8 @@
                 "x-anthropic-beta-required": [
                   "mcp-client-2025-04-04",
                   "mcp-client-2025-11-20",
-                  "mcp-client-2026-09-15"
+                  "mcp-client-2026-09-15",
+                  "mcp-client-2026-11-21"
                 ]
               },
               {
@@ -100484,7 +100684,8 @@
                 "x-anthropic-beta-required": [
                   "mcp-client-2025-04-04",
                   "mcp-client-2025-11-20",
-                  "mcp-client-2026-09-15"
+                  "mcp-client-2026-09-15",
+                  "mcp-client-2026-11-21"
                 ]
               },
               {
@@ -100507,7 +100708,8 @@
               {
                 "$ref": "#/components/schemas/BetaResponseMCPToolListingBlock",
                 "x-anthropic-beta-required": [
-                  "mcp-client-2026-09-15"
+                  "mcp-client-2026-09-15",
+                  "mcp-client-2026-11-21"
                 ]
               }
             ],
@@ -100762,7 +100964,8 @@
             "x-anthropic-beta-required": [
               "mcp-client-2025-04-04",
               "mcp-client-2025-11-20",
-              "mcp-client-2026-09-15"
+              "mcp-client-2026-09-15",
+              "mcp-client-2026-11-21"
             ]
           },
           "messages": {
@@ -100969,7 +101172,8 @@
                   "$ref": "#/components/schemas/BetaMCPToolset",
                   "x-anthropic-beta-required": [
                     "mcp-client-2025-11-20",
-                    "mcp-client-2026-09-15"
+                    "mcp-client-2026-09-15",
+                    "mcp-client-2026-11-21"
                   ]
                 },
                 {
@@ -101281,7 +101485,8 @@
             "x-anthropic-beta-required": [
               "mcp-client-2025-04-04",
               "mcp-client-2025-11-20",
-              "mcp-client-2026-09-15"
+              "mcp-client-2026-09-15",
+              "mcp-client-2026-11-21"
             ]
           },
           "metadata": {
@@ -101444,7 +101649,8 @@
           "max_tokens"
         ],
         "title": "CreateMessageParams",
-        "type": "object"
+        "type": "object",
+        "x-stainless-rust-positional-constructor": true
       },
       "BetaCreateTelemetryDestinationRequest": {
         "description": "The settings of a new telemetry destination for the organization.",
@@ -102077,7 +102283,12 @@
         "properties": {
           "type": {
             "description": "A code for why the dream failed, such as \u0060timeout\u0060 or \u0060internal_error\u0060.\n\nThe [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#errors) lists common error codes and when they occur.",
-            "type": "string"
+            "type": "string",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "error_type"
+              }
+            }
           },
           "message": {
             "description": "A human-readable explanation of why the dream failed.",
@@ -104835,7 +105046,8 @@
             "x-anthropic-beta-required": [
               "mcp-client-2025-04-04",
               "mcp-client-2025-11-20",
-              "mcp-client-2026-09-15"
+              "mcp-client-2026-09-15",
+              "mcp-client-2026-11-21"
             ]
           },
           {
@@ -104843,7 +105055,8 @@
             "x-anthropic-beta-required": [
               "mcp-client-2025-04-04",
               "mcp-client-2025-11-20",
-              "mcp-client-2026-09-15"
+              "mcp-client-2026-09-15",
+              "mcp-client-2026-11-21"
             ]
           },
           {
@@ -104873,7 +105086,8 @@
           {
             "$ref": "#/components/schemas/BetaRequestMCPToolListingBlock",
             "x-anthropic-beta-required": [
-              "mcp-client-2026-09-15"
+              "mcp-client-2026-09-15",
+              "mcp-client-2026-11-21"
             ]
           },
           {
@@ -105966,7 +106180,8 @@
             "description": "The server\u0027s tool listing, pinned: when present, the server is not asked for its tools before sampling and exactly these entries, with \u0060default_config\u0060 and \u0060configs\u0060 applied, are the toolset\u0027s tools. Copy it from the \u0060mcp_tool_listing\u0060 block of an earlier response.",
             "title": "Tools",
             "x-anthropic-beta-required": [
-              "mcp-client-2026-09-15"
+              "mcp-client-2026-09-15",
+              "mcp-client-2026-11-21"
             ]
           },
           "type": {
@@ -108798,7 +109013,7 @@
         ]
       },
       "BetaManagedAgentsBedrockAgentToolResultEvent": {
-        "description": "Event representing the result of an agent tool execution.",
+        "description": "The result of a tool call that the service ran or ended itself, such as a memory tool call, or a built-in tool call that was interrupted or denied. A call that goes to the sandbox normally gets a \u0060user.tool_result\u0060 event instead, even when the sandbox does not start or stops answering. Clients cannot send either event.",
         "type": "object",
         "additionalProperties": false,
         "required": [
@@ -120410,7 +120625,12 @@
               {
                 "$ref": "#/components/schemas/BetaManagedAgentsMemoryToolName"
               }
-            ]
+            ],
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "tool_type"
+              }
+            }
           },
           "enabled": {
             "x-stainless-terraform-field-type": "computed_optional",
@@ -120449,7 +120669,12 @@
               {
                 "$ref": "#/components/schemas/BetaManagedAgentsMemoryToolName"
               }
-            ]
+            ],
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "tool_type"
+              }
+            }
           },
           "enabled": {
             "description": "Whether this tool is enabled and available to Claude. Overrides the default_config setting.",
@@ -123216,7 +123441,7 @@
             "type": "string"
           },
           "retry_status": {
-            "description": "What the client should do next. Always \u0060exhausted\u0060. Fix the cause, if there is one, before trying again. This error can end a running turn with the stop reason \u0060retries_exhausted\u0060. To retry, send a new message, which tries the mounts and copies again. Messages the session already accepted are kept, so do not send them again. If the session is already idle, it keeps its stop reason, and no \u0060session.status_idle\u0060 event follows.",
+            "description": "What the client should do next. Always \u0060exhausted\u0060. Fix the cause, if there is one, before trying again. This error can end a running turn with the stop reason \u0060retries_exhausted\u0060. To retry, send a new message, which tries the mounts and copies again. Messages the session already accepted are kept, so do not send them again. If the session is already idle, it keeps its stop reason, and no \u0060session.status_idle\u0060 event follows. If the sandbox stopped while a tool call was running and the retry fails too, create a new session.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/BetaManagedAgentsRetryStatus"
@@ -123374,7 +123599,7 @@
         }
       },
       "BetaManagedAgentsS3MountResourceParams": {
-        "description": "An S3 folder to mount into the session\u0027s sandbox. It is mounted each time the sandbox starts. S3 folders and files must be turned on for your account (ask your AWS contact), or the create-session request fails with a 400 error. The session\u0027s \u0060environment_id\u0060 must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime\u0027s image must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with \u0060s3_mount_error\u0060. The session\u0027s agent must have the \u0060read\u0060 tool enabled.",
+        "description": "An S3 folder to mount into the session\u0027s sandbox. It is mounted each time the sandbox starts. If S3 folders and files are not turned on for your account, the create-session request fails with a 400 error: ask your AWS contact. The session\u0027s \u0060environment_id\u0060 must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime\u0027s image must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with \u0060s3_mount_error\u0060. The session\u0027s agent must have the \u0060read\u0060 tool enabled.",
         "type": "object",
         "additionalProperties": false,
         "required": [
@@ -123532,7 +123757,7 @@
         }
       },
       "BetaManagedAgentsS3MountSkillParams": {
-        "description": "An S3 folder that contains skills. It is mounted read-only at \u0060mount_path\u0060 each time the session\u0027s sandbox starts. S3 folders and files must be turned on for your account (ask your AWS contact), or any request that names this entry fails with a 400 error. The session\u0027s \u0060environment_id\u0060 must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime\u0027s image must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with \u0060s3_mount_error\u0060. The session\u0027s agent must have the \u0060read\u0060 tool enabled. The runtime\u0027s execution role must be able to list and read the folder. That role is not the one in \u0060execution_identity\u0060.",
+        "description": "An S3 folder that contains skills. It is mounted read-only at \u0060mount_path\u0060 each time the session\u0027s sandbox starts. If S3 folders and files are not turned on for your account, any request that names this entry fails with a 400 error: ask your AWS contact. The session\u0027s \u0060environment_id\u0060 must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime\u0027s image must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with \u0060s3_mount_error\u0060. The session\u0027s agent must have the \u0060read\u0060 tool enabled. The sandbox\u0027s execution role must be able to list and read the folder. That role is not the one in \u0060execution_identity\u0060.",
         "type": "object",
         "additionalProperties": false,
         "required": [
@@ -123742,7 +123967,7 @@
         }
       },
       "BetaManagedAgentsS3ObjectResourceParams": {
-        "description": "One S3 object to copy into the session\u0027s sandbox. It is copied when the sandbox first starts, and again at a later start only if the copy is gone. To keep a changed file, have the agent save it in an \u0060s3_mount\u0060 folder mounted \u0060read_write\u0060. An object can be up to 100 MB, and the objects of one session up to 250 MB in all, where 1 MB is 1,000,000 bytes. S3 folders and files must be turned on for your account (ask your AWS contact), or the create-session request fails with a 400 error. The session\u0027s \u0060environment_id\u0060 must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime\u0027s image must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with \u0060s3_copy_error\u0060. The session\u0027s agent must have the \u0060read\u0060 tool enabled. The runtime\u0027s execution role must be able to read the object. That role is not the one in \u0060execution_identity\u0060.",
+        "description": "One S3 object to copy into the session\u0027s sandbox. It is copied when the sandbox first starts, and again at a later start only if the copy is gone. To keep a changed file, have the agent save it in an \u0060s3_mount\u0060 folder mounted \u0060read_write\u0060. An object can be up to 100 MB, and the objects of one session up to 250 MB in all, where 1 MB is 1,000,000 bytes. If S3 folders and files are not turned on for your account, the create-session request fails with a 400 error: ask your AWS contact. The session\u0027s \u0060environment_id\u0060 must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime\u0027s image must support S3 folders and files (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with \u0060s3_copy_error\u0060. The session\u0027s agent must have the \u0060read\u0060 tool enabled. The sandbox\u0027s execution role must be able to read the object. That role is not the one in \u0060execution_identity\u0060.",
         "type": "object",
         "additionalProperties": false,
         "required": [
@@ -123760,7 +123985,7 @@
             ]
           },
           "s3_uri": {
-            "description": "The S3 object, as \u0060s3://bucket/name\u0060 or \u0060s3://bucket/folder/name\u0060, with no trailing \u0060/\u0060. Up to 1024 bytes in total, with any \u0060{session_id}\u0060 filled in, and up to 255 bytes in each name after the bucket. The bucket must be a general purpose bucket. Use the bucket\u0027s name, not an access point alias.\n\nEach folder name must begin with an ASCII letter or digit and hold only ASCII letters, digits, \u0060.\u0060, \u0060_\u0060 and \u0060-\u0060.\n\nThe object\u0027s own name can hold spaces and letters of any script, as in \u0060Q3 report.xlsx\u0060. It cannot hold a control character, a double quote, a backtick, a backslash, braces, square or angle brackets, or any of \u0060#\u0060, \u0060$\u0060, \u0060%\u0060, \u0060*\u0060, \u0060?\u0060, \u0060^\u0060, \u0060|\u0060 and \u0060~\u0060. It cannot begin with \u0060-\u0060, begin or end with a space, or be \u0060.\u0060 or \u0060..\u0060. Some invisible or unassigned characters also fail with a 400 error. Write the name as S3 stores it: a space stays a space, not \u0060%20\u0060.\n\nIf the service does not support spaces or other such characters in the object\u0027s name, the request fails with a 400 error, and a retry does not help. Copy the object to a name that begins with an ASCII letter or digit and holds only ASCII letters, digits, \u0060.\u0060, \u0060_\u0060 and \u0060-\u0060, and send that name.\n\nAny name after the bucket can be exactly the template variable \u0060{session_id}\u0060, with no other text in that name. Send those characters as written: the service replaces them with the session\u0027s ID when the session is created.",
+            "description": "The S3 object, as \u0060s3://bucket/name\u0060 or \u0060s3://bucket/folder/name\u0060, with no trailing \u0060/\u0060. Up to 1024 bytes in total, with any \u0060{session_id}\u0060 filled in, and up to 255 bytes in each name after the bucket. The bucket must be a general purpose bucket. Use the bucket\u0027s name, not an access point alias.\n\nEach folder name must begin with an ASCII letter or digit and hold only ASCII letters, digits, \u0060.\u0060, \u0060_\u0060 and \u0060-\u0060.\n\nThe object\u0027s own name is accepted if it follows the same rule. Other names can fail with a 400 error, as \u0060Q3 report.xlsx\u0060 does, and a retry does not help. Copy the object to a name that follows the rule, and send that name. For more on object names, see the Claude Managed Agents for Amazon Bedrock guide.\n\nAny name after the bucket can instead be exactly the template variable \u0060{session_id}\u0060, with no other text in that name. Send those characters as written: the service replaces them with the session\u0027s ID when the session is created.",
             "type": "string",
             "maxLength": 1024,
             "pattern": "^s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]/((\\{session_id\\}|[A-Za-z0-9][A-Za-z0-9._-]{0,254})/)*(\\{session_id\\}|[^\\x00-\\x20\\x22-\\x25\\x2A\\x2D\\x2F\\x3C\\x3E\\x3F\\x5B-\\x5E\\x60\\x7B-\\x9F][^\\x00-\\x1F\\x22-\\x25\\x2A\\x2F\\x3C\\x3E\\x3F\\x5B-\\x5E\\x60\\x7B-\\x9F]{0,254})$",
@@ -124076,7 +124301,7 @@
         ]
       },
       "BetaManagedAgentsSandboxSkillParams": {
-        "description": "A folder of skills for the session\u0027s sandbox. If the folder holds a \u0060SKILL.md\u0060 file, it is one skill. Otherwise, each direct subfolder that holds a \u0060SKILL.md\u0060 file is a skill. The model gets a list of the skills only if the session\u0027s agent has the \u0060bash\u0060 tool enabled. The service runs a fixed command in the sandbox to make the list, and it never asks the client to confirm that command. If the \u0060bash\u0060 tool\u0027s permission policy is \u0060auto\u0060, the list can be missing. Only the settings on the session\u0027s agent count, and they apply to every agent in that agent\u0027s \u0060multiagent\u0060 roster. The list can also be missing when the sandbox is slow to start, or when those settings change to allow it only after the session\u0027s first model request. Without the list of skills, the model gets only the folder\u0027s path, and it must find the skills itself.",
+        "description": "A folder of skills for the session\u0027s sandbox. If the folder holds a \u0060SKILL.md\u0060 file, it is one skill. Otherwise, each direct subfolder that holds a \u0060SKILL.md\u0060 file is a skill. The model gets a list of the skills only if the session\u0027s agent has the \u0060bash\u0060 tool enabled. The service runs a fixed command in the sandbox to make the list, and it never asks the client to confirm that command. Only the \u0060bash\u0060 settings on the session\u0027s agent count, and they apply to every agent in that agent\u0027s \u0060multiagent\u0060 roster. The list can be missing when the sandbox is slow to start, or when those settings change to allow it only after the session\u0027s first model request. Without the list of skills, the model gets only the folder\u0027s path, and it must find the skills itself.",
         "discriminator": {
           "propertyName": "type",
           "mapping": {
@@ -133453,7 +133678,8 @@
               {
                 "output_tokens": 503
               }
-            ]
+            ],
+            "x-stainless-rust-optional": true
           }
         },
         "required": [
@@ -134086,6 +134312,36 @@
             "const": "organization_level_scoped_api_key_required"
           }
         }
+      },
+      "BetaOrganizationMcpServersDisabledErrorDetails": {
+        "properties": {
+          "error_code": {
+            "type": "string",
+            "const": "organization_mcp_servers_disabled",
+            "title": "Error Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error_code"
+        ],
+        "title": "OrganizationMcpServersDisabledErrorDetails",
+        "description": "An admin of the organization has turned off MCP servers in the Console, so the request cannot use \u0060mcp_servers\u0060."
+      },
+      "BetaOrganizationMediaUrlsDisabledErrorDetails": {
+        "properties": {
+          "error_code": {
+            "type": "string",
+            "const": "organization_media_urls_disabled",
+            "title": "Error Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error_code"
+        ],
+        "title": "OrganizationMediaUrlsDisabledErrorDetails",
+        "description": "An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL."
       },
       "BetaOrganizationOnHoldErrorDetails": {
         "properties": {
@@ -136261,6 +136517,50 @@
         "title": "RequestJsonValuesLimitExceededErrorDetails",
         "description": "The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values."
       },
+      "BetaRequestMCPImageBlock": {
+        "additionalProperties": false,
+        "description": "An image from an MCP tool\u0027s result, sent back from an earlier response.",
+        "properties": {
+          "source": {
+            "description": "The image\u0027s media type and base64 data.",
+            "discriminator": {
+              "mapping": {
+                "base64": "#/components/schemas/BetaBase64ImageSource"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BetaBase64ImageSource"
+              }
+            ],
+            "title": "Source",
+            "x-stainless-collapse": false
+          },
+          "transformations": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BetaRequestImageTransformations"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Configures the transformations the server applies to this image before the model observes it."
+          },
+          "type": {
+            "const": "image",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "type"
+        ],
+        "title": "RequestMCPImageBlock",
+        "type": "object"
+      },
       "BetaRequestMCPServerToolConfiguration": {
         "additionalProperties": false,
         "properties": {
@@ -136406,7 +136706,24 @@
               },
               {
                 "items": {
-                  "$ref": "#/components/schemas/BetaRequestTextBlock",
+                  "discriminator": {
+                    "mapping": {
+                      "image": "#/components/schemas/BetaRequestMCPImageBlock",
+                      "text": "#/components/schemas/BetaRequestTextBlock"
+                    },
+                    "propertyName": "type"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/BetaRequestTextBlock"
+                    },
+                    {
+                      "$ref": "#/components/schemas/BetaRequestMCPImageBlock",
+                      "x-anthropic-beta-required": [
+                        "mcp-client-2026-11-21"
+                      ]
+                    }
+                  ],
                   "title": "beta_mcp_tool_result_block_param_content_item"
                 },
                 "title": "beta_mcp_tool_result_block_param_content",
@@ -137143,7 +137460,7 @@
       },
       "BetaRequestToolAdditionBlock": {
         "additionalProperties": false,
-        "description": "Mid-conversation directive to make a tool available.\n\n\u0060\u0060tool\u0060\u0060 is a reference to a tool (or MCP toolset) declared in the\nrequest\u0027s \u0060\u0060tools\u0060\u0060. Under the \u0060\u0060inline-tools-2026-09-15\u0060\u0060 beta it may\ninstead be a reference to a tool defined earlier in \u0060\u0060messages\u0060\u0060, or a\n\u0060\u0060tool_definition\u0060\u0060 object that carries an inline tool definition in\n\u0060\u0060definition\u0060\u0060 (the same object a \u0060\u0060tools\u0060\u0060 entry holds). An \u0060\u0060mcp_toolset\u0060\u0060\ndefinition also requires the \u0060\u0060mcp-client-2026-09-15\u0060\u0060 beta. The tool is\noffered to the model from this point in the conversation onward.",
+        "description": "Mid-conversation directive to make a tool available.\n\n\u0060\u0060tool\u0060\u0060 is a reference to a tool (or MCP toolset) declared in the\nrequest\u0027s \u0060\u0060tools\u0060\u0060. Under the \u0060\u0060inline-tools-2026-09-15\u0060\u0060 beta it may\ninstead be a reference to a tool defined earlier in \u0060\u0060messages\u0060\u0060, or a\n\u0060\u0060tool_definition\u0060\u0060 object that carries an inline tool definition in\n\u0060\u0060definition\u0060\u0060 (the same object a \u0060\u0060tools\u0060\u0060 entry holds). An \u0060\u0060mcp_toolset\u0060\u0060\ndefinition also requires \u0060\u0060mcp-client-2026-09-15\u0060\u0060 or a later MCP beta. The tool is\noffered to the model from this point in the conversation onward.",
         "properties": {
           "cache_control": {
             "anyOf": [
@@ -137186,7 +137503,8 @@
                 "x-anthropic-beta-required": [
                   "mcp-client-2025-04-04",
                   "mcp-client-2025-11-20",
-                  "mcp-client-2026-09-15"
+                  "mcp-client-2026-09-15",
+                  "mcp-client-2026-11-21"
                 ]
               },
               {
@@ -137194,7 +137512,8 @@
                 "x-anthropic-beta-required": [
                   "mcp-client-2025-04-04",
                   "mcp-client-2025-11-20",
-                  "mcp-client-2026-09-15"
+                  "mcp-client-2026-09-15",
+                  "mcp-client-2026-11-21"
                 ]
               },
               {
@@ -137309,7 +137628,8 @@
                 "x-anthropic-beta-required": [
                   "mcp-client-2025-04-04",
                   "mcp-client-2025-11-20",
-                  "mcp-client-2026-09-15"
+                  "mcp-client-2026-09-15",
+                  "mcp-client-2026-11-21"
                 ]
               },
               {
@@ -137317,7 +137637,8 @@
                 "x-anthropic-beta-required": [
                   "mcp-client-2025-04-04",
                   "mcp-client-2025-11-20",
-                  "mcp-client-2026-09-15"
+                  "mcp-client-2026-09-15",
+                  "mcp-client-2026-11-21"
                 ]
               }
             ],
@@ -141139,6 +141460,39 @@
         "title": "ResponseFallbackHopInfo",
         "type": "object"
       },
+      "BetaResponseMCPImageBlock": {
+        "description": "An image that an MCP tool returned. A \u0060text\u0060 block takes the place of an image that is left out.",
+        "properties": {
+          "source": {
+            "description": "The image\u0027s media type and base64 data.",
+            "discriminator": {
+              "mapping": {
+                "base64": "#/components/schemas/BetaBase64ImageSource"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BetaBase64ImageSource"
+              }
+            ],
+            "title": "Source",
+            "x-stainless-collapse": false
+          },
+          "type": {
+            "const": "image",
+            "default": "image",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "type"
+        ],
+        "title": "ResponseMCPImageBlock",
+        "type": "object"
+      },
       "BetaResponseMCPTool": {
         "description": "A tool as an MCP server lists it: its name on that server, its\ndescription, and its input schema.",
         "properties": {
@@ -141203,7 +141557,24 @@
               },
               {
                 "items": {
-                  "$ref": "#/components/schemas/BetaResponseTextBlock",
+                  "discriminator": {
+                    "mapping": {
+                      "image": "#/components/schemas/BetaResponseMCPImageBlock",
+                      "text": "#/components/schemas/BetaResponseTextBlock"
+                    },
+                    "propertyName": "type"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/BetaResponseTextBlock"
+                    },
+                    {
+                      "$ref": "#/components/schemas/BetaResponseMCPImageBlock",
+                      "x-anthropic-beta-required": [
+                        "mcp-client-2026-11-21"
+                      ]
+                    }
+                  ],
                   "title": "beta_mcp_tool_result_block_content_item"
                 },
                 "title": "beta_mcp_tool_result_block_content",
@@ -142439,7 +142810,8 @@
             "$ref": "#/components/schemas/BetaMCPToolset",
             "x-anthropic-beta-required": [
               "mcp-client-2025-11-20",
-              "mcp-client-2026-09-15"
+              "mcp-client-2026-09-15",
+              "mcp-client-2026-11-21"
             ]
           },
           {
@@ -142865,6 +143237,21 @@
             ]
           }
         }
+      },
+      "BetaSchemaCompilationRateLimitExceededErrorDetails": {
+        "properties": {
+          "error_code": {
+            "type": "string",
+            "const": "schema_compilation_rate_limit_exceeded",
+            "title": "Error Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error_code"
+        ],
+        "title": "SchemaCompilationRateLimitExceededErrorDetails",
+        "description": "The request\u0027s JSON schemas can\u0027t be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the \u0060retry-after\u0060 header."
       },
       "BetaSelfHostedConfig": {
         "properties": {
@@ -143441,7 +143828,12 @@
               "anthropic"
             ],
             "title": "Type",
-            "type": "string"
+            "type": "string",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "skill_type"
+              }
+            }
           },
           "version": {
             "description": "Skill version or \u0027latest\u0027 for most recent version",
@@ -143487,7 +143879,12 @@
               "plugin"
             ],
             "title": "Type",
-            "description": "Where the Skill comes from.\n\nPossible values:\n* \u0060\u0022custom\u0022\u0060: authored by the platform user; private to their workspace\n* \u0060\u0022anthropic\u0022\u0060: published by Anthropic; shared and read-only\n* \u0060\u0022anthropic_example\u0022\u0060: Anthropic-published sample Skill\n* \u0060\u0022plugin\u0022\u0060: resolved from an installed plugin"
+            "description": "Where the Skill comes from.\n\nPossible values:\n* \u0060\u0022custom\u0022\u0060: authored by the platform user; private to their workspace\n* \u0060\u0022anthropic\u0022\u0060: published by Anthropic; shared and read-only\n* \u0060\u0022anthropic_example\u0022\u0060: Anthropic-published sample Skill\n* \u0060\u0022plugin\u0022\u0060: resolved from an installed plugin",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "source_type"
+              }
+            }
           }
         },
         "type": "object",
@@ -145355,7 +145752,12 @@
           "type"
         ],
         "title": "ThreadContinueParams",
-        "type": "object"
+        "type": "object",
+        "x-stainless-naming": {
+          "rust": {
+            "property_name": "continue_from"
+          }
+        }
       },
       "BetaThreadCreateParams": {
         "additionalProperties": false,
@@ -145604,7 +146006,8 @@
           "input_schema"
         ],
         "title": "Tool",
-        "type": "object"
+        "type": "object",
+        "x-stainless-rust-positional-constructor": true
       },
       "BetaToolChangeMCPToolReference": {
         "additionalProperties": false,
@@ -145655,7 +146058,7 @@
       },
       "BetaToolChangeToolDefinition": {
         "additionalProperties": false,
-        "description": "A tool defined by value: \u0060definition\u0060 is a \u0060tools\u0060 entry (any kind\n\u0060tools\u0060 accepts, an MCP toolset included). An \u0060mcp_toolset\u0060 given here\nalso requires the \u0060mcp-client-2026-09-15\u0060 beta.",
+        "description": "A tool defined by value: \u0060definition\u0060 is a \u0060tools\u0060 entry (any kind\n\u0060tools\u0060 accepts, an MCP toolset included). An \u0060mcp_toolset\u0060 given here\nalso requires \u0060mcp-client-2026-09-15\u0060 or a later MCP beta.",
         "properties": {
           "definition": {
             "$ref": "#/components/schemas/BetaToolUnion"
@@ -145892,7 +146295,12 @@
               "tool_search_tool_bm25"
             ],
             "title": "Type",
-            "type": "string"
+            "type": "string",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "tool_type"
+              }
+            }
           }
         },
         "required": [
@@ -145956,7 +146364,12 @@
               "tool_search_tool_regex"
             ],
             "title": "Type",
-            "type": "string"
+            "type": "string",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "tool_type"
+              }
+            }
           }
         },
         "required": [
@@ -146081,7 +146494,8 @@
             "$ref": "#/components/schemas/BetaMCPToolset",
             "x-anthropic-beta-required": [
               "mcp-client-2025-11-20",
-              "mcp-client-2026-09-15"
+              "mcp-client-2026-09-15",
+              "mcp-client-2026-11-21"
             ]
           },
           {
@@ -150346,7 +150760,12 @@
           "workspace_id": {
             "type": "string"
           }
-        }
+        },
+        "deprecated": true,
+        "x-stainless-deprecation-message": "This event is never sent. Use \u0060session.status_terminated\u0060 instead.",
+        "x-stainless-skip": [
+          "rust"
+        ]
       },
       "BetaWebhookSessionBudgetReachedEventData": {
         "type": "object",
@@ -150412,7 +150831,12 @@
           "workspace_id": {
             "type": "string"
           }
-        }
+        },
+        "deprecated": true,
+        "x-stainless-deprecation-message": "This event is never sent, and nothing replaces it.",
+        "x-stainless-skip": [
+          "rust"
+        ]
       },
       "BetaWebhookSessionDeletedEventData": {
         "type": "object",
@@ -150478,7 +150902,12 @@
           "workspace_id": {
             "type": "string"
           }
-        }
+        },
+        "deprecated": true,
+        "x-stainless-deprecation-message": "This event is never sent. Use \u0060session.status_idled\u0060 instead.",
+        "x-stainless-skip": [
+          "rust"
+        ]
       },
       "BetaWebhookSessionOutcomeEvaluationEndedEventData": {
         "type": "object",
@@ -150566,7 +150995,12 @@
           "workspace_id": {
             "type": "string"
           }
-        }
+        },
+        "deprecated": true,
+        "x-stainless-deprecation-message": "This event is never sent, and nothing replaces it.",
+        "x-stainless-skip": [
+          "rust"
+        ]
       },
       "BetaWebhookSessionRequiresActionEventData": {
         "type": "object",
@@ -150632,7 +151066,12 @@
           "workspace_id": {
             "type": "string"
           }
-        }
+        },
+        "deprecated": true,
+        "x-stainless-deprecation-message": "This event is never sent. Use \u0060session.status_run_started\u0060 instead.",
+        "x-stainless-skip": [
+          "rust"
+        ]
       },
       "BetaWebhookSessionStatusIdledEventData": {
         "type": "object",
@@ -152936,7 +153375,12 @@
             ],
             "default": null,
             "description": "Element reference to read a subtree from. Omit to read from the page root.",
-            "title": "Ref"
+            "title": "Ref",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "element_ref"
+              }
+            }
           },
           "tab_id": {
             "anyOf": [
@@ -152961,7 +153405,12 @@
           "ref": {
             "description": "An element reference (e.g. \u0022ref_7\u0022) returned by a prior \u0060read_page\u0060 or \u0060find\u0060 result.",
             "title": "Ref",
-            "type": "string"
+            "type": "string",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "element_ref"
+              }
+            }
           },
           "type": {
             "const": "ref",
@@ -153788,7 +154237,12 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "type_tool"
+              }
+            }
           },
           "wait": {
             "anyOf": [
@@ -155899,7 +156353,12 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "type_tool"
+              }
+            }
           },
           "wait": {
             "anyOf": [
@@ -156296,6 +156755,9 @@
             "x-stainless-naming": {
               "csharp": {
                 "type_name": "ContainerSkillType"
+              },
+              "rust": {
+                "property_name": "skill_type"
               }
             }
           },
@@ -157174,7 +157636,8 @@
           "max_tokens"
         ],
         "title": "CreateMessageParams",
-        "type": "object"
+        "type": "object",
+        "x-stainless-rust-positional-constructor": true
       },
       "CreateTelemetryDestinationRequest": {
         "description": "The settings of a new telemetry destination for the organization.",
@@ -159266,7 +159729,8 @@
               {
                 "output_tokens": 503
               }
-            ]
+            ],
+            "x-stainless-rust-optional": true
           }
         },
         "required": [
@@ -159837,6 +160301,21 @@
             "model_name": "NotFoundError"
           }
         }
+      },
+      "OrganizationMediaUrlsDisabledErrorDetails": {
+        "properties": {
+          "error_code": {
+            "type": "string",
+            "const": "organization_media_urls_disabled",
+            "title": "Error Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error_code"
+        ],
+        "title": "OrganizationMediaUrlsDisabledErrorDetails",
+        "description": "An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL."
       },
       "OrganizationOnHoldErrorDetails": {
         "properties": {
@@ -166430,6 +166909,21 @@
           }
         }
       },
+      "SchemaCompilationRateLimitExceededErrorDetails": {
+        "properties": {
+          "error_code": {
+            "type": "string",
+            "const": "schema_compilation_rate_limit_exceeded",
+            "title": "Error Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error_code"
+        ],
+        "title": "SchemaCompilationRateLimitExceededErrorDetails",
+        "description": "The request\u0027s JSON schemas can\u0027t be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the \u0060retry-after\u0060 header."
+      },
       "ServerToolCaller": {
         "additionalProperties": false,
         "description": "Tool invocation generated by a server-side tool.",
@@ -166639,6 +167133,9 @@
             "x-stainless-naming": {
               "csharp": {
                 "type_name": "SkillParamsType"
+              },
+              "rust": {
+                "property_name": "skill_type"
               }
             }
           },
@@ -166686,7 +167183,12 @@
               "plugin"
             ],
             "title": "Type",
-            "description": "Where the Skill comes from.\n\nPossible values:\n* \u0060\u0022custom\u0022\u0060: authored by the platform user; private to their workspace\n* \u0060\u0022anthropic\u0022\u0060: published by Anthropic; shared and read-only\n* \u0060\u0022anthropic_example\u0022\u0060: Anthropic-published sample Skill\n* \u0060\u0022plugin\u0022\u0060: resolved from an installed plugin"
+            "description": "Where the Skill comes from.\n\nPossible values:\n* \u0060\u0022custom\u0022\u0060: authored by the platform user; private to their workspace\n* \u0060\u0022anthropic\u0022\u0060: published by Anthropic; shared and read-only\n* \u0060\u0022anthropic_example\u0022\u0060: Anthropic-published sample Skill\n* \u0060\u0022plugin\u0022\u0060: resolved from an installed plugin",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "source_type"
+              }
+            }
           }
         },
         "type": "object",
@@ -168304,7 +168806,8 @@
           "input_schema"
         ],
         "title": "Tool",
-        "type": "object"
+        "type": "object",
+        "x-stainless-rust-positional-constructor": true
       },
       "ToolChoice": {
         "description": "How the model should use the provided tools. The model can use a specific tool, any available tool, decide by itself, or not use tools at all.",
@@ -168503,7 +169006,12 @@
               "tool_search_tool_bm25"
             ],
             "title": "Type",
-            "type": "string"
+            "type": "string",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "tool_type"
+              }
+            }
           }
         },
         "required": [
@@ -168567,7 +169075,12 @@
               "tool_search_tool_regex"
             ],
             "title": "Type",
-            "type": "string"
+            "type": "string",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "tool_type"
+              }
+            }
           }
         },
         "required": [
@@ -171468,7 +171981,12 @@
               "disabled",
               "enabled"
             ],
-            "title": "Type"
+            "title": "Type",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "transparency_type"
+              }
+            }
           }
         },
         "type": "object",
@@ -172903,7 +173421,7 @@
                 "type": "null"
               }
             ],
-            "description": "Product surface that produced the usage or cost. Null unless product is in \u0060group_by[]\u0060; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include \u0060chat\u0060, \u0060claude_code\u0060, \u0060cowork\u0060, \u0060office_agent\u0060, \u0060claude_in_chrome\u0060, \u0060claude_design\u0060, \u0060claude-tag\u0060, \u0060chat_cowork_unified\u0060, and \u0060claude_meetings\u0060. \u0060claude-tag\u0060 is Claude Tag, the Claude product in Slack. \u0060chat_cowork_unified\u0060 is Chat and Cowork unified, Cowork\u0027s features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of \u0060chat\u0060 or \u0060cowork\u0060. It is accepted as a filter only where Chat and Cowork unified is available. \u0060claude_meetings\u0060 is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under \u0060claude_code\u0060 instead, including work from before the organization\u0027s reports began to show \u0060claude_meetings\u0060. Other Claude Meetings usage, such as Claude using a member\u0027s connectors in a meeting, is reported as a member\u0027s own usage and not under \u0060claude_meetings\u0060. \u0060cc_security_autopatch\u0060 is work that Claude Security runs for the organization. Some unattributed usage is reported as \u0022other\u0022.",
+            "description": "Product surface that produced the usage or cost. Null unless product is in \u0060group_by[]\u0060; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include \u0060chat\u0060, \u0060claude_code\u0060, \u0060cowork\u0060, \u0060office_agent\u0060, \u0060claude_in_chrome\u0060, \u0060claude_design\u0060, \u0060claude-tag\u0060, \u0060chat_cowork_unified\u0060, \u0060claude_meetings\u0060, and \u0060science\u0060. \u0060claude-tag\u0060 is Claude Tag, the Claude product in Slack. \u0060chat_cowork_unified\u0060 is Chat and Cowork unified, Cowork\u0027s features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of \u0060chat\u0060 or \u0060cowork\u0060. It is accepted as a filter only where Chat and Cowork unified is available. \u0060claude_meetings\u0060 is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under \u0060claude_code\u0060 instead, including work from before the organization\u0027s reports began to show \u0060claude_meetings\u0060. Other Claude Meetings usage, such as Claude using a member\u0027s connectors in a meeting, is reported as a member\u0027s own usage and not under \u0060claude_meetings\u0060. \u0060science\u0060 is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under \u0060chat\u0060, \u0060cowork\u0060, or \u0060chat_cowork_unified\u0060 instead. \u0060cc_security_autopatch\u0060 is work that Claude Security runs for the organization. Some unattributed usage is reported as \u0022other\u0022.",
             "examples": [
               "chat",
               "claude_code",
@@ -172913,7 +173431,8 @@
               "claude_design",
               "claude-tag",
               "chat_cowork_unified",
-              "claude_meetings"
+              "claude_meetings",
+              "science"
             ]
           },
           "rbac_group_id": {
@@ -173233,7 +173752,7 @@
                 "type": "null"
               }
             ],
-            "description": "Product surface that produced the usage or cost. Null unless product is in \u0060group_by[]\u0060; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include \u0060chat\u0060, \u0060claude_code\u0060, \u0060cowork\u0060, \u0060office_agent\u0060, \u0060claude_in_chrome\u0060, \u0060claude_design\u0060, \u0060claude-tag\u0060, \u0060chat_cowork_unified\u0060, and \u0060claude_meetings\u0060. \u0060claude-tag\u0060 is Claude Tag, the Claude product in Slack. \u0060chat_cowork_unified\u0060 is Chat and Cowork unified, Cowork\u0027s features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of \u0060chat\u0060 or \u0060cowork\u0060. It is accepted as a filter only where Chat and Cowork unified is available. \u0060claude_meetings\u0060 is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under \u0060claude_code\u0060 instead, including work from before the organization\u0027s reports began to show \u0060claude_meetings\u0060. Other Claude Meetings usage, such as Claude using a member\u0027s connectors in a meeting, is reported as a member\u0027s own usage and not under \u0060claude_meetings\u0060. \u0060cc_security_autopatch\u0060 is work that Claude Security runs for the organization. Some unattributed usage is reported as \u0022other\u0022.",
+            "description": "Product surface that produced the usage or cost. Null unless product is in \u0060group_by[]\u0060; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include \u0060chat\u0060, \u0060claude_code\u0060, \u0060cowork\u0060, \u0060office_agent\u0060, \u0060claude_in_chrome\u0060, \u0060claude_design\u0060, \u0060claude-tag\u0060, \u0060chat_cowork_unified\u0060, \u0060claude_meetings\u0060, and \u0060science\u0060. \u0060claude-tag\u0060 is Claude Tag, the Claude product in Slack. \u0060chat_cowork_unified\u0060 is Chat and Cowork unified, Cowork\u0027s features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of \u0060chat\u0060 or \u0060cowork\u0060. It is accepted as a filter only where Chat and Cowork unified is available. \u0060claude_meetings\u0060 is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under \u0060claude_code\u0060 instead, including work from before the organization\u0027s reports began to show \u0060claude_meetings\u0060. Other Claude Meetings usage, such as Claude using a member\u0027s connectors in a meeting, is reported as a member\u0027s own usage and not under \u0060claude_meetings\u0060. \u0060science\u0060 is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under \u0060chat\u0060, \u0060cowork\u0060, or \u0060chat_cowork_unified\u0060 instead. \u0060cc_security_autopatch\u0060 is work that Claude Security runs for the organization. Some unattributed usage is reported as \u0022other\u0022.",
             "examples": [
               "chat",
               "claude_code",
@@ -173243,7 +173762,8 @@
               "claude_design",
               "claude-tag",
               "chat_cowork_unified",
-              "claude_meetings"
+              "claude_meetings",
+              "science"
             ]
           },
           "rbac_group_id": {
@@ -174055,7 +174575,7 @@
                 "type": "null"
               }
             ],
-            "description": "Product surface that produced the usage or cost. Null unless product is in \u0060group_by[]\u0060; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include \u0060chat\u0060, \u0060claude_code\u0060, \u0060cowork\u0060, \u0060office_agent\u0060, \u0060claude_in_chrome\u0060, \u0060claude_design\u0060, \u0060claude_tag\u0060, \u0060chat_cowork_unified\u0060, and \u0060claude_meetings\u0060. \u0060claude_tag\u0060 is Claude Tag, the Claude product in Slack. \u0060chat_cowork_unified\u0060 is Chat and Cowork unified, Cowork\u0027s features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of \u0060chat\u0060 or \u0060cowork\u0060. It is accepted as a filter only where Chat and Cowork unified is available. \u0060claude_meetings\u0060 is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under \u0060claude_code\u0060 instead, including work from before the organization\u0027s reports began to show \u0060claude_meetings\u0060. Other Claude Meetings usage, such as Claude using a member\u0027s connectors in a meeting, is reported as a member\u0027s own usage and not under \u0060claude_meetings\u0060. \u0060cc_security_autopatch\u0060 is work that Claude Security runs for the organization. Some unattributed usage is reported as \u0022other\u0022.",
+            "description": "Product surface that produced the usage or cost. Null unless product is in \u0060group_by[]\u0060; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include \u0060chat\u0060, \u0060claude_code\u0060, \u0060cowork\u0060, \u0060office_agent\u0060, \u0060claude_in_chrome\u0060, \u0060claude_design\u0060, \u0060claude_tag\u0060, \u0060chat_cowork_unified\u0060, \u0060claude_meetings\u0060, and \u0060science\u0060. \u0060claude_tag\u0060 is Claude Tag, the Claude product in Slack. \u0060chat_cowork_unified\u0060 is Chat and Cowork unified, Cowork\u0027s features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of \u0060chat\u0060 or \u0060cowork\u0060. It is accepted as a filter only where Chat and Cowork unified is available. \u0060claude_meetings\u0060 is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under \u0060claude_code\u0060 instead, including work from before the organization\u0027s reports began to show \u0060claude_meetings\u0060. Other Claude Meetings usage, such as Claude using a member\u0027s connectors in a meeting, is reported as a member\u0027s own usage and not under \u0060claude_meetings\u0060. \u0060science\u0060 is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under \u0060chat\u0060, \u0060cowork\u0060, or \u0060chat_cowork_unified\u0060 instead. \u0060cc_security_autopatch\u0060 is work that Claude Security runs for the organization. Some unattributed usage is reported as \u0022other\u0022.",
             "examples": [
               "chat",
               "claude_code",
@@ -174065,7 +174585,8 @@
               "claude_design",
               "claude_tag",
               "chat_cowork_unified",
-              "claude_meetings"
+              "claude_meetings",
+              "science"
             ]
           },
           "rbac_group_id": {
@@ -174644,7 +175165,7 @@
                 "type": "null"
               }
             ],
-            "description": "Product surface that produced the usage or cost. Null unless product is in \u0060group_by[]\u0060; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include \u0060chat\u0060, \u0060claude_code\u0060, \u0060cowork\u0060, \u0060office_agent\u0060, \u0060claude_in_chrome\u0060, \u0060claude_design\u0060, \u0060claude_tag\u0060, \u0060chat_cowork_unified\u0060, and \u0060claude_meetings\u0060. \u0060claude_tag\u0060 is Claude Tag, the Claude product in Slack. \u0060chat_cowork_unified\u0060 is Chat and Cowork unified, Cowork\u0027s features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of \u0060chat\u0060 or \u0060cowork\u0060. It is accepted as a filter only where Chat and Cowork unified is available. \u0060claude_meetings\u0060 is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under \u0060claude_code\u0060 instead, including work from before the organization\u0027s reports began to show \u0060claude_meetings\u0060. Other Claude Meetings usage, such as Claude using a member\u0027s connectors in a meeting, is reported as a member\u0027s own usage and not under \u0060claude_meetings\u0060. \u0060cc_security_autopatch\u0060 is work that Claude Security runs for the organization. Some unattributed usage is reported as \u0022other\u0022.",
+            "description": "Product surface that produced the usage or cost. Null unless product is in \u0060group_by[]\u0060; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include \u0060chat\u0060, \u0060claude_code\u0060, \u0060cowork\u0060, \u0060office_agent\u0060, \u0060claude_in_chrome\u0060, \u0060claude_design\u0060, \u0060claude_tag\u0060, \u0060chat_cowork_unified\u0060, \u0060claude_meetings\u0060, and \u0060science\u0060. \u0060claude_tag\u0060 is Claude Tag, the Claude product in Slack. \u0060chat_cowork_unified\u0060 is Chat and Cowork unified, Cowork\u0027s features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of \u0060chat\u0060 or \u0060cowork\u0060. It is accepted as a filter only where Chat and Cowork unified is available. \u0060claude_meetings\u0060 is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under \u0060claude_code\u0060 instead, including work from before the organization\u0027s reports began to show \u0060claude_meetings\u0060. Other Claude Meetings usage, such as Claude using a member\u0027s connectors in a meeting, is reported as a member\u0027s own usage and not under \u0060claude_meetings\u0060. \u0060science\u0060 is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under \u0060chat\u0060, \u0060cowork\u0060, or \u0060chat_cowork_unified\u0060 instead. \u0060cc_security_autopatch\u0060 is work that Claude Security runs for the organization. Some unattributed usage is reported as \u0022other\u0022.",
             "examples": [
               "chat",
               "claude_code",
@@ -174654,7 +175175,8 @@
               "claude_design",
               "claude_tag",
               "chat_cowork_unified",
-              "claude_meetings"
+              "claude_meetings",
+              "science"
             ]
           },
           "rbac_group_id": {
@@ -175390,9 +175912,10 @@
           "claude_in_chrome",
           "claude_meetings",
           "cowork",
-          "office_agent"
+          "office_agent",
+          "science"
         ],
-        "description": "Publicly documented product surfaces. \u0060claude-tag\u0060 is Claude Tag, the Claude product in Slack. \u0060chat_cowork_unified\u0060 is Chat and Cowork unified, Cowork\u0027s features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of \u0060chat\u0060 or \u0060cowork\u0060. It is accepted as a filter only where Chat and Cowork unified is available. \u0060claude_meetings\u0060 is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under \u0060claude_code\u0060 instead, including work from before the organization\u0027s reports began to show \u0060claude_meetings\u0060. Other Claude Meetings usage, such as Claude using a member\u0027s connectors in a meeting, is reported as a member\u0027s own usage and not under \u0060claude_meetings\u0060."
+        "description": "Publicly documented product surfaces. \u0060claude-tag\u0060 is Claude Tag, the Claude product in Slack. \u0060chat_cowork_unified\u0060 is Chat and Cowork unified, Cowork\u0027s features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of \u0060chat\u0060 or \u0060cowork\u0060. It is accepted as a filter only where Chat and Cowork unified is available. \u0060claude_meetings\u0060 is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under \u0060claude_code\u0060 instead, including work from before the organization\u0027s reports began to show \u0060claude_meetings\u0060. Other Claude Meetings usage, such as Claude using a member\u0027s connectors in a meeting, is reported as a member\u0027s own usage and not under \u0060claude_meetings\u0060. \u0060science\u0060 is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under \u0060chat\u0060, \u0060cowork\u0060, or \u0060chat_cowork_unified\u0060 instead."
       },
       "BetaAnalyticsProjectActivity": {
         "properties": {
@@ -176996,7 +177519,7 @@
                 "type": "null"
               }
             ],
-            "description": "Product surface that produced the usage or cost. Null unless product is in \u0060group_by[]\u0060; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include \u0060chat\u0060, \u0060claude_code\u0060, \u0060cowork\u0060, \u0060office_agent\u0060, \u0060claude_in_chrome\u0060, \u0060claude_design\u0060, \u0060claude-tag\u0060, \u0060chat_cowork_unified\u0060, and \u0060claude_meetings\u0060. \u0060claude-tag\u0060 is Claude Tag, the Claude product in Slack. \u0060chat_cowork_unified\u0060 is Chat and Cowork unified, Cowork\u0027s features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of \u0060chat\u0060 or \u0060cowork\u0060. It is accepted as a filter only where Chat and Cowork unified is available. \u0060claude_meetings\u0060 is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under \u0060claude_code\u0060 instead, including work from before the organization\u0027s reports began to show \u0060claude_meetings\u0060. Other Claude Meetings usage, such as Claude using a member\u0027s connectors in a meeting, is reported as a member\u0027s own usage and not under \u0060claude_meetings\u0060. \u0060cc_security_autopatch\u0060 is work that Claude Security runs for the organization. Some unattributed usage is reported as \u0022other\u0022.",
+            "description": "Product surface that produced the usage or cost. Null unless product is in \u0060group_by[]\u0060; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include \u0060chat\u0060, \u0060claude_code\u0060, \u0060cowork\u0060, \u0060office_agent\u0060, \u0060claude_in_chrome\u0060, \u0060claude_design\u0060, \u0060claude-tag\u0060, \u0060chat_cowork_unified\u0060, \u0060claude_meetings\u0060, and \u0060science\u0060. \u0060claude-tag\u0060 is Claude Tag, the Claude product in Slack. \u0060chat_cowork_unified\u0060 is Chat and Cowork unified, Cowork\u0027s features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of \u0060chat\u0060 or \u0060cowork\u0060. It is accepted as a filter only where Chat and Cowork unified is available. \u0060claude_meetings\u0060 is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under \u0060claude_code\u0060 instead, including work from before the organization\u0027s reports began to show \u0060claude_meetings\u0060. Other Claude Meetings usage, such as Claude using a member\u0027s connectors in a meeting, is reported as a member\u0027s own usage and not under \u0060claude_meetings\u0060. \u0060science\u0060 is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under \u0060chat\u0060, \u0060cowork\u0060, or \u0060chat_cowork_unified\u0060 instead. \u0060cc_security_autopatch\u0060 is work that Claude Security runs for the organization. Some unattributed usage is reported as \u0022other\u0022.",
             "examples": [
               "chat",
               "claude_code",
@@ -177006,7 +177529,8 @@
               "claude_design",
               "claude-tag",
               "chat_cowork_unified",
-              "claude_meetings"
+              "claude_meetings",
+              "science"
             ]
           },
           "rbac_group_id": {
@@ -177137,9 +177661,10 @@
           "managed_agents_api",
           "message_batches_api",
           "messages_api",
-          "office_agent"
+          "office_agent",
+          "science"
         ],
-        "description": "Publicly documented product surfaces. \u0060claude_tag\u0060 is Claude Tag, the Claude product in Slack. \u0060chat_cowork_unified\u0060 is Chat and Cowork unified, Cowork\u0027s features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of \u0060chat\u0060 or \u0060cowork\u0060. It is accepted as a filter only where Chat and Cowork unified is available. \u0060claude_meetings\u0060 is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under \u0060claude_code\u0060 instead, including work from before the organization\u0027s reports began to show \u0060claude_meetings\u0060. Other Claude Meetings usage, such as Claude using a member\u0027s connectors in a meeting, is reported as a member\u0027s own usage and not under \u0060claude_meetings\u0060."
+        "description": "Publicly documented product surfaces. \u0060claude_tag\u0060 is Claude Tag, the Claude product in Slack. \u0060chat_cowork_unified\u0060 is Chat and Cowork unified, Cowork\u0027s features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of \u0060chat\u0060 or \u0060cowork\u0060. It is accepted as a filter only where Chat and Cowork unified is available. \u0060claude_meetings\u0060 is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under \u0060claude_code\u0060 instead, including work from before the organization\u0027s reports began to show \u0060claude_meetings\u0060. Other Claude Meetings usage, such as Claude using a member\u0027s connectors in a meeting, is reported as a member\u0027s own usage and not under \u0060claude_meetings\u0060. \u0060science\u0060 is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under \u0060chat\u0060, \u0060cowork\u0060, or \u0060chat_cowork_unified\u0060 instead."
       },
       "BetaAnalyticsUsageCostSortOrder": {
         "type": "string",
@@ -177345,7 +177870,7 @@
                 "type": "null"
               }
             ],
-            "description": "Product surface that produced the usage or cost. Null unless product is in \u0060group_by[]\u0060; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include \u0060chat\u0060, \u0060claude_code\u0060, \u0060cowork\u0060, \u0060office_agent\u0060, \u0060claude_in_chrome\u0060, \u0060claude_design\u0060, \u0060claude-tag\u0060, \u0060chat_cowork_unified\u0060, and \u0060claude_meetings\u0060. \u0060claude-tag\u0060 is Claude Tag, the Claude product in Slack. \u0060chat_cowork_unified\u0060 is Chat and Cowork unified, Cowork\u0027s features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of \u0060chat\u0060 or \u0060cowork\u0060. It is accepted as a filter only where Chat and Cowork unified is available. \u0060claude_meetings\u0060 is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under \u0060claude_code\u0060 instead, including work from before the organization\u0027s reports began to show \u0060claude_meetings\u0060. Other Claude Meetings usage, such as Claude using a member\u0027s connectors in a meeting, is reported as a member\u0027s own usage and not under \u0060claude_meetings\u0060. \u0060cc_security_autopatch\u0060 is work that Claude Security runs for the organization. Some unattributed usage is reported as \u0022other\u0022.",
+            "description": "Product surface that produced the usage or cost. Null unless product is in \u0060group_by[]\u0060; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include \u0060chat\u0060, \u0060claude_code\u0060, \u0060cowork\u0060, \u0060office_agent\u0060, \u0060claude_in_chrome\u0060, \u0060claude_design\u0060, \u0060claude-tag\u0060, \u0060chat_cowork_unified\u0060, \u0060claude_meetings\u0060, and \u0060science\u0060. \u0060claude-tag\u0060 is Claude Tag, the Claude product in Slack. \u0060chat_cowork_unified\u0060 is Chat and Cowork unified, Cowork\u0027s features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of \u0060chat\u0060 or \u0060cowork\u0060. It is accepted as a filter only where Chat and Cowork unified is available. \u0060claude_meetings\u0060 is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under \u0060claude_code\u0060 instead, including work from before the organization\u0027s reports began to show \u0060claude_meetings\u0060. Other Claude Meetings usage, such as Claude using a member\u0027s connectors in a meeting, is reported as a member\u0027s own usage and not under \u0060claude_meetings\u0060. \u0060science\u0060 is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under \u0060chat\u0060, \u0060cowork\u0060, or \u0060chat_cowork_unified\u0060 instead. \u0060cc_security_autopatch\u0060 is work that Claude Security runs for the organization. Some unattributed usage is reported as \u0022other\u0022.",
             "examples": [
               "chat",
               "claude_code",
@@ -177355,7 +177880,8 @@
               "claude_design",
               "claude-tag",
               "chat_cowork_unified",
-              "claude_meetings"
+              "claude_meetings",
+              "science"
             ]
           },
           "rbac_group_id": {
@@ -177595,6 +178121,18 @@
           "chat_metrics": {
             "$ref": "#/components/schemas/BetaAnalyticsChatMetrics"
           },
+          "claude_apps_tagged_request_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claude Apps Tagged Request Count",
+            "description": "Number of the user\u0027s requests to Claude models that ran under a tag, across all products. A request in a project counts if the project has a tag. Any other request counts if its chat or session has one. A recent day\u0027s count can still grow. Null if tags aren\u0027t available to the organization, the date range is over 31 days, rows are grouped, the request filters by \u0060rbac_group_id\u0060 or \u0060project_id\u0060, or the counts can\u0027t be read."
+          },
           "claude_code_metrics": {
             "$ref": "#/components/schemas/BetaAnalyticsClaudeCodeMetrics"
           },
@@ -177608,6 +178146,30 @@
               }
             ],
             "description": "Claude Tag activity in Slack by a user who has linked a Claude account. Activity by Slack users who have not linked an account appears only in the \u0060/summaries\u0060 Claude Tag counts, so these rows do not add up to those counts. Omitted from the response on deployments that do not offer Claude Tag reporting."
+          },
+          "connector_file_download_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Connector File Download Count",
+            "description": "Number of completed connector file downloads by the user, into any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since."
+          },
+          "connector_file_upload_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Connector File Upload Count",
+            "description": "Number of completed connector file uploads by the user, from any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since."
           },
           "cowork_metrics": {
             "$ref": "#/components/schemas/BetaAnalyticsCoworkMetrics"
@@ -177690,7 +178252,10 @@
         "type": "object",
         "required": [
           "chat_metrics",
+          "claude_apps_tagged_request_count",
           "claude_code_metrics",
+          "connector_file_download_count",
+          "connector_file_upload_count",
           "cowork_metrics",
           "design_metrics",
           "distinct_user_count",
@@ -181404,7 +181969,12 @@
             "description": "Type of the actor that created the object.",
             "examples": [
               "user"
-            ]
+            ],
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "creator_type"
+              }
+            }
           }
         },
         "type": "object",
@@ -183416,7 +183986,12 @@
           },
           "match": {
             "$ref": "#/components/schemas/BetaRuleMatch",
-            "description": "Conditions the verified JWT must satisfy for this rule to apply. All populated matcher fields must pass."
+            "description": "Conditions the verified JWT must satisfy for this rule to apply. All populated matcher fields must pass.",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "rule_match"
+              }
+            }
           },
           "name": {
             "type": "string",
@@ -183575,7 +184150,12 @@
                   "repository_owner_id": "987654321"
                 }
               }
-            ]
+            ],
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "rule_match"
+              }
+            }
           },
           "name": {
             "type": "string",
@@ -183729,7 +184309,12 @@
                 "type": "null"
               }
             ],
-            "description": "Replaces the entire match object. All populated matcher fields must pass."
+            "description": "Replaces the entire match object. All populated matcher fields must pass.",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "rule_match"
+              }
+            }
           },
           "name": {
             "anyOf": [
@@ -184295,7 +184880,12 @@
               "disabled",
               "enabled"
             ],
-            "title": "Type"
+            "title": "Type",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "review_type"
+              }
+            }
           }
         },
         "type": "object",
@@ -184346,6 +184936,11 @@
             ],
             "title": "Type",
             "type": "string",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "review_type"
+              }
+            },
             "x-stainless-terraform-field-type": "computed_optional"
           }
         },
@@ -184365,7 +184960,7 @@
           "safeguards_storage": {
             "$ref": "#/components/schemas/BetaStorageMember",
             "title": "Safeguards Storage",
-            "description": "Where the data Anthropic\u0027s safeguards systems retain for the Workspace goes. \u0060external\u0060 sends it to the External Storage that \u0060external_storage_id\u0060 names. \u0060internal\u0060 means no External Storage: it goes to Anthropic\u0027s storage or, on a cloud provider\u0027s platform, to that provider\u0027s storage. A recent change may not have taken effect yet."
+            "description": "Where the data Anthropic\u0027s safeguards systems retain for the Workspace goes. \u0060external\u0060 sends it to the External Storage that \u0060external_storage_id\u0060 names. \u0060internal\u0060 means no External Storage: it goes to Anthropic\u0027s storage or, on a cloud provider\u0027s platform, to that provider\u0027s storage. \u0060none\u0060 means that the organization\u0027s zero data retention applies. A recent change may not have taken effect yet."
           },
           "transcripts_storage": {
             "$ref": "#/components/schemas/BetaStorageMember",
@@ -184391,9 +184986,9 @@
           },
           "safeguards_storage": {
             "$ref": "#/components/schemas/BetaStorageMemberParams",
-            "description": "Where the data Anthropic\u0027s safeguards systems retain for the Workspace goes. \u0060external\u0060 sends it, once the attach takes effect, to the External Storage that \u0060external_storage_id\u0060 names. \u0060internal\u0060 means no External Storage: it goes to Anthropic\u0027s storage or, on a cloud provider\u0027s platform, to that provider\u0027s storage. When omitted, \u0060internal\u0060. Cannot be null.",
+            "description": "Where the data Anthropic\u0027s safeguards systems retain for the Workspace goes. \u0060external\u0060 sends it, once the attach takes effect, to the External Storage that \u0060external_storage_id\u0060 names. \u0060internal\u0060 means no External Storage: it goes to Anthropic\u0027s storage or, on a cloud provider\u0027s platform, to that provider\u0027s storage. Organizations with zero data retention must use the Console to change to \u0060internal\u0060. For these organizations, \u0060none\u0060 turns retention off and detaches this field\u0027s External Storage, while changing to \u0060external\u0060 turns retention on. If an existing Workspace can\u0027t change to \u0060external\u0060, create a new one with that storage. When omitted, \u0060internal\u0060, or \u0060none\u0060 with zero data retention. Cannot be null.",
             "x-stainless-description": {
-              "terraform": "Where the data Anthropic\u0027s safeguards systems retain for the Workspace goes. \u0060external\u0060 sends it, once the attach takes effect, to the External Storage that \u0060external_storage_id\u0060 names. \u0060internal\u0060 means no External Storage: it goes to Anthropic\u0027s storage or, on a cloud provider\u0027s platform, to that provider\u0027s storage. If you leave this argument out, a new workspace gets \u0060internal\u0060 and an existing workspace keeps the value it has."
+              "terraform": "Where the data Anthropic\u0027s safeguards systems retain for the Workspace goes. \u0060external\u0060 sends it, once the attach takes effect, to the External Storage that \u0060external_storage_id\u0060 names. \u0060internal\u0060 means no External Storage: it goes to Anthropic\u0027s storage or, on a cloud provider\u0027s platform, to that provider\u0027s storage. Organizations with zero data retention must use the Console to change to \u0060internal\u0060. For these organizations, \u0060none\u0060 turns retention off and detaches this field\u0027s External Storage, while changing to \u0060external\u0060 turns retention on. If an existing Workspace can\u0027t change to \u0060external\u0060, create a new one with that storage. If you leave this argument out, a new workspace gets \u0060internal\u0060 (\u0060none\u0060 with zero data retention) and an existing workspace keeps the value it has."
             },
             "x-stainless-terraform-field-type": "computed_optional"
           },
@@ -184419,7 +185014,7 @@
           },
           "safeguards_storage": {
             "$ref": "#/components/schemas/BetaStorageMemberParams",
-            "description": "Where the data Anthropic\u0027s safeguards systems retain for the Workspace goes once the change takes effect. \u0060external\u0060 sends it to the External Storage that \u0060external_storage_id\u0060 names. \u0060internal\u0060 means no External Storage: it goes to Anthropic\u0027s storage or, on a cloud provider\u0027s platform, to that provider\u0027s storage. When omitted, unchanged. Cannot be null."
+            "description": "Where the data Anthropic\u0027s safeguards systems retain for the Workspace goes once the change takes effect. \u0060external\u0060 sends it to the External Storage that \u0060external_storage_id\u0060 names. \u0060internal\u0060 means no External Storage: it goes to Anthropic\u0027s storage or, on a cloud provider\u0027s platform, to that provider\u0027s storage. Organizations with zero data retention must use the Console to change to \u0060internal\u0060. For these organizations, \u0060none\u0060 turns retention off and detaches this field\u0027s External Storage, while changing to \u0060external\u0060 turns retention on. If an existing Workspace can\u0027t change to \u0060external\u0060, create a new one with that storage. When omitted, unchanged. Cannot be null."
           },
           "transcripts_storage": {
             "$ref": "#/components/schemas/BetaStorageMemberParams",
@@ -185951,6 +186546,38 @@
         ],
         "title": "NoBillingWorkspaceRoleSchema"
       },
+      "BetaNoStorage": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "none",
+            "title": "Type",
+            "default": "none"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "NoStorage",
+        "description": "The organization\u0027s zero data retention applies. For \u0060safeguards_storage\u0060 only."
+      },
+      "BetaNoStorageParams": {
+        "additionalProperties": false,
+        "description": "The organization\u0027s zero data retention applies. For \u0060safeguards_storage\u0060 only.",
+        "properties": {
+          "type": {
+            "const": "none",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "NoStorageParams",
+        "type": "object"
+      },
       "BetaOrgApiKeyLimitExceededErrorDetails": {
         "properties": {
           "error_code": {
@@ -186845,7 +187472,12 @@
             "description": "The kind of component.",
             "examples": [
               "skill"
-            ]
+            ],
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "component_type"
+              }
+            }
           }
         },
         "type": "object",
@@ -187494,7 +188126,12 @@
             "description": "For a repository, the branch that was read by name: the one requested, or else the branch a synchronization of this repository is set to read. Null when no branch is named or set and the repository\u0027s default branch was read, for a request by commit SHA, and for an uploaded archive.",
             "examples": [
               "main"
-            ]
+            ],
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "git_ref"
+              }
+            }
           },
           "total_plugin_count": {
             "type": "integer",
@@ -188479,7 +189116,12 @@
           "type": {
             "type": "string",
             "title": "Type",
-            "description": "The limiter type (for example, \u0060requests_per_minute\u0060 or \u0060input_tokens_per_minute_cache_aware\u0060)."
+            "description": "The limiter type (for example, \u0060requests_per_minute\u0060 or \u0060input_tokens_per_minute_cache_aware\u0060).",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "limit_type"
+              }
+            }
           },
           "value": {
             "type": "integer",
@@ -191077,6 +191719,9 @@
           },
           {
             "$ref": "#/components/schemas/BetaExternalStorageMember"
+          },
+          {
+            "$ref": "#/components/schemas/BetaNoStorage"
           }
         ],
         "title": "StorageMember",
@@ -191084,7 +191729,8 @@
           "propertyName": "type",
           "mapping": {
             "external": "#/components/schemas/BetaExternalStorageMember",
-            "internal": "#/components/schemas/BetaInternalStorage"
+            "internal": "#/components/schemas/BetaInternalStorage",
+            "none": "#/components/schemas/BetaNoStorage"
           }
         }
       },
@@ -191092,7 +191738,8 @@
         "discriminator": {
           "mapping": {
             "external": "#/components/schemas/BetaExternalStorageMemberParams",
-            "internal": "#/components/schemas/BetaInternalStorageParams"
+            "internal": "#/components/schemas/BetaInternalStorageParams",
+            "none": "#/components/schemas/BetaNoStorageParams"
           },
           "propertyName": "type"
         },
@@ -191102,6 +191749,9 @@
           },
           {
             "$ref": "#/components/schemas/BetaExternalStorageMemberParams"
+          },
+          {
+            "$ref": "#/components/schemas/BetaNoStorageParams"
           }
         ],
         "title": "StorageMemberParams"
@@ -191617,7 +192267,7 @@
           "error_code"
         ],
         "title": "TranscriptsStorageRequiredErrorDetails",
-        "description": "In an organization managed through AWS or Google Cloud, the request would leave the Workspace with \u0060inference_data_privacy.human_review\u0060 disabled and \u0060inference_data_privacy.transcripts_storage\u0060 not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and it receives them only in that storage."
+        "description": "The request would leave the Workspace with \u0060inference_data_privacy.human_review\u0060 disabled and \u0060inference_data_privacy.transcripts_storage\u0060 not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and for this Workspace it can receive them only in that storage."
       },
       "BetaTunnelCertificateListResponse": {
         "properties": {
@@ -192318,12 +192968,12 @@
                 "type": "null"
               }
             ],
-            "description": "Where the Workspace\u0027s retained inference data and transcript copies go, and whether Anthropic\u0027s human review applies. Requires the \u0060efs-2026-10-01\u0060 \u0060anthropic-beta\u0060 value. When omitted, \u0060safeguards_storage\u0060 and \u0060transcripts_storage\u0060 are \u0060internal\u0060 and \u0060human_review\u0060 is \u0060enabled\u0060. Cannot be null. An Admin API key can\u0027t set this field, because it doesn\u0027t belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.",
+            "description": "Where the Workspace\u0027s retained inference data and transcript copies go, and whether Anthropic\u0027s human review applies. Requires \u0060efs-2026-10-01\u0060 in the \u0060anthropic-beta\u0060 header. The field can\u0027t be null. If you omit it, \u0060human_review\u0060 defaults to \u0060enabled\u0060, and both \u0060safeguards_storage\u0060 and \u0060transcripts_storage\u0060 default to \u0060internal\u0060. With zero data retention, \u0060safeguards_storage\u0060 defaults to \u0060none\u0060 instead. An Admin API key can\u0027t set this field, because it doesn\u0027t belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.",
             "x-anthropic-beta-required": [
               "efs-2026-10-01"
             ],
             "x-stainless-description": {
-              "terraform": "Where the Workspace\u0027s retained inference data and transcript copies go, and whether Anthropic\u0027s human review applies.\n\nTo use this argument, put \u0060efs-2026-10-01\u0060 in \u0060betas\u0060. Without it, an apply that sets this argument fails, and Terraform reads no value for it.\n\nAnthropic must have enabled your organization for External Storage before you set a storage member, and for human review control before you set \u0060human_review\u0060. Otherwise the apply fails with a 400 that says the field isn\u0027t valid.\n\nAn Admin API key can\u0027t set this field, because it doesn\u0027t belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.\n\nTo attach External Storage, write \u0060safeguards_storage = { external = { external_storage_id = \u0022estrg_...\u0022 } }\u0060. \u0060transcripts_storage\u0060 takes the same form, and you can set either alone. To detach, set the member to \u0060{ internal = {} }\u0060. An attach or a detach takes effect some time after the apply.\n\nTerraform manages only the members that you set. If you take a member or the whole block out of the configuration, the workspace keeps the values it has, and Terraform plans no change."
+              "terraform": "Where the Workspace\u0027s retained inference data and transcript copies go, and whether Anthropic\u0027s human review applies.\n\nTo use this argument, put \u0060efs-2026-10-01\u0060 in \u0060betas\u0060. Without it, an apply that sets this argument fails, and Terraform reads no value for it.\n\nAnthropic must have enabled your organization for External Storage before you set a storage member, and for human review control before you set \u0060human_review\u0060. Otherwise the apply fails with a 400 that says the field isn\u0027t valid.\n\nAn Admin API key can\u0027t set this field, because it doesn\u0027t belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.\n\nTo attach External Storage, write \u0060safeguards_storage = { external = { external_storage_id = \u0022estrg_...\u0022 } }\u0060. \u0060transcripts_storage\u0060 takes the same form, and you can set either alone. To detach, set the member to \u0060{ internal = {} }\u0060. With zero data retention, set \u0060safeguards_storage\u0060 to \u0060{ none = {} }\u0060 instead. An attach or a detach takes effect some time after the apply.\n\nTerraform manages only the members that you set. If you take a member or the whole block out of the configuration, the workspace keeps the values it has, and Terraform plans no change."
             },
             "x-stainless-terraform-field-type": "computed_optional"
           },
@@ -192679,7 +193329,12 @@
               "tool_uses_per_second"
             ],
             "title": "Type",
-            "description": "Rate limiter type. \u0060input_tokens_per_minute\u0060 counts every input token, cache reads included. \u0060input_tokens_per_minute_cache_aware\u0060 does not count cache reads, and on current models the organization\u0027s input-token limit usually has this type. A workspace limit of either type applies alongside the organization\u0027s limit, not in place of it. Because cache reads count toward an \u0060input_tokens_per_minute\u0060 limit, it can reject requests that read mostly from the cache while the organization\u0027s limit still has room."
+            "description": "Rate limiter type. \u0060input_tokens_per_minute\u0060 counts every input token, cache reads included. \u0060input_tokens_per_minute_cache_aware\u0060 does not count cache reads, and on current models the organization\u0027s input-token limit usually has this type. A workspace limit of either type applies alongside the organization\u0027s limit, not in place of it. Because cache reads count toward an \u0060input_tokens_per_minute\u0060 limit, it can reject requests that read mostly from the cache while the organization\u0027s limit still has room.",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "limit_type"
+              }
+            }
           },
           "value": {
             "anyOf": [
@@ -192740,7 +193395,12 @@
           "type": {
             "type": "string",
             "title": "Type",
-            "description": "The limiter type (for example, \u0060requests_per_minute\u0060 or \u0060input_tokens_per_minute_cache_aware\u0060)."
+            "description": "The limiter type (for example, \u0060requests_per_minute\u0060 or \u0060input_tokens_per_minute_cache_aware\u0060).",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "limit_type"
+              }
+            }
           },
           "value": {
             "type": "integer",
@@ -195769,6 +196429,18 @@
           "chat_metrics": {
             "$ref": "#/components/schemas/AnalyticsChatMetrics"
           },
+          "claude_apps_tagged_request_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claude Apps Tagged Request Count",
+            "description": "Number of the user\u0027s requests to Claude models that ran under a tag, across all products. A request in a project counts if the project has a tag. Any other request counts if its chat or session has one. A recent day\u0027s count can still grow. Null if tags aren\u0027t available to the organization, the date range is over 31 days, rows are grouped, the request filters by \u0060rbac_group_id\u0060 or \u0060project_id\u0060, or the counts can\u0027t be read."
+          },
           "claude_code_metrics": {
             "$ref": "#/components/schemas/AnalyticsClaudeCodeMetrics"
           },
@@ -195782,6 +196454,30 @@
               }
             ],
             "description": "Claude Tag activity in Slack by a user who has linked a Claude account. Activity by Slack users who have not linked an account appears only in the \u0060/summaries\u0060 Claude Tag counts, so these rows do not add up to those counts. Omitted from the response on deployments that do not offer Claude Tag reporting."
+          },
+          "connector_file_download_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Connector File Download Count",
+            "description": "Number of completed connector file downloads by the user, into any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since."
+          },
+          "connector_file_upload_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Connector File Upload Count",
+            "description": "Number of completed connector file uploads by the user, from any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since."
           },
           "cowork_metrics": {
             "$ref": "#/components/schemas/AnalyticsCoworkMetrics"
@@ -195864,7 +196560,10 @@
         "type": "object",
         "required": [
           "chat_metrics",
+          "claude_apps_tagged_request_count",
           "claude_code_metrics",
+          "connector_file_download_count",
+          "connector_file_upload_count",
           "cowork_metrics",
           "design_metrics",
           "distinct_user_count",
@@ -197004,7 +197703,12 @@
             "description": "Type of the actor that created the object.",
             "examples": [
               "user"
-            ]
+            ],
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "creator_type"
+              }
+            }
           }
         },
         "type": "object",
@@ -198303,7 +199007,12 @@
           },
           "match": {
             "$ref": "#/components/schemas/RuleMatch",
-            "description": "Conditions the verified JWT must satisfy for this rule to apply. All populated matcher fields must pass."
+            "description": "Conditions the verified JWT must satisfy for this rule to apply. All populated matcher fields must pass.",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "rule_match"
+              }
+            }
           },
           "name": {
             "type": "string",
@@ -198470,7 +199179,12 @@
                   "repository_owner_id": "987654321"
                 }
               }
-            ]
+            ],
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "rule_match"
+              }
+            }
           },
           "name": {
             "type": "string",
@@ -198628,7 +199342,12 @@
                 "type": "null"
               }
             ],
-            "description": "Replaces the entire match object. All populated matcher fields must pass."
+            "description": "Replaces the entire match object. All populated matcher fields must pass.",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "rule_match"
+              }
+            }
           },
           "name": {
             "anyOf": [
@@ -199868,6 +200587,9 @@
             "x-stainless-naming": {
               "csharp": {
                 "type_name": "PluginComponentType"
+              },
+              "rust": {
+                "property_name": "component_type"
               }
             }
           }
@@ -200525,7 +201247,12 @@
             "description": "For a repository, the branch that was read by name: the one requested, or else the branch a synchronization of this repository is set to read. Null when no branch is named or set and the repository\u0027s default branch was read, for a request by commit SHA, and for an uploaded archive.",
             "examples": [
               "main"
-            ]
+            ],
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "git_ref"
+              }
+            }
           },
           "total_plugin_count": {
             "type": "integer",
@@ -201289,7 +202016,12 @@
           "type": {
             "type": "string",
             "title": "Type",
-            "description": "The limiter type (for example, \u0060requests_per_minute\u0060 or \u0060input_tokens_per_minute_cache_aware\u0060)."
+            "description": "The limiter type (for example, \u0060requests_per_minute\u0060 or \u0060input_tokens_per_minute_cache_aware\u0060).",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "limit_type"
+              }
+            }
           },
           "value": {
             "type": "integer",
@@ -204118,7 +204850,12 @@
               "tool_uses_per_second"
             ],
             "title": "Type",
-            "description": "Rate limiter type. \u0060input_tokens_per_minute\u0060 counts every input token, cache reads included. \u0060input_tokens_per_minute_cache_aware\u0060 does not count cache reads, and on current models the organization\u0027s input-token limit usually has this type. A workspace limit of either type applies alongside the organization\u0027s limit, not in place of it. Because cache reads count toward an \u0060input_tokens_per_minute\u0060 limit, it can reject requests that read mostly from the cache while the organization\u0027s limit still has room."
+            "description": "Rate limiter type. \u0060input_tokens_per_minute\u0060 counts every input token, cache reads included. \u0060input_tokens_per_minute_cache_aware\u0060 does not count cache reads, and on current models the organization\u0027s input-token limit usually has this type. A workspace limit of either type applies alongside the organization\u0027s limit, not in place of it. Because cache reads count toward an \u0060input_tokens_per_minute\u0060 limit, it can reject requests that read mostly from the cache while the organization\u0027s limit still has room.",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "limit_type"
+              }
+            }
           },
           "value": {
             "anyOf": [
@@ -204179,7 +204916,12 @@
           "type": {
             "type": "string",
             "title": "Type",
-            "description": "The limiter type (for example, \u0060requests_per_minute\u0060 or \u0060input_tokens_per_minute_cache_aware\u0060)."
+            "description": "The limiter type (for example, \u0060requests_per_minute\u0060 or \u0060input_tokens_per_minute_cache_aware\u0060).",
+            "x-stainless-naming": {
+              "rust": {
+                "property_name": "limit_type"
+              }
+            }
           },
           "value": {
             "type": "integer",
