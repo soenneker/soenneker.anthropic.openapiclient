@@ -7,47 +7,29 @@ using System.IO;
 using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
-    /// <summary>
-    /// A deleted Admin API key.
-    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class DeletedApiKey : IAdditionalDataHolder, IParsable
+    #pragma warning disable CS1591
+    public partial class AcademyEnrollmentListResponse_next_pageMember1 : IAdditionalDataHolder, IParsable
+    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>ID of the deleted API key.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ApiKeyId { get; set; }
-#nullable restore
-#else
-        public string ApiKeyId { get; set; }
-#endif
-        /// <summary>Deleted object type. Always `&quot;api_key_deleted&quot;`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Type { get; set; }
-#nullable restore
-#else
-        public string Type { get; set; }
-#endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.DeletedApiKey"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.AcademyEnrollmentListResponse_next_pageMember1"/> and sets the default values.
         /// </summary>
-        public DeletedApiKey()
+        public AcademyEnrollmentListResponse_next_pageMember1()
         {
             AdditionalData = new Dictionary<string, object>();
-            Type = "api_key_deleted";
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.DeletedApiKey"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.AcademyEnrollmentListResponse_next_pageMember1"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.Anthropic.OpenApiClient.Models.DeletedApiKey CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.Anthropic.OpenApiClient.Models.AcademyEnrollmentListResponse_next_pageMember1 CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Soenneker.Anthropic.OpenApiClient.Models.DeletedApiKey();
+            return new global::Soenneker.Anthropic.OpenApiClient.Models.AcademyEnrollmentListResponse_next_pageMember1();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -57,8 +39,6 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "api_key_id", n => { ApiKeyId = n.GetStringValue(); } },
-                { "type", n => { Type = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -68,8 +48,6 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("api_key_id", ApiKeyId);
-            writer.WriteStringValue("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

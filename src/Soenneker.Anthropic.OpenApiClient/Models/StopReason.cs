@@ -36,5 +36,9 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         #pragma warning disable CS1591
         Model_context_window_exceeded,
         #pragma warning restore CS1591
+        [EnumMember(Value = "schema_enforcement_failed")]
+        #pragma warning disable CS1591
+        Schema_enforcement_failed,
+        #pragma warning restore CS1591
     }
 }

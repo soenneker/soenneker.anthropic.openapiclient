@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Academy;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Api_keys;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Api_keysBetaTrue;
@@ -70,6 +71,11 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class OrganizationsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The academy property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Academy.AcademyRequestBuilder Academy
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Academy.AcademyRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The analytics property</summary>
         public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.AnalyticsRequestBuilder Analytics
         {

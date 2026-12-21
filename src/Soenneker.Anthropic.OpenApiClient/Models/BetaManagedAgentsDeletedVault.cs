@@ -14,6 +14,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
     public partial class BetaManagedAgentsDeletedVault : IParsable
     {
         /// <summary>The unique ID of the deleted vault (`vlt_...`).</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -28,6 +29,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #nullable restore
 #else
         public string Type { get; set; }
+#endif
+        /// <summary>The unique ID of the deleted vault (`vlt_...`).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? VaultId { get; set; }
+#nullable restore
+#else
+        public string VaultId { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -49,6 +58,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             {
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
+                { "vault_id", n => { VaultId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -60,6 +70,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("type", Type);
+            writer.WriteStringValue("vault_id", VaultId);
         }
     }
 }

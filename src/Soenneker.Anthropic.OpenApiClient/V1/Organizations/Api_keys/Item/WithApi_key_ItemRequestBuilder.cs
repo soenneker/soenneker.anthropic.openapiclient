@@ -34,59 +34,6 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Api_keys.Item
         {
         }
         /// <summary>
-        /// Only an Admin API key can be deleted. Archive any other API key instead.Requires an API key that acts as a user or service account.
-        /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.DeletedApiKey"/></returns>
-        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
-        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse">When receiving a 400 status code</exception>
-        /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Api_keys.Item.DeletedApiKey403Error">When receiving a 403 status code</exception>
-        /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse">When receiving a 404 status code</exception>
-        /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse">When receiving a 408 status code</exception>
-        /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse">When receiving a 409 status code</exception>
-        /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse">When receiving a 412 status code</exception>
-        /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse">When receiving a 413 status code</exception>
-        /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
-        /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse">When receiving a 431 status code</exception>
-        /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse">When receiving a 499 status code</exception>
-        /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse">When receiving a 500 status code</exception>
-        /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse">When receiving a 501 status code</exception>
-        /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse">When receiving a 503 status code</exception>
-        /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse">When receiving a 504 status code</exception>
-        /// <exception cref="global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse">When receiving a 529 status code</exception>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public async Task<global::Soenneker.Anthropic.OpenApiClient.Models.DeletedApiKey?> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
-        {
-#nullable restore
-#else
-        public async Task<global::Soenneker.Anthropic.OpenApiClient.Models.DeletedApiKey> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
-        {
-#endif
-            var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
-            {
-                { "400", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
-                { "401", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
-                { "403", global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Api_keys.Item.DeletedApiKey403Error.CreateFromDiscriminatorValue },
-                { "404", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
-                { "408", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
-                { "409", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
-                { "412", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
-                { "413", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
-                { "429", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
-                { "431", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
-                { "499", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
-                { "500", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
-                { "501", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
-                { "503", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
-                { "504", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
-                { "529", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
-            };
-            return await RequestAdapter.SendAsync<global::Soenneker.Anthropic.OpenApiClient.Models.DeletedApiKey>(requestInfo, global::Soenneker.Anthropic.OpenApiClient.Models.DeletedApiKey.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
-        }
-        /// <summary>
         /// Get API Key
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.ApiKey"/></returns>
@@ -193,25 +140,6 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Api_keys.Item
                 { "529", global::Soenneker.Anthropic.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Soenneker.Anthropic.OpenApiClient.Models.ApiKey>(requestInfo, global::Soenneker.Anthropic.OpenApiClient.Models.ApiKey.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
-        }
-        /// <summary>
-        /// Only an Admin API key can be deleted. Archive any other API key instead.Requires an API key that acts as a user or service account.
-        /// </summary>
-        /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
-        {
-#nullable restore
-#else
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
-        {
-#endif
-            var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
-            requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "application/json");
-            return requestInfo;
         }
         /// <summary>
         /// Get API Key

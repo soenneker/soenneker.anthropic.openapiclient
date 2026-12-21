@@ -20,5 +20,9 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         #pragma warning disable CS1591
         Updates,
         #pragma warning restore CS1591
+        [EnumMember(Value = "titles")]
+        #pragma warning disable CS1591
+        Titles,
+        #pragma warning restore CS1591
     }
 }
