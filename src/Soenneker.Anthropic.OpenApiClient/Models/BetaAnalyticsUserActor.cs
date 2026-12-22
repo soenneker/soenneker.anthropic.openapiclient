@@ -14,9 +14,9 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` stays populated for removed users and is null when the account has been deleted. `name` follows the rules described on that field. The `user_id` is still populated for reconciliation.</summary>
+        /// <summary>True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation.</summary>
         public bool? Deleted { get; set; }
-        /// <summary>The user&apos;s email address, including for users who are no longer members of the organization or its associated organizations. Null when the account has been deleted (check `deleted`) and for system-minted service accounts, which have no person&apos;s mailbox behind them (check `name`).</summary>
+        /// <summary>The user&apos;s email address, including for most users who are no longer members of the organization or its associated organizations. Null when the account has been deleted and for system-minted service accounts, which have no person&apos;s mailbox behind them (check `name`). Can also be withheld (null) for a user who is no longer a member.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActor.BetaAnalyticsUserActor_email_address? EmailAddress { get; set; }
@@ -24,7 +24,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActor.BetaAnalyticsUserActor_email_address EmailAddress { get; set; }
 #endif
-        /// <summary>The user&apos;s full name. Null when the user has not set a name. Returns `&quot;Deleted User&quot;` when the account itself has been deleted, or when the user is no longer a member of the organization or its associated organizations and the organization has chosen to hide the names of removed users. Otherwise, the name stays populated for removed users. Rows for system-minted service accounts render the service name (for example, `&quot;Claude Security&quot;`) or null.</summary>
+        /// <summary>The user&apos;s full name. Null when the user has not set a name. Returns `&quot;Deleted User&quot;` when the account itself has been deleted, or when the user is no longer a member of the organization or its associated organizations and the organization has chosen to hide the names of removed users. Otherwise, the name stays populated for removed users, unless `email_address` is withheld. The name is then null too. Rows for system-minted service accounts render the service name (for example, `&quot;Claude Security&quot;`) or null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsUserActor.BetaAnalyticsUserActor_name? Name { get; set; }

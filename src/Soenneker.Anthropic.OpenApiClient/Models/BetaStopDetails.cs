@@ -54,6 +54,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaStopDetails.BetaStopDetails_recommended_model RecommendedModel { get; set; }
 #endif
+        /// <summary>Whether another model can take over the turn with a token. `null` when the request does not enable `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public UntypedNode? Resumption { get; set; }
+#nullable restore
+#else
+        public UntypedNode Resumption { get; set; }
+#endif
         /// <summary>The type property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,6 +101,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 { "fallback_credit_token", n => { FallbackCreditToken = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaStopDetails.BetaStopDetails_fallback_credit_token>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaStopDetails.BetaStopDetails_fallback_credit_token.CreateFromDiscriminatorValue); } },
                 { "fallback_has_prefill_claim", n => { FallbackHasPrefillClaim = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaStopDetails.BetaStopDetails_fallback_has_prefill_claim>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaStopDetails.BetaStopDetails_fallback_has_prefill_claim.CreateFromDiscriminatorValue); } },
                 { "recommended_model", n => { RecommendedModel = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaStopDetails.BetaStopDetails_recommended_model>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaStopDetails.BetaStopDetails_recommended_model.CreateFromDiscriminatorValue); } },
+                { "resumption", n => { Resumption = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
         }
@@ -108,6 +117,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaStopDetails.BetaStopDetails_fallback_credit_token>("fallback_credit_token", FallbackCreditToken);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaStopDetails.BetaStopDetails_fallback_has_prefill_claim>("fallback_has_prefill_claim", FallbackHasPrefillClaim);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaStopDetails.BetaStopDetails_recommended_model>("recommended_model", RecommendedModel);
+            writer.WriteObjectValue<UntypedNode>("resumption", Resumption);
             writer.WriteStringValue("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }

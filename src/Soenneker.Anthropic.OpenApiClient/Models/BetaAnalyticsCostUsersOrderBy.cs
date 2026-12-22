@@ -3,9 +3,10 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
-    /// <summary>Metric to rank actors by. Defaults to `amount`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+    #pragma warning disable CS1591
     public enum BetaAnalyticsCostUsersOrderBy
+    #pragma warning restore CS1591
     {
         [EnumMember(Value = "amount")]
         #pragma warning disable CS1591

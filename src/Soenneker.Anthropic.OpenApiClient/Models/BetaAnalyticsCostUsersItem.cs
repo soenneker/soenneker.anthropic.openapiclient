@@ -118,7 +118,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsCostUsersItem.BetaAnalyticsCostUsersItem_speed Speed { get; set; }
 #endif
-        /// <summary>Start of the row&apos;s UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set; without `bucket_width`, each row aggregates the full requested range.</summary>
+        /// <summary>Start of the row&apos;s UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set; without `bucket_width`, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaAnalyticsCostUsersItem.BetaAnalyticsCostUsersItem_starting_at? StartingAt { get; set; }

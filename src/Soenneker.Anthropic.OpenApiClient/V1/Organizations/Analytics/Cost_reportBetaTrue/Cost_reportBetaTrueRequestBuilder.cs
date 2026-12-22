@@ -153,7 +153,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.Cost_repo
             [QueryParameter("context_windows%5B%5D")]
             public string ContextWindows { get; set; }
 #endif
-            /// <summary>End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.</summary>
+            /// <summary>End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("ending_at")]

@@ -2,6 +2,10 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.Credentials;
+using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.CredentialsBetaTrue;
+using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.Domains;
+using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.DomainsBetaTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.PluginsBetaTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.RepositoriesBetaTrue;
 using Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.Targets;
@@ -18,6 +22,26 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithBundle_ItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The credentials property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.Credentials.CredentialsRequestBuilder Credentials
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.Credentials.CredentialsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The credentialsBetaTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.CredentialsBetaTrue.CredentialsBetaTrueRequestBuilder CredentialsBetaTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.CredentialsBetaTrue.CredentialsBetaTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The domains property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.Domains.DomainsRequestBuilder Domains
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.Domains.DomainsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The domainsBetaTrue property</summary>
+        public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.DomainsBetaTrue.DomainsBetaTrueRequestBuilder DomainsBetaTrue
+        {
+            get => new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.DomainsBetaTrue.DomainsBetaTrueRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The pluginsBetaTrue property</summary>
         public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.Item.PluginsBetaTrue.PluginsBetaTrueRequestBuilder PluginsBetaTrue
         {

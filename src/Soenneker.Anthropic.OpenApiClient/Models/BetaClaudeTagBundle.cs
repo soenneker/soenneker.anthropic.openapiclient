@@ -8,14 +8,14 @@ using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
     /// <summary>
-    /// A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
+    /// A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BetaClaudeTagBundle : IParsable
     {
         /// <summary>Time the Bundle was created.</summary>
         public DateTimeOffset? CreatedAt { get; set; }
-        /// <summary>What the Bundle is for. Null when it has none. Read-only.</summary>
+        /// <summary>What the Bundle is for. Null when it has none.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaClaudeTagBundle.BetaClaudeTagBundle_description? Description { get; set; }
@@ -23,7 +23,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaClaudeTagBundle.BetaClaudeTagBundle_description Description { get; set; }
 #endif
-        /// <summary>The Bundle&apos;s name. Always set. Read-only.</summary>
+        /// <summary>The Bundle&apos;s name. Always set.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DisplayName { get; set; }

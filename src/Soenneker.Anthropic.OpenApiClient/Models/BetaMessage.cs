@@ -54,6 +54,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public string Id { get; set; }
 #endif
+        /// <summary>The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Anthropic.OpenApiClient.Models.BetaIncompleteContentBlock>? IncompleteContent { get; set; }
+#nullable restore
+#else
+        public List<global::Soenneker.Anthropic.OpenApiClient.Models.BetaIncompleteContentBlock> IncompleteContent { get; set; }
+#endif
         /// <summary>Changes the API made to the request&apos;s input before showing it to the model,and blocks that failed a binding check but were left unchanged: one entry perblock, in request order. Two entry types today. `thinking_dropped` — a`thinking`, `redacted_thinking` or `connector_text` block from the request&apos;s`messages` that was removed from the prompt instead of being shown to themodel because it failed a binding check. `thinking_mismatch_allowed` — a`thinking` or `redacted_thinking` block that failed the conversation check(the conversation before it differs from the one it was created in, or itcarries no record of one on a model that requires it) and was shown to themodel all the same, because that check is not enforced for this request.More entry types may be added over time; ignore types you do not recognize.Requires `anthropic-beta: thinking-binding-controls-2026-08-01`. Present onevery such response from a model that supports extended thinking, as `[]`when there is no entry to report; without the beta, blocks are removed orleft in place all the same but nothing is reported. Removed blocks contributenothing to `usage.input_tokens`; blocks left in place count as sent. Whenstreaming, the array is final in `message_start`; the final `message_delta`event carries it only when a server-side model fallback happened mid-stream,in which case it holds the serving model&apos;s entries and replaces the one in`message_start`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -144,6 +152,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 { "context_management", n => { ContextManagement = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseContextManagement>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseContextManagement.CreateFromDiscriminatorValue); } },
                 { "diagnostics", n => { Diagnostics = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaDiagnostics>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaDiagnostics.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "incomplete_content", n => { IncompleteContent = n.GetCollectionOfObjectValues<global::Soenneker.Anthropic.OpenApiClient.Models.BetaIncompleteContentBlock>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaIncompleteContentBlock.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "input_transformations", n => { InputTransformations = n.GetCollectionOfObjectValues<global::Soenneker.Anthropic.OpenApiClient.Models.BetaInputTransformation>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaInputTransformation.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "model", n => { Model = n.GetStringValue(); } },
                 { "role", n => { Role = n.GetStringValue(); } },
@@ -166,6 +175,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaResponseContextManagement>("context_management", ContextManagement);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaDiagnostics>("diagnostics", Diagnostics);
             writer.WriteStringValue("id", Id);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Anthropic.OpenApiClient.Models.BetaIncompleteContentBlock>("incomplete_content", IncompleteContent);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Anthropic.OpenApiClient.Models.BetaInputTransformation>("input_transformations", InputTransformations);
             writer.WriteStringValue("model", Model);
             writer.WriteStringValue("role", Role);

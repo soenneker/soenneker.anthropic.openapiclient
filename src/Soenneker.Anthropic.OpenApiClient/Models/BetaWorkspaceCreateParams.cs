@@ -36,7 +36,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaWorkspaceCreateParams.BetaWorkspaceCreateParams_external_key_id ExternalKeyId { get; set; }
 #endif
-        /// <summary>Where the Workspace&apos;s retained inference data and transcript copies go, and whether Anthropic&apos;s human review applies. Requires `efs-2026-10-01` in the `anthropic-beta` header. The field can&apos;t be null. If you omit it, `human_review` defaults to `enabled`, and both `safeguards_storage` and `transcripts_storage` default to `internal`. With zero data retention, `safeguards_storage` defaults to `none` instead. An Admin API key can&apos;t set this field, because it doesn&apos;t belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.</summary>
+        /// <summary>Where the Workspace&apos;s retained inference data and transcript copies go, and whether Anthropic&apos;s human review applies. Requires `efs-2026-10-01` in the `anthropic-beta` header. The field can&apos;t be null. If you omit it, `human_review` defaults to `enabled`, and both `safeguards_storage` and `transcripts_storage` default to `internal`. With zero data retention, `safeguards_storage` defaults to `none` instead. To set this field, use an OAuth token or an API key that belongs to a user or a service account. An Admin API key can only set `safeguards_storage` to `none`, and only if the organization is on zero data retention and the change doesn&apos;t detach storage.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaInferenceDataPrivacyCreateParams? InferenceDataPrivacy { get; set; }

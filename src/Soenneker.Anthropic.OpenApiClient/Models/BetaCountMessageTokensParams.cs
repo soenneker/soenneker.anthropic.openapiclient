@@ -85,6 +85,14 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaJsonOutputFormat OutputFormat { get; set; }
 #endif
+        /// <summary>Accepted here so that you can count the request that continues a paused turn. The request must match the paused request in the fields that this endpoint accepts. The block that the token stands for is counted. Counting does not use the token up.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaResumptionParam? Resumption { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaResumptionParam Resumption { get; set; }
+#endif
         /// <summary>The inference speed mode for this request. `&quot;fast&quot;` enables high output-tokens-per-second inference.Some models require the `fast-mode-2026-02-01` beta header when `speed` is `&quot;fast&quot;`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models.</summary>
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpeed? Speed { get; set; }
         /// <summary>System prompt.A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our [guide to system prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role).</summary>
@@ -146,6 +154,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 { "model", n => { Model = n.GetStringValue(); } },
                 { "output_config", n => { OutputConfig = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaOutputConfig>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaOutputConfig.CreateFromDiscriminatorValue); } },
                 { "output_format", n => { OutputFormat = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaJsonOutputFormat>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaJsonOutputFormat.CreateFromDiscriminatorValue); } },
+                { "resumption", n => { Resumption = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaResumptionParam>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaResumptionParam.CreateFromDiscriminatorValue); } },
                 { "speed", n => { Speed = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpeed>(); } },
                 { "system", n => { System = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCountMessageTokensParams.BetaCountMessageTokensParams_system>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaCountMessageTokensParams.BetaCountMessageTokensParams_system.CreateFromDiscriminatorValue); } },
                 { "thinking", n => { Thinking = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaThinkingConfigParam>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaThinkingConfigParam.CreateFromDiscriminatorValue); } },
@@ -169,6 +178,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             writer.WriteStringValue("model", Model);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaOutputConfig>("output_config", OutputConfig);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaJsonOutputFormat>("output_format", OutputFormat);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaResumptionParam>("resumption", Resumption);
             writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpeed>("speed", Speed);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCountMessageTokensParams.BetaCountMessageTokensParams_system>("system", System);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaThinkingConfigParam>("thinking", Thinking);

@@ -3,9 +3,10 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Academy.EnrollmentsBetaTrue
 {
-    /// <summary>Timestamp field to sort by. Defaults to `created_at`. Enrollments with the same timestamp are sorted by `id`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+    #pragma warning disable CS1591
     public enum GetOrder_byQueryParameterType
+    #pragma warning restore CS1591
     {
         [EnumMember(Value = "created_at")]
         #pragma warning disable CS1591

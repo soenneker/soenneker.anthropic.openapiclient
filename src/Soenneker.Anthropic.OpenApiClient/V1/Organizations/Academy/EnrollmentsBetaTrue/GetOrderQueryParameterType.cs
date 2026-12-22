@@ -3,9 +3,10 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Academy.EnrollmentsBetaTrue
 {
-    /// <summary>Sort direction. Defaults to `desc`, newest first.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+    #pragma warning disable CS1591
     public enum GetOrderQueryParameterType
+    #pragma warning restore CS1591
     {
         [EnumMember(Value = "asc")]
         #pragma warning disable CS1591

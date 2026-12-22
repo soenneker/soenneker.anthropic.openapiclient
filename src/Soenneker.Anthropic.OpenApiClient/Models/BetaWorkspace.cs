@@ -64,7 +64,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>Where the Workspace&apos;s retained inference data and transcript copies go, and whether Anthropic&apos;s human review applies. Returned only to requests that send the `efs-2026-10-01` `anthropic-beta` value, and each member only to organizations enabled for it.</summary>
+        /// <summary>Where the Workspace&apos;s retained inference data and transcript copies go, and whether Anthropic&apos;s human review applies. The API returns this object only if you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes `safeguards_storage` even if your organization doesn&apos;t have External Storage enabled. Each of the object&apos;s other fields appears only if the corresponding feature is enabled.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaInferenceDataPrivacy? InferenceDataPrivacy { get; set; }

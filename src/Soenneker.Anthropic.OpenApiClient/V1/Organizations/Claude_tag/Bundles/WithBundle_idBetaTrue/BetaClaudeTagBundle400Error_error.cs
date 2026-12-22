@@ -82,7 +82,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaBundleAttachmentNotSupportedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaBundleOnCallErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.WithBundle_idBetaTrue.BetaClaudeTagBundle400Error_error_detailsMember1"/>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaBundleAttachmentNotSupportedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaBundleOnCallErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekNotRuledOutErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekOperationUnsupportedErrorDetails"/>, <see cref="global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.WithBundle_idBetaTrue.BetaClaudeTagBundle400Error_error_detailsMember1"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BetaClaudeTagBundle400Error_error_details : IComposedTypeWrapper, IParsable
@@ -111,6 +111,22 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.
 #else
             public global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.WithBundle_idBetaTrue.BetaClaudeTagBundle400Error_error_detailsMember1 BetaClaudeTagBundle400ErrorErrorDetailsMember1 { get; set; }
 #endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekNotRuledOutErrorDetails"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekNotRuledOutErrorDetails? BetaCmekNotRuledOutErrorDetails { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekNotRuledOutErrorDetails BetaCmekNotRuledOutErrorDetails { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekOperationUnsupportedErrorDetails"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekOperationUnsupportedErrorDetails? BetaCmekOperationUnsupportedErrorDetails { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekOperationUnsupportedErrorDetails BetaCmekOperationUnsupportedErrorDetails { get; set; }
+#endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
             /// </summary>
@@ -123,6 +139,8 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.
                 result.BetaBundleAttachmentNotSupportedErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaBundleAttachmentNotSupportedErrorDetails();
                 result.BetaBundleOnCallErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaBundleOnCallErrorDetails();
                 result.BetaClaudeTagBundle400ErrorErrorDetailsMember1 = new global::Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.WithBundle_idBetaTrue.BetaClaudeTagBundle400Error_error_detailsMember1();
+                result.BetaCmekNotRuledOutErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekNotRuledOutErrorDetails();
+                result.BetaCmekOperationUnsupportedErrorDetails = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaCmekOperationUnsupportedErrorDetails();
                 return result;
             }
             /// <summary>
@@ -131,9 +149,9 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(BetaBundleAttachmentNotSupportedErrorDetails != null || BetaBundleOnCallErrorDetails != null || BetaClaudeTagBundle400ErrorErrorDetailsMember1 != null)
+                if(BetaBundleAttachmentNotSupportedErrorDetails != null || BetaBundleOnCallErrorDetails != null || BetaClaudeTagBundle400ErrorErrorDetailsMember1 != null || BetaCmekNotRuledOutErrorDetails != null || BetaCmekOperationUnsupportedErrorDetails != null)
                 {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaBundleAttachmentNotSupportedErrorDetails, BetaBundleOnCallErrorDetails, BetaClaudeTagBundle400ErrorErrorDetailsMember1);
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaBundleAttachmentNotSupportedErrorDetails, BetaBundleOnCallErrorDetails, BetaClaudeTagBundle400ErrorErrorDetailsMember1, BetaCmekNotRuledOutErrorDetails, BetaCmekOperationUnsupportedErrorDetails);
                 }
                 return new Dictionary<string, Action<IParseNode>>();
             }
@@ -144,7 +162,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Claude_tag.Bundles.
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaBundleAttachmentNotSupportedErrorDetails>(null, BetaBundleAttachmentNotSupportedErrorDetails, BetaBundleOnCallErrorDetails, BetaClaudeTagBundle400ErrorErrorDetailsMember1);
+                writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaBundleAttachmentNotSupportedErrorDetails>(null, BetaBundleAttachmentNotSupportedErrorDetails, BetaBundleOnCallErrorDetails, BetaClaudeTagBundle400ErrorErrorDetailsMember1, BetaCmekNotRuledOutErrorDetails, BetaCmekOperationUnsupportedErrorDetails);
             }
         }
     }

@@ -28,6 +28,10 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
         #pragma warning disable CS1591
         Pause_turn,
         #pragma warning restore CS1591
+        [EnumMember(Value = "server_timeout")]
+        #pragma warning disable CS1591
+        Server_timeout,
+        #pragma warning restore CS1591
         [EnumMember(Value = "compaction")]
         #pragma warning disable CS1591
         Compaction,

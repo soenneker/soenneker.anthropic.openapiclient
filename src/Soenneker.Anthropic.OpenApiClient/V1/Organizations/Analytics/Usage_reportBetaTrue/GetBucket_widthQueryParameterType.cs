@@ -3,9 +3,10 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.Usage_reportBetaTrue
 {
-    /// <summary>Time bucket granularity.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+    #pragma warning disable CS1591
     public enum GetBucket_widthQueryParameterType
+    #pragma warning restore CS1591
     {
         [EnumMember(Value = "1d")]
         #pragma warning disable CS1591

@@ -136,6 +136,22 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaJsonOutputFormat OutputFormat { get; set; }
 #endif
+        /// <summary>With `{&quot;type&quot;: &quot;enabled&quot;}`, a response that stops at `max_tokens`, the server timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says whether a token continues the turn. After a refusal, the token is for another model. `{&quot;type&quot;: &quot;disabled&quot;}`, the default, returns no token.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaResumptionParam? Resumption { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaResumptionParam Resumption { get; set; }
+#endif
+        /// <summary>How many minutes the server works on the request: an integer from 15 to 60. The default is 60. The value is an upper bound and is not precise. A request that is still running at the timeout ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: &quot;server_timeout&quot;` instead, unless it has no new output or the server cannot stop it cleanly. A client that enables `resumption` can set its own timeout to the same value.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateMessageParams.BetaCreateMessageParams_server_timeout_minutes? ServerTimeoutMinutes { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateMessageParams.BetaCreateMessageParams_server_timeout_minutes ServerTimeoutMinutes { get; set; }
+#endif
         /// <summary>Determines whether to use priority capacity (if available) or standard capacity for this request.Anthropic offers different levels of service for your API requests. See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers) for details.</summary>
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateMessageParams_service_tier? ServiceTier { get; set; }
         /// <summary>The inference speed mode for this request. `&quot;fast&quot;` enables high output-tokens-per-second inference.Some models require the `fast-mode-2026-02-01` beta header when `speed` is `&quot;fast&quot;`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models.</summary>
@@ -224,6 +240,8 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 { "model", n => { Model = n.GetStringValue(); } },
                 { "output_config", n => { OutputConfig = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaOutputConfig>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaOutputConfig.CreateFromDiscriminatorValue); } },
                 { "output_format", n => { OutputFormat = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaJsonOutputFormat>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaJsonOutputFormat.CreateFromDiscriminatorValue); } },
+                { "resumption", n => { Resumption = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaResumptionParam>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaResumptionParam.CreateFromDiscriminatorValue); } },
+                { "server_timeout_minutes", n => { ServerTimeoutMinutes = n.GetObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateMessageParams.BetaCreateMessageParams_server_timeout_minutes>(global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateMessageParams.BetaCreateMessageParams_server_timeout_minutes.CreateFromDiscriminatorValue); } },
                 { "service_tier", n => { ServiceTier = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateMessageParams_service_tier>(); } },
                 { "speed", n => { Speed = n.GetEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpeed>(); } },
                 { "stop_sequences", n => { StopSequences = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -258,6 +276,8 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
             writer.WriteStringValue("model", Model);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaOutputConfig>("output_config", OutputConfig);
             writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaJsonOutputFormat>("output_format", OutputFormat);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaResumptionParam>("resumption", Resumption);
+            writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateMessageParams.BetaCreateMessageParams_server_timeout_minutes>("server_timeout_minutes", ServerTimeoutMinutes);
             writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateMessageParams_service_tier>("service_tier", ServiceTier);
             writer.WriteEnumValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaSpeed>("speed", Speed);
             writer.WriteCollectionOfPrimitiveValues<string>("stop_sequences", StopSequences);
@@ -571,6 +591,68 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
                 }
                 else {
                     writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateMessageParams_inference_geoMember1>(null, BetaCreateMessageParamsInferenceGeoMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateMessageParams_server_timeout_minutesMember1"/>, <see cref="int"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class BetaCreateMessageParams_server_timeout_minutes : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateMessageParams_server_timeout_minutesMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateMessageParams_server_timeout_minutesMember1? BetaCreateMessageParamsServerTimeoutMinutesMember1 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateMessageParams_server_timeout_minutesMember1 BetaCreateMessageParamsServerTimeoutMinutesMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="int"/></summary>
+            public int? Integer { get; set; }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateMessageParams.BetaCreateMessageParams_server_timeout_minutes"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateMessageParams.BetaCreateMessageParams_server_timeout_minutes CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateMessageParams.BetaCreateMessageParams_server_timeout_minutes();
+                if(parseNode.GetIntValue() is int integerValue)
+                {
+                    result.Integer = integerValue;
+                }
+                else {
+                    result.BetaCreateMessageParamsServerTimeoutMinutesMember1 = new global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateMessageParams_server_timeout_minutesMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(BetaCreateMessageParamsServerTimeoutMinutesMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(BetaCreateMessageParamsServerTimeoutMinutesMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Integer != null)
+                {
+                    writer.WriteIntValue(null, Integer);
+                }
+                else {
+                    writer.WriteObjectValue<global::Soenneker.Anthropic.OpenApiClient.Models.BetaCreateMessageParams_server_timeout_minutesMember1>(null, BetaCreateMessageParamsServerTimeoutMinutesMember1);
                 }
             }
         }

@@ -22,7 +22,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaHumanReview HumanReview { get; set; }
 #endif
-        /// <summary>Where the data Anthropic&apos;s safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic&apos;s storage or, on a cloud provider&apos;s platform, to that provider&apos;s storage. `none` means that the organization&apos;s zero data retention applies. A recent change may not have taken effect yet.</summary>
+        /// <summary>Where the data Anthropic&apos;s safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic&apos;s storage or, on a cloud provider&apos;s platform, to that provider&apos;s storage. `none` means that the organization&apos;s zero data retention applies, even if External Storage is still attached. A recent change may not have taken effect yet.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaStorageMember? SafeguardsStorage { get; set; }

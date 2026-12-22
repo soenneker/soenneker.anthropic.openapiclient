@@ -120,7 +120,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.User_usag
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class User_usage_reportBetaTrueRequestBuilderGetQueryParameters 
         {
-            /// <summary>Time-bucket granularity. When set, each row&apos;s `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width=&quot;1m&quot;` the range may span at most 24 hours. When omitted, each row aggregates the full `[starting_at, ending_at)` range.</summary>
+            /// <summary>Time-bucket granularity. When set, each row&apos;s `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width=&quot;1m&quot;` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("bucket_width")]
@@ -160,7 +160,7 @@ namespace Soenneker.Anthropic.OpenApiClient.V1.Organizations.Analytics.User_usag
             [QueryParameter("context_windows%5B%5D")]
             public string ContextWindows { get; set; }
 #endif
-            /// <summary>End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.</summary>
+            /// <summary>End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("ending_at")]

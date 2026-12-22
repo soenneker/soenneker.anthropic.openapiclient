@@ -37,7 +37,7 @@ namespace Soenneker.Anthropic.OpenApiClient.Models
 #else
         public string ExternalKeyId { get; set; }
 #endif
-        /// <summary>Changes to where the Workspace&apos;s retained inference data and transcript copies go, and to whether Anthropic&apos;s human review applies. Requires the `efs-2026-10-01` `anthropic-beta` value. An omitted member is unchanged. Cannot be null. An Admin API key can&apos;t set this field, because it doesn&apos;t belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.</summary>
+        /// <summary>Changes to where the Workspace&apos;s retained inference data and transcript copies go, and to whether Anthropic&apos;s human review applies. Requires the `efs-2026-10-01` `anthropic-beta` value. An omitted member is unchanged. Cannot be null. To set this field, use an OAuth token or an API key that belongs to a user or a service account. An Admin API key can only set `safeguards_storage` to `none`, and only if the organization is on zero data retention and the change doesn&apos;t detach storage.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Anthropic.OpenApiClient.Models.BetaInferenceDataPrivacyUpdateParams? InferenceDataPrivacy { get; set; }
