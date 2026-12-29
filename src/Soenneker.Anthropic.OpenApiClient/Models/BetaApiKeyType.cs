@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Anthropic.OpenApiClient.Models
 {
-    /// <summary>Type of the API key.- `&quot;user&quot;` or `&quot;service_account&quot;`: acts as the user or service account in `principal`.- `&quot;legacy_workspace&quot;`: has a Workspace and no `principal`.- `&quot;legacy_admin&quot;`: an Admin API key, which has no Workspace and no `principal`.No type will ever need more data, because `principal` and `scope` hold it.</summary>
+    /// <summary>Type of an API key.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum BetaApiKeyType
     {
